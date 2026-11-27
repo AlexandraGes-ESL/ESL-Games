@@ -1,1 +1,151 @@
-
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141d32">
+<title>Скай и первая снежинка — для Мирона</title>
+<style>
+:root{color-scheme:dark;--bg:#141d32;--cream:#fff0d7;--muted:#c5d0e4;--pink:#ffc3c5;--line:#52617b;--pad:clamp(8px,2.5vw,22px)}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 45% 18%,#263858,var(--bg) 72%);color:var(--cream);font-family:system-ui,sans-serif}
+button{font:inherit;font-weight:650;color:inherit;min-height:46px;min-width:46px;padding:0 13px;cursor:pointer;border:1px solid var(--line);border-radius:999px;background:#24324d;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.primary{background:var(--cream);color:#22293e;border-color:transparent}.small{padding:0;width:46px;font-size:21px}
+#book{width:100%;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;max-width:1600px;margin:auto;padding:max(8px,env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left));position:relative}
+header{display:flex;align-items:center;gap:8px;min-width:0}.brand{margin-right:auto;min-width:0}.brand strong{display:block;font:700 clamp(17px,4vw,24px) Georgia,serif}.brand span{font-size:12px;color:var(--muted)}
+.stage{display:grid;place-items:center;container-type:size;min-height:0;min-width:0}
+.frame{position:relative;width:100%;width:min(100cqw,calc(100cqh * 1.7916667));max-width:100%;aspect-ratio:43/24;border-radius:clamp(8px,2vw,20px);overflow:hidden;background:#202d48;box-shadow:0 12px 38px #080f2466;touch-action:pan-y}
+.frame img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}.frame.broken img{opacity:0}.image-error{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:10px;gap:10px}
+.nose{position:absolute;left:64.1%;top:59.8%;transform:translate(-50%,-50%);padding:0;width:clamp(48px,14%,88px);height:auto;min-height:48px;aspect-ratio:1;border:0;background:transparent;display:grid;place-items:center}.nose::after{content:'';width:78%;aspect-ratio:1;border-radius:50%;border:2px solid #fff0d7bd;box-shadow:0 0 12px #ffefd7a0}
+.guide{width:min(100%,680px);max-height:100%;overflow:auto;border:1px solid var(--line);background:#202d46;border-radius:18px;padding:clamp(12px,4vw,28px);align-self:center}.guide h1{font:700 clamp(24px,5vw,36px) Georgia,serif;margin:0 0 12px}.guide p{margin:0 0 12px;color:var(--muted)}.guide ol{margin:0;padding-left:26px;line-height:1.6}.guide li+li{margin-top:6px}.guide img{display:block;max-width:100%;max-height:42dvh;margin:0 auto 12px;object-fit:contain}
+footer{text-align:center;display:grid;gap:8px}.caption h1{font:700 clamp(22px,6vw,38px) Georgia,serif;color:var(--cream);margin:0 0 4px}.caption p{margin:0;color:var(--muted);font-size:14px}.navigation,.cover-actions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.navigation .primary{min-width:108px}.page-label{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}.hint{color:var(--pink);font-size:13px;margin:0}.hint:empty{display:none}
+dialog{width:min(90vw,590px);max-height:80dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;background:#202d46;color:var(--cream);padding:22px}dialog::backdrop{background:#0a1023ba}dialog h2{font:700 25px Georgia,serif;margin:0 0 12px}dialog p{line-height:1.6;white-space:pre-line}
+#book.fullscreen-look{max-width:none}
+@media (orientation:landscape) and (max-height:560px){#book{grid-template-rows:minmax(0,1fr) auto;gap:5px}header{position:absolute;z-index:2;top:max(6px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right))}header .brand{display:none}header button{background:#172238ec}.caption{display:none}footer{gap:3px}.guide{max-width:calc(100% - 110px)}}
+@media (max-width:360px){button{padding-inline:10px}.navigation .primary{min-width:91px}}
+</style>
+</head>
+<body>
+<main id="book" aria-label="Скай и первая снежинка">
+<header>
+<div class="brand"><strong>Скай и первая снежинка</strong><span>Книжка для Мирона</span></div>
+<button type="button" id="showText" class="small" aria-label="Показать текст страницы" title="Текст страницы">≡</button>
+<button type="button" id="fullscreen" class="small" aria-label="На весь экран" title="На весь экран">⛶</button>
+</header>
+<div class="stage">
+ <div class="frame" id="frame">
+  <img id="art" alt="" width="2752" height="1536" fetchpriority="high">
+  <button type="button" class="nose" id="nose" aria-label="Дотронуться до снежинки на носу Маршалла" hidden></button>
+  <div class="image-error" id="imageError" hidden>Картинка не загрузилась.<button type="button" id="retryImage">Попробовать ещё</button></div>
+ </div>
+ <section class="guide" id="guide" hidden aria-labelledby="guideTitle">
+  <h1 id="guideTitle">Снежинка для Мирона</h1>
+  <img id="guideImage" alt="" hidden>
+  <p id="guideText">Возьмите квадрат из тонкой бумаги. Ножницами вырезает взрослый.</p>
+  <ol id="guideList">
+   <li>Сложите квадрат пополам: получится прямоугольник.</li>
+   <li>Сложите прямоугольник пополам: получится маленький квадрат.</li>
+   <li>Сложите квадрат по диагонали: получится треугольник.</li>
+   <li>Взрослый вырезает несколько маленьких уголков с краёв, не перерезая заготовку насквозь от края до края.</li>
+   <li>Разверните снежинку и повесьте её на окно.</li>
+  </ol>
+ </section>
+</div>
+<footer>
+ <div class="caption" id="coverCaption"><h1>Скай и первая снежинка</h1><p>Сказка для Мирона</p></div>
+ <div class="cover-actions" id="coverActions"><button type="button" id="coverAudio">▶ Слушать</button><button type="button" class="primary" id="openBook">Открыть книгу →</button></div>
+ <div class="navigation" id="nav" hidden>
+  <button type="button" class="small" id="prev" aria-label="Назад">‹</button>
+  <button type="button" class="primary" id="play">▶ Слушать</button>
+  <button type="button" id="next">Дальше ›</button>
+  <button type="button" id="restart" hidden>К обложке</button>
+  <span class="page-label" id="counter" aria-live="polite"></span>
+ </div>
+ <p id="hint" class="hint" role="status"></p>
+</footer>
+<audio id="audio" preload="none"></audio>
+<dialog id="transcript" aria-labelledby="transcriptTitle"><h2 id="transcriptTitle"></h2><p id="transcriptText"></p><form method="dialog"><button type="submit" class="primary">Закрыть</button></form></dialog>
+<noscript>Чтобы листать книгу и слушать запись, включите JavaScript.</noscript>
+</main>
+<script>
+'use strict';
+// Все MP3 лежат рядом с book.html. После загрузки новых кадров заполните настройки здесь.
+const SLEEP = { image: '', audio: '' }; // например: { image: 'sleep.jpg', audio: 'sleep.mp3' }
+const GUIDE_STEPS = [
+  { image: '', title: 'Сложите пополам', text: 'Возьмите квадрат из тонкой бумаги. Сложите его пополам: получится прямоугольник.' },
+  { image: '', title: 'Сложите ещё раз', text: 'Сложите прямоугольник пополам: получится маленький квадрат.' },
+  { image: '', title: 'Сложите уголком', text: 'Сложите квадрат по диагонали: получится треугольник.' },
+  { image: '', title: 'Ножницы — взрослому', text: 'Взрослый вырезает маленькие уголки с краёв, не перерезая заготовку от края до края.' },
+  { image: '', title: 'Разверните!', text: 'Разверните снежинку и повесьте её на окно.' }
+];
+const story = [
+ ['A','Скай и первая снежинка','Сказка для Мирона.'],
+ ['C','Тук-тук!','В тот вечер Скай приболела и лежала под розовым пледом. Она уже почти задремала, как вдруг…\nТук-тук! Кто это стучит в окошко?'],
+ ['H','Гончик за окном','За стеклом показались два острых уха. Это был Гончик!\n— Скай, смотри! — шепнул он и чуть-чуть подвинулся.'],
+ ['M','Снежинка на носу','Рядом с Гончиком выглянул Маршалл. А на чёрном носу у него сидела белая снежинка.\n— Я поймал снежинку! — прошептал Маршалл. — Только носу не говорите.'],
+ ['O','Апчхи!','Апчхи! Каска съехала набок, а снежинка слетела с носа.\n— Ой, — сказал Маршалл. — А где она?'],
+ ['Q','Тогда мы придём к тебе','— Скай, ты сегодня с нами гулять не пойдёшь? — спросил Гончик.\n— Я приболела. Мне лучше полежать. А снег посмотреть хочется.\n— Тогда мы придём к тебе! — сказал Гончик.\n— И я придумал, что мы принесём, — добавил Маршалл.'],
+ ['R','Чик-чик!','Гончик сложил листочек уголком.\n— А здесь сделаем дырочку? — предложила Скай.\nМаршалл взял ножницы. Чик!\n— А теперь разворачиваем…'],
+ ['S','Снежинка, которая не тает','В коридоре затопали лапы. Маршалл положил на плед большую белую снежинку.\n— Вот! Эта не растает.\n— А у неё лучик загнулся. Как твоё ухо!\n— Давай повесим её на окно, — предложил Гончик.'],
+ ['T','Мирон, смотри!','Гончик прикрепил снежинку к стеклу. За окном летели маленькие снежинки, а большая осталась на месте. Щенки устроились поудобнее.\n— Мирон, смотри! Первый снег. Хочешь посмотреть с нами? Я тебе оставила уголок пледа.\nТак они и сидели: Скай, Гончик, Маршалл и Мирон. Вместе смотрели на снег за окном.']
+].map(([id,title,text],i)=>({image:`https://i.yapx.ru/ecnd${id}.jpg`,title,text,audio:i?`page-${i}.mp3`:'cover.mp3'}));
+if(SLEEP.image) story.push({...SLEEP,title:'Скай уснула',text:'Так они и сидели, пока Скай не уснула. А за окном всё шёл снег.'});
+const pages = [...story,{title:'Снежинка для Мирона',audio:'final-instruction.mp3',guide:true}];
+const illustratedGuide = GUIDE_STEPS.every(step=>step.image);
+const $ = id=>document.getElementById(id);
+const book=$('book'), audio=$('audio'), art=$('art'), frame=$('frame'), hint=$('hint');
+let index=0, guideStep=0, mediaVersion=0, loadedAudio='', touch=null, fallback=false;
+const page=()=>pages[index];
+const preloads=new Map();
+function preload(url){if(!url||preloads.has(url))return;const img=new Image();img.decoding='async';img.src=url;preloads.set(url,img);if(preloads.size>3)preloads.delete(preloads.keys().next().value);}
+function setArt(src){frame.classList.remove('broken');$('imageError').hidden=true;art.src=src;}
+art.addEventListener('error',()=>{if(page().guide)return;frame.classList.add('broken');$('imageError').hidden=false;$('nose').hidden=true;});
+art.addEventListener('load',()=>{if(index===3&&art.currentSrc===page().image)$('nose').hidden=false;preload(pages[index+1]?.image);});
+$('retryImage').onclick=()=>setArt(page().image);
+function syncAudio(){const label=audio.paused||audio.ended?'▶ Слушать':'❚❚ Пауза';$('play').textContent=label;$('coverAudio').textContent=label;}
+for(const event of ['play','playing','pause','ended','emptied'])audio.addEventListener(event,syncAudio);
+audio.addEventListener('error',()=>{if(loadedAudio)hint.textContent='Запись не загрузилась. Попробуй ещё раз.';});
+function resetAudio(){mediaVersion++;audio.pause();audio.removeAttribute('src');audio.load();loadedAudio='';syncAudio();}
+async function playPause(){const url=page().audio;if(!url)return;const version=++mediaVersion;
+ if(!audio.paused){audio.pause();return;}
+ hint.textContent='';if(loadedAudio!==url||audio.error){audio.src=url;loadedAudio=url;}else if(audio.ended){audio.currentTime=0;}
+ try{await audio.play();}catch(err){if(version===mediaVersion&&err.name!=='AbortError')hint.textContent='Не удалось включить звук. Нажми «Слушать» ещё раз.';}
+ if(version===mediaVersion)syncAudio();
+}
+function renderGuide(){const step=GUIDE_STEPS[guideStep];$('guideTitle').textContent=illustratedGuide?step.title:'Снежинка для Мирона';$('guideList').hidden=illustratedGuide;$('guideImage').hidden=!illustratedGuide;$('guideText').textContent=illustratedGuide?step.text:'Возьмите квадрат из тонкой бумаги. Ножницами вырезает взрослый.';if(illustratedGuide){$('guideImage').alt=step.title;$('guideImage').src=step.image;preload(GUIDE_STEPS[guideStep+1]?.image);} }
+function render(){const p=page(),cover=index===0;
+ $('coverCaption').hidden=!cover;$('coverActions').hidden=!cover;$('nav').hidden=cover;
+ $('play').hidden=!p.audio;$('coverAudio').hidden=!p.audio;
+ $('showText').hidden=p.guide;$('guide').hidden=!p.guide;frame.hidden=!!p.guide;
+ if(p.guide){renderGuide();}else{art.alt=p.title;if(art.getAttribute('src')!==p.image)setArt(p.image);}
+ $('nose').hidden=index!==3||!art.complete||!art.naturalWidth||art.currentSrc!==p.image;
+ const lastStory=index===story.length-1;
+ $('next').hidden=!!p.guide&&(!illustratedGuide||guideStep===GUIDE_STEPS.length-1);
+ $('next').textContent=lastStory?'Сделать снежинку ❄':p.guide?'Следующий шаг ›':'Дальше ›';
+ $('restart').hidden=!lastStory&&!p.guide;
+ $('counter').textContent=cover?'':p.guide?(illustratedGuide?`${guideStep+1} / ${GUIDE_STEPS.length}`:'Бонус'):`${index} / ${story.length-1}`;
+}
+function go(to,withAudio=false){if(to<0||to>=pages.length||to===index)return;resetAudio();index=to;guideStep=0;hint.textContent='';render();if(withAudio)void playPause();}
+function next(){if(page().guide){if(illustratedGuide&&guideStep<GUIDE_STEPS.length-1){guideStep++;render();}return;}go(index+1);}
+function prev(){if(page().guide&&illustratedGuide&&guideStep>0){guideStep--;render();return;}go(index-1);}
+$('prev').onclick=prev;$('next').onclick=next;$('restart').onclick=()=>go(0);$('openBook').onclick=()=>go(1);
+$('play').onclick=playPause;$('coverAudio').onclick=playPause;$('nose').onclick=()=>go(4,true);
+$('showText').onclick=()=>{$('transcriptTitle').textContent=page().title;$('transcriptText').textContent=page().text;$('transcript').showModal();};
+function updateFull(){const full=!!document.fullscreenElement||fallback;book.classList.toggle('fullscreen-look',full);$('fullscreen').textContent=full?'✕':'⛶';const label=full?'Выйти из полноэкранного режима':'На весь экран';$('fullscreen').setAttribute('aria-label',label);$('fullscreen').title=label;}
+$('fullscreen').onclick=async()=>{
+ if(document.fullscreenElement){await document.exitFullscreen().catch(()=>{});return;}
+ if(fallback){fallback=false;hint.textContent='';updateFull();return;}
+ if(book.requestFullscreen){try{await book.requestFullscreen();if(document.fullscreenElement===book){try{await screen.orientation?.lock?.('landscape');if(document.fullscreenElement!==book)screen.orientation?.unlock?.();}catch{/* ручной поворот */}if(matchMedia('(orientation: portrait)').matches)hint.textContent='Поверни телефон боком, чтобы сделать картинку крупнее.';return;}}catch{/* у некоторых браузеров нет полноэкранного режима для страниц */}}
+ fallback=true;updateFull();hint.textContent='Браузер не убирает свои панели. Поверни телефон боком, чтобы увеличить картинку.';
+};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){try{screen.orientation?.unlock?.();}catch{}hint.textContent='';}updateFull();});
+matchMedia('(orientation: landscape)').addEventListener('change',()=>{if(hint.textContent.includes('Поверни телефон'))hint.textContent='';});
+document.addEventListener('keydown',e=>{if($('transcript').open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==='ArrowRight'){e.preventDefault();next();}if(e.key==='ArrowLeft'){e.preventDefault();prev();}});
+frame.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!e.target.closest('button'))touch={id:e.pointerId,x:e.clientX,y:e.clientY};});
+frame.addEventListener('pointercancel',()=>{touch=null;});
+frame.addEventListener('pointerup',e=>{if(touch?.id!==e.pointerId)return;const dx=e.clientX-touch.x,dy=e.clientY-touch.y;touch=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0&&index<story.length-1)next();else if(dx>0)prev();}});
+render();
+</script>
+</body>
+</html>
