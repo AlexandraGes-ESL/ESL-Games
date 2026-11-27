@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141d32">
+<title>Скай и первая снежинка — для Мирона</title>
+<style>
+ 
+
+:root{color-scheme:dark;--bg:#141d32;--cream:#fff0d7;--muted:#c5d0e4;--pink:#ffc3c5;--line:#52617b;--pad:clamp(8px,2.5vw,22px)}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 45% 18%,#263858,var(--bg) 72%);color:var(--cream);font-family:system-ui,sans-serif}
+button{font:inherit;font-weight:650;color:inherit;min-height:46px;min-width:46px;padding:0 13px;cursor:pointer;border:1px solid var(--line);border-radius:999px;background:#24324d;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.primary{background:var(--cream);color:#22293e;border-color:transparent}.small{padding:0;width:46px;font-size:21px}
+#book{width:100%;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;max-width:1600px;margin:auto;padding:max(8px,env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left));position:relative}
+header{display:flex;align-items:center;gap:8px;min-width:0}.brand{margin-right:auto;min-width:0}.brand strong{display:block;font:700 clamp(17px,4vw,24px) Georgia,serif}.brand span{font-size:12px;color:var(--muted)}
+.stage{display:grid;place-items:center;container-type:size;min-height:0;min-width:0}
+.frame{position:relative;width:100%;width:min(100cqw,calc(100cqh * 1.7916667));max-width:100%;aspect-ratio:43/24;border-radius:clamp(8px,2vw,20px);overflow:hidden;background:#202d48;box-shadow:0 12px 38px #080f2466;touch-action:pan-y}
+.frame img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}.frame.broken img{opacity:0}.image-error{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:10px;gap:10px}
+.nose{position:absolute;left:64.1%;top:59.8%;transform:translate(-50%,-50%);padding:0;width:clamp(48px,14%,88px);height:auto;min-height:48px;aspect-ratio:1;border:0;background:transparent;display:grid;place-items:center}.nose::after{content:'';width:78%;aspect-ratio:1;border-radius:50%;border:2px solid #fff0d7bd;box-shadow:0 0 12px #ffefd7a0}
+.guide{width:min(100%,680px);max-height:100%;overflow:auto;border:1px solid var(--line);background:#202d46;border-radius:18px;padding:clamp(12px,4vw,28px);align-self:center}.guide h1{font:700 clamp(24px,5vw,36px) Georgia,serif;margin:0 0 12px}.guide p{margin:0 0 12px;color:var(--muted)}.guide ol{margin:0;padding-left:26px;line-height:1.6}.guide li+li{margin-top:6px}.guide img{display:block;max-width:100%;max-height:42dvh;margin:0 auto 12px;object-fit:contain}
+footer{text-align:center;display:grid;gap:8px}.caption h1{font:700 clamp(22px,6vw,38px) Georgia,serif;color:var(--cream);margin:0 0 4px}.caption p{margin:0;color:var(--muted);font-size:14px}.navigation,.cover-actions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.navigation .primary{min-width:108px}.page-label{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}.hint{color:var(--pink);font-size:13px;margin:0}.hint:empty{display:none}
+dialog{width:min(90vw,590px);max-height:80dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;background:#202d46;color:var(--cream);padding:22px}dialog::backdrop{background:#0a1023ba}dialog h2{font:700 25px Georgia,serif;margin:0 0 12px}dialog p{line-height:1.6;white-space:pre-line}
+#book.fullscreen-look{max-width:none}
+@media (orientation:landscape) and (max-height:560px){#book{grid-template-rows:minmax(0,1fr) auto;gap:5px}header{position:absolute;z-index:2;top:max(6px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right))}header .brand{display:none}header button{background:#172238ec}.caption{display:none}footer{gap:3px}.guide{max-width:calc(100% - 110px)}}
+@media (max-width:360px){button{padding-inline:10px}.navigation .primary{min-width:91px}}
+
+:root{--sky:radial-gradient(ellipse at 8% 78%,#503e75 0%,transparent 60%),radial-gradient(ellipse at 90% 4%,#486c98 0%,transparent 65%),linear-gradient(145deg,#1b284a,#25365e 58%,#202544)}
+body,#book{background:var(--sky)}
+#book:fullscreen,#book::backdrop{background:var(--sky)}
+#book{isolation:isolate;overflow:hidden}
+#snow{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#snow i{position:absolute;top:0;left:var(--x);width:var(--size);height:var(--size);background:#ebf7ff;border-radius:50%;opacity:var(--opacity);animation:drift var(--duration) var(--delay) linear infinite}
+@keyframes drift{from{transform:translate3d(-16px,-12px,0)}to{transform:translate3d(36px,105dvh,0)}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
+#side{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#839bbd transparent;background:#192849dd;border:1px solid #8097ba70;border-radius:16px;padding:clamp(12px,2vw,24px);text-align:left}
+#side:focus-visible{outline:2px solid var(--cream);outline-offset:-3px}
+#side h2{font:700 clamp(19px,2.5vw,32px) Georgia,serif;margin:0 0 10px;color:var(--cream)}
+#side p{font-size:clamp(15px,1.6vw,19px);line-height:1.48;white-space:pre-line;margin:0;color:#e8edf6}
+.stage{grid-area:art}header{grid-area:head}footer{grid-area:foot}#side{grid-area:text}
+#book{grid-template-areas:'head' 'art' 'foot'}
+#side{display:none}
+.guide{max-width:min(98%,970px);padding:8px;text-align:center;width:100%}.guide svg{display:block;width:100%;max-height:calc(100dvh - 172px);min-height:130px}.guide h1{font-size:clamp(19px,4.5vw,27px);margin:4px 0 8px}.guide .zoom{margin-top:4px}.guide .guide-note{margin:5px 0 0;font-size:13px;color:var(--muted)}
+#chartDialog{width:min(96vw,1040px);max-width:none;max-height:94dvh;padding:12px}#chartDialog svg{display:block;min-width:650px;width:100%;max-height:none}#chartDialog form{margin-bottom:8px}
+@media(min-width:650px) and (orientation:landscape){
+ #book.reading:not(.text-off){grid-template-columns:minmax(0,1fr) minmax(204px,31%);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:'art head' 'art text' 'foot foot';column-gap:clamp(8px,2vw,23px)}
+ #book.reading:not(.text-off) header{position:static;justify-content:flex-end}#book.reading:not(.text-off) header .brand{display:none}
+ #book.reading:not(.text-off) #side:not([hidden]){display:block}
+ #book.reading.text-off header{z-index:2}
+}
+@media(max-height:560px) and (orientation:landscape){#book:not(.reading),#book.text-off,#book.guide-page{grid-template-areas:'art' 'foot';grid-template-rows:minmax(0,1fr) auto}.guide svg{max-height:calc(100dvh - 143px)}}
+</style>
+</head>
+<body>
+<main id="book" aria-label="Скай и первая снежинка">
+<div id="snow" aria-hidden="true"></div>
+<header>
+<div class="brand"><strong>Скай и первая снежинка</strong><span>Книжка для Мирона</span></div>
+<button type="button" id="showText" class="small" aria-label="Показать текст страницы" title="Текст страницы">≡</button>
+<button type="button" id="fullscreen" class="small" aria-label="На весь экран" title="На весь экран">⛶</button>
+</header>
+<div class="stage">
+ <div class="frame" id="frame">
+  <img id="art" alt="" width="2752" height="1536" fetchpriority="high">
+  <button type="button" class="nose" id="nose" aria-label="Дотронуться до снежинки на носу Маршалла" hidden></button>
+  <div class="image-error" id="imageError" hidden>Картинка не загрузилась.<button type="button" id="retryImage">Попробовать ещё</button></div>
+ </div>
+ <section class="guide" id="guide" hidden aria-labelledby="guideTitle">
+  <h1 id="guideTitle">Снежинка для Мирона</h1>
+  <div id="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 604" role="img" aria-label="Шесть шагов: квадрат, прямоугольник, маленький квадрат, треугольник, надрезы и готовая снежинка."><style>text{font-family:system-ui,sans-serif}</style><defs><marker id="foldArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#b44660"/></marker></defs><rect width="1000" height="604" rx="24" fill="#d6e6f3"/><g transform="translate(12 12)"><rect width="320" height="284" rx="19" fill="#eaf4fb" stroke="#a8bfd5" stroke-width="2"/><circle cx="34" cy="34" r="19" fill="#3e587b"/><text x="34" y="42" text-anchor="middle" font-size="23" fill="white">1</text><polygon points="89,56 235,56 235,202 89,202" fill="#fffaf2" stroke="#435a78" stroke-width="3" stroke-linejoin="round"/><path d="M162 56V202" fill="none" stroke="#526987" stroke-width="3" stroke-dasharray="7 6"/><path d="M110 133Q144 104 210 127" fill="none" stroke="#b44660" stroke-width="4" stroke-linecap="round" marker-end="url(#foldArrow)"/><text x="160" y="252" text-anchor="middle" font-size="23" font-weight="700" fill="#273f60">Квадрат пополам</text></g><g transform="translate(340 12)"><rect width="320" height="284" rx="19" fill="#eaf4fb" stroke="#a8bfd5" stroke-width="2"/><circle cx="34" cy="34" r="19" fill="#3e587b"/><text x="34" y="42" text-anchor="middle" font-size="23" fill="white">2</text><polygon points="57,88 263,88 263,190 57,190" fill="#fffaf2" stroke="#435a78" stroke-width="3" stroke-linejoin="round"/><path d="M160 88V190" fill="none" stroke="#526987" stroke-width="3" stroke-dasharray="7 6"/><path d="M87 146Q143 111 230 144" fill="none" stroke="#b44660" stroke-width="4" stroke-linecap="round" marker-end="url(#foldArrow)"/><text x="160" y="252" text-anchor="middle" font-size="23" font-weight="700" fill="#273f60">Ещё раз пополам</text></g><g transform="translate(668 12)"><rect width="320" height="284" rx="19" fill="#eaf4fb" stroke="#a8bfd5" stroke-width="2"/><circle cx="34" cy="34" r="19" fill="#3e587b"/><text x="34" y="42" text-anchor="middle" font-size="23" fill="white">3</text><polygon points="89,56 235,56 235,202 89,202" fill="#fffaf2" stroke="#435a78" stroke-width="3" stroke-linejoin="round"/><path d="M89 56 235 202" fill="none" stroke="#526987" stroke-width="3" stroke-dasharray="7 6"/><path d="M191 101Q166 151 116 165" fill="none" stroke="#b44660" stroke-width="4" stroke-linecap="round" marker-end="url(#foldArrow)"/><text x="160" y="252" text-anchor="middle" font-size="23" font-weight="700" fill="#273f60">Сложите по диагонали</text></g><g transform="translate(12 308)"><rect width="320" height="284" rx="19" fill="#eaf4fb" stroke="#a8bfd5" stroke-width="2"/><circle cx="34" cy="34" r="19" fill="#3e587b"/><text x="34" y="42" text-anchor="middle" font-size="23" fill="white">4</text><polygon points="83,59 83,203 227,203" fill="#fffaf2" stroke="#435a78" stroke-width="3" stroke-linejoin="round"/><path d="M83 203 83 59 227 203" fill="none" stroke="#8093a9" stroke-width="7" opacity=".6"/><text x="160" y="252" text-anchor="middle" font-size="23" font-weight="700" fill="#273f60">Получится треугольник</text></g><g transform="translate(340 308)"><rect width="320" height="284" rx="19" fill="#eaf4fb" stroke="#a8bfd5" stroke-width="2"/><circle cx="34" cy="34" r="19" fill="#3e587b"/><text x="34" y="42" text-anchor="middle" font-size="23" fill="white">5</text><g transform="translate(83 66) scale(1.05)"><polygon points="0,0 156,0 156,156" fill="#fffaf2" stroke="#435a78" stroke-width="3" stroke-linejoin="round"/><path d="M31 0 50 15 68 0Z M108 0H156V156L104 104 100 91 128 103Z" fill="#e8a6ae" stroke="#b44660" stroke-width="2.5" stroke-dasharray="5 4"/></g><text x="160" y="252" text-anchor="middle" font-size="23" font-weight="700" fill="#273f60">Вырезает взрослый</text></g><g transform="translate(668 308)"><rect width="320" height="284" rx="19" fill="#eaf4fb" stroke="#a8bfd5" stroke-width="2"/><circle cx="34" cy="34" r="19" fill="#3e587b"/><text x="34" y="42" text-anchor="middle" font-size="23" fill="white">6</text><g transform="translate(160 130) scale(.64)"><path d="M108.0 0.0 L128.0 103.0 L100.0 91.0 L104.0 104.0 L104.0 104.0 L91.0 100.0 L103.0 128.0 L0.0 108.0 L0.0 108.0 L-103.0 128.0 L-91.0 100.0 L-104.0 104.0 L-104.0 104.0 L-100.0 91.0 L-128.0 103.0 L-108.0 0.0 L-108.0 0.0 L-128.0 -103.0 L-100.0 -91.0 L-104.0 -104.0 L-104.0 -104.0 L-91.0 -100.0 L-103.0 -128.0 L-0.0 -108.0 L-0.0 -108.0 L103.0 -128.0 L91.0 -100.0 L104.0 -104.0 L104.0 -104.0 L100.0 -91.0 L128.0 -103.0 L108.0 -0.0ZM31.0 0.0 L50.0 -15.0 L68.0 0.0 L50.0 15.0ZM0.0 31.0 L15.0 50.0 L0.0 68.0 L-15.0 50.0ZM-31.0 0.0 L-50.0 15.0 L-68.0 0.0 L-50.0 -15.0ZM-0.0 -31.0 L-15.0 -50.0 L-0.0 -68.0 L15.0 -50.0Z" fill-rule="evenodd" fill="#fffaf2" stroke="#435a78" stroke-width="3" stroke-linejoin="round"/></g><text x="160" y="252" text-anchor="middle" font-size="23" font-weight="700" fill="#273f60">Разверните!</text></g></svg></div>
+  <p class="guide-note">Тонкая квадратная бумага. Ножницами вырезает взрослый.</p>
+  <button type="button" id="zoomChart" class="zoom">Увеличить схему</button>
+ </section>
+</div>
+<aside id="side" aria-labelledby="sideTitle" tabindex="0" hidden><h2 id="sideTitle"></h2><p id="sideText"></p></aside>
+<footer>
+ <div class="caption" id="coverCaption"><h1>Скай и первая снежинка</h1><p>Сказка для Мирона</p></div>
+ <div class="cover-actions" id="coverActions"><button type="button" id="coverAudio">▶ Слушать</button><button type="button" class="primary" id="openBook">Открыть книгу →</button></div>
+ <div class="navigation" id="nav" hidden>
+  <button type="button" class="small" id="prev" aria-label="Назад">‹</button>
+  <button type="button" class="primary" id="play">▶ Слушать</button>
+  <button type="button" id="next">Дальше ›</button>
+  <button type="button" id="restart" hidden>К обложке</button>
+  <span class="page-label" id="counter" aria-live="polite"></span>
+ </div>
+ <p id="hint" class="hint" role="status"></p>
+</footer>
+<audio id="audio" preload="none"></audio>
+<dialog id="transcript" aria-labelledby="transcriptTitle"><h2 id="transcriptTitle"></h2><p id="transcriptText"></p><form method="dialog"><button type="submit" class="primary">Закрыть</button></form></dialog>
+<dialog id="chartDialog" aria-label="Крупная схема снежинки"><form method="dialog"><button type="submit" class="primary">Закрыть схему</button></form><div id="bigChart"></div></dialog>
+<noscript>Чтобы листать книгу и слушать запись, включите JavaScript.</noscript>
+</main>
+<script>
+'use strict';
+// Все MP3 лежат рядом с book.html. После загрузки новых кадров заполните настройки здесь.
+const SLEEP = { image: '', audio: '' }; // например: { image: 'sleep.jpg', audio: 'sleep.mp3' }
+const story = [
+ ['A','Скай и первая снежинка','Сказка для Мирона.'],
+ ['C','Тук-тук!','В тот вечер Скай приболела и лежала под розовым пледом. Она уже почти задремала, как вдруг…\nТук-тук! Кто это стучит в окошко?'],
+ ['H','Гончик за окном','За стеклом показались два острых уха. Это был Гончик!\n— Скай, смотри! — шепнул он и чуть-чуть подвинулся.'],
+ ['M','Снежинка на носу','Рядом с Гончиком выглянул Маршалл. А на чёрном носу у него сидела белая снежинка.\n— Я поймал снежинку! — прошептал Маршалл. — Только носу не говорите.'],
+ ['O','Апчхи!','Апчхи! Каска съехала набок, а снежинка слетела с носа.\n— Ой, — сказал Маршалл. — А где она?'],
+ ['Q','Тогда мы придём к тебе','— Скай, ты сегодня с нами гулять не пойдёшь? — спросил Гончик.\n— Я приболела. Мне лучше полежать. А снег посмотреть хочется.\n— Тогда мы придём к тебе! — сказал Гончик.\n— И я придумал, что мы принесём, — добавил Маршалл.'],
+ ['R','Чик-чик!','Гончик сложил листочек уголком.\n— А здесь сделаем дырочку? — предложила Скай.\nМаршалл взял ножницы. Чик!\n— А теперь разворачиваем…'],
+ ['S','Снежинка, которая не тает','В коридоре затопали лапы. Маршалл положил на плед большую белую снежинку.\n— Вот! Эта не растает.\n— А у неё лучик загнулся. Как твоё ухо!\n— Давай повесим её на окно, — предложил Гончик.'],
+ ['T','Мирон, смотри!','Гончик прикрепил снежинку к стеклу. За окном летели маленькие снежинки, а большая осталась на месте. Щенки устроились поудобнее.\n— Мирон, смотри! Первый снег. Хочешь посмотреть с нами? Я тебе оставила уголок пледа.\nТак они и сидели: Скай, Гончик, Маршалл и Мирон. Вместе смотрели на снег за окном.']
+].map(([id,title,text],i)=>({image:`https://i.yapx.ru/ecnd${id}.jpg`,title,text,audio:i?`page-${i}.mp3`:'cover.mp3'}));
+if(SLEEP.image) story.push({...SLEEP,title:'Скай уснула',text:'Так они и сидели, пока Скай не уснула. А за окном всё шёл снег.'});
+const pages = [...story,{title:'Снежинка для Мирона',audio:'final-instruction.mp3',guide:true}];
+const $ = id=>document.getElementById(id);
+const book=$('book'), audio=$('audio'), art=$('art'), frame=$('frame'), hint=$('hint');
+let index=0, textOff=false, mediaVersion=0, loadedAudio='', touch=null, fallback=false;
+const page=()=>pages[index];
+const preloads=new Map();
+function preload(url){if(!url||preloads.has(url))return;const img=new Image();img.decoding='async';img.src=url;preloads.set(url,img);if(preloads.size>3)preloads.delete(preloads.keys().next().value);}
+function setArt(src){frame.classList.remove('broken');$('imageError').hidden=true;art.src=src;}
+art.addEventListener('error',()=>{if(page().guide)return;frame.classList.add('broken');$('imageError').hidden=false;$('nose').hidden=true;});
+art.addEventListener('load',()=>{if(index===3&&art.currentSrc===page().image)$('nose').hidden=false;preload(pages[index+1]?.image);});
+$('retryImage').onclick=()=>setArt(page().image);
+function syncAudio(){const label=audio.paused||audio.ended?'▶ Слушать':'❚❚ Пауза';$('play').textContent=label;$('coverAudio').textContent=label;}
+for(const event of ['play','playing','pause','ended','emptied'])audio.addEventListener(event,syncAudio);
+audio.addEventListener('error',()=>{if(loadedAudio)hint.textContent='Запись не загрузилась. Попробуй ещё раз.';});
+function resetAudio(){mediaVersion++;loadedAudio='';audio.pause();audio.removeAttribute('src');audio.load();syncAudio();}
+async function playPause(){const url=page().audio;if(!url)return;const version=++mediaVersion;
+ if(!audio.paused){audio.pause();return;}
+ hint.textContent='';if(loadedAudio!==url||audio.error){audio.src=url;loadedAudio=url;}else if(audio.ended){audio.currentTime=0;}
+ try{await audio.play();}catch(err){if(version===mediaVersion&&err.name!=='AbortError')hint.textContent='Не удалось включить звук. Нажми «Слушать» ещё раз.';}
+ if(version===mediaVersion)syncAudio();
+}
+function render(){const p=page(),cover=index===0;
+ $('coverCaption').hidden=!cover;$('coverActions').hidden=!cover;$('nav').hidden=cover;
+ $('play').hidden=!p.audio;$('coverAudio').hidden=!p.audio;
+ $('showText').hidden=p.guide;$('guide').hidden=!p.guide;frame.hidden=!!p.guide;
+ if(!p.guide){art.alt=p.title;if(art.getAttribute('src')!==p.image)setArt(p.image);}
+ $('nose').hidden=index!==3||!art.complete||!art.naturalWidth||art.currentSrc!==p.image;
+ const lastStory=index===story.length-1;
+ book.classList.toggle('reading',!cover&&!p.guide);book.classList.toggle('guide-page',!!p.guide);
+ $('side').hidden=cover||!!p.guide;$('sideTitle').textContent=p.title;$('sideText').textContent=p.text||'';$('side').scrollTop=0;
+ $('next').hidden=!!p.guide;
+ $('next').textContent=lastStory?'Сделать снежинку ❄':'Дальше ›';
+ $('restart').hidden=!lastStory&&!p.guide;
+ textButton();
+ $('counter').textContent=cover?'':p.guide?'Бонус':`${index} / ${story.length-1}`;
+}
+function go(to){if(to<0||to>=pages.length||to===index)return;resetAudio();index=to;hint.textContent='';render();if(index>0&&page().audio)void playPause();}
+function next(){go(index+1);}
+function prev(){go(index-1);}
+$('prev').onclick=prev;$('next').onclick=next;$('restart').onclick=()=>go(0);$('openBook').onclick=()=>go(1);
+$('play').onclick=playPause;$('coverAudio').onclick=playPause;$('nose').onclick=()=>go(4);
+const wide=matchMedia('(min-width:650px) and (orientation:landscape)');
+function textButton(){const toggle=wide.matches&&index>0&&!page().guide;const label=toggle&&!textOff?'Скрыть текст':'Показать текст';$('showText').setAttribute('aria-label',label);$('showText').title=label;if(toggle)$('showText').setAttribute('aria-expanded',String(!textOff));else $('showText').removeAttribute('aria-expanded');}
+wide.addEventListener('change',textButton);
+$('showText').onclick=()=>{if(wide.matches&&index>0){textOff=!textOff;book.classList.toggle('text-off',textOff);textButton();return;}$('transcriptTitle').textContent=page().title;$('transcriptText').textContent=page().text;$('transcript').showModal();};
+$('zoomChart').onclick=()=>{if(!$('bigChart').firstChild){const clone=$('chart').querySelector('svg').cloneNode(true);clone.querySelector('#foldArrow').id='foldArrowZoom';for(const item of clone.querySelectorAll('[marker-end]'))item.setAttribute('marker-end','url(#foldArrowZoom)');$('bigChart').append(clone);}$('chartDialog').showModal();};
+for(let i=0;i<23;i++){const flake=document.createElement('i');for(const [key,val] of Object.entries({x:`${(i*37.31)%100}%`,size:`${2+(i%4)}px`,opacity:`${.18+(i%5)*.07}`,duration:`${15+(i*3)%19}s`,delay:`-${(i*7)%24}s`}))flake.style.setProperty('--'+key,val);$('snow').append(flake);}
+function updateFull(){const full=!!document.fullscreenElement||fallback;book.classList.toggle('fullscreen-look',full);$('fullscreen').textContent=full?'✕':'⛶';const label=full?'Выйти из полноэкранного режима':'На весь экран';$('fullscreen').setAttribute('aria-label',label);$('fullscreen').title=label;}
+$('fullscreen').onclick=async()=>{
+ if(document.fullscreenElement){await document.exitFullscreen().catch(()=>{});return;}
+ if(fallback){fallback=false;hint.textContent='';updateFull();return;}
+ if(book.requestFullscreen){try{await book.requestFullscreen();if(document.fullscreenElement===book){try{await screen.orientation?.lock?.('landscape');if(document.fullscreenElement!==book)screen.orientation?.unlock?.();}catch{/* ручной поворот */}if(matchMedia('(orientation: portrait)').matches)hint.textContent='Поверни телефон боком, чтобы сделать картинку крупнее.';return;}}catch{/* у некоторых браузеров нет полноэкранного режима для страниц */}}
+ fallback=true;updateFull();hint.textContent='Браузер не убирает свои панели. Поверни телефон боком, чтобы увеличить картинку.';
+};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){try{screen.orientation?.unlock?.();}catch{}hint.textContent='';}updateFull();});
+matchMedia('(orientation: landscape)').addEventListener('change',()=>{if(hint.textContent.includes('Поверни телефон'))hint.textContent='';});
+document.addEventListener('keydown',e=>{if($('transcript').open||$('chartDialog').open||e.target.closest('#side')||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==='ArrowRight'){e.preventDefault();next();}if(e.key==='ArrowLeft'){e.preventDefault();prev();}});
+frame.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!e.target.closest('button'))touch={id:e.pointerId,x:e.clientX,y:e.clientY};});
+frame.addEventListener('pointercancel',()=>{touch=null;});
+frame.addEventListener('pointerup',e=>{if(touch?.id!==e.pointerId)return;const dx=e.clientX-touch.x,dy=e.clientY-touch.y;touch=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0&&index<story.length-1)next();else if(dx>0)prev();}});
+render();
+</script>
+</body>
+</html>
