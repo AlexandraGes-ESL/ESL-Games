@@ -27,7 +27,7 @@
     .action{border:0;border-radius:12px;background:var(--teal);color:#fff;padding:11px 16px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #164b48;transition:transform .15s,filter .15s}.action:hover{filter:brightness(1.08);transform:translateY(-1px)}.action:active{transform:translateY(2px);box-shadow:0 1px 0 #164b48}.action.secondary{background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:0 3px 0 #ded5c5}.action.coral{background:var(--red);box-shadow:0 4px 0 #963e34}
     .bingo-layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:stretch}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
     .job-card{position:relative;min-height:142px;border:2px solid #eadfc9;border-radius:18px;background:#fffefa;cursor:pointer;padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:.18s;overflow:hidden}
-    .job-card:hover{transform:translateY(-3px);border-color:#c6a86a;box-shadow:0 7px 15px #68552b19}.job-card img{width:min(100%,110px);height:95px;object-fit:contain;filter:drop-shadow(0 3px 2px #503b211c)}.job-card span{font-size:12px;font-weight:900;line-height:1.1;text-align:center}.job-card.selected{background:#eff8ef;border-color:#6ba879}.job-card.selected:after{content:"✓";position:absolute;top:6px;right:8px;background:#4a9a64;color:white;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:900}.job-card.win{animation:win .55s ease 2}
+    .job-card:hover{transform:translateY(-3px);border-color:#c6a86a;box-shadow:0 7px 15px #68552b19}.job-card img{width:min(100%,132px);height:122px;object-fit:contain;filter:drop-shadow(0 3px 2px #503b211c)}.job-card.selected{background:#eff8ef;border-color:#6ba879}.job-card.selected:after{content:"✓";position:absolute;top:6px;right:8px;background:#4a9a64;color:white;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:900}.job-card.win{animation:win .55s ease 2}
     .side-panel{background:#f4efe2;border:1px solid #e9dfcc;border-radius:18px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}.mascot{width:118px;height:150px;object-fit:contain;filter:drop-shadow(0 5px 4px #503b211b)}.speech{font-weight:900;font-size:17px;line-height:1.3}.hint{font-size:12px;color:var(--muted);line-height:1.45}.progress{height:8px;background:#e4ddce;border-radius:9px;width:100%;overflow:hidden}.progress>i{height:100%;display:block;background:var(--gold);width:0%;transition:width .3s}
     .word-grid{display:grid;grid-template-columns:repeat(15,minmax(24px,1fr));gap:4px;max-width:670px;margin:18px auto;padding:12px;background:#f5eee0;border-radius:18px;border:1px solid #e5dac4;user-select:none;touch-action:manipulation}
     .letter{aspect-ratio:1;border:0;border-radius:7px;background:#fffdf8;font-weight:900;font-size:clamp(11px,1.6vw,17px);cursor:pointer;color:#36534d}.letter:hover{background:#f6e5bd}.letter.path{background:#f5d88c}.letter.found{background:#b8d9bb;color:#1c5233}.words-list{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0 6px}.word-chip{background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:999px;font-size:12px;font-weight:900}.word-chip.done{text-decoration:line-through;color:#668d68;background:#eff8ef;border-color:#bdd8ba}
@@ -36,14 +36,22 @@
     .footer{padding:12px 22px 16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:11px;flex-wrap:wrap}
     .overlay{position:fixed;z-index:10;inset:0;background:linear-gradient(135deg,#143c3bdc,#1b514ce8);display:grid;place-items:center;padding:20px;color:#fff}.load-card{width:min(440px,100%);border:1px solid #ffffff55;background:#ffffff12;backdrop-filter:blur(14px);border-radius:24px;padding:30px;text-align:center;box-shadow:0 20px 70px #102d2d55}.load-card img{width:92px;height:110px;object-fit:contain}.load-card h2{margin:8px 0;font-size:26px}.load-card p{color:#e2eeea;margin:7px 0 18px}.loadbar{height:10px;background:#ffffff30;border-radius:20px;overflow:hidden}.loadbar i{height:100%;width:0;display:block;background:#f1c86f;border-radius:20px;transition:width .2s}.load-meta{font-size:12px;color:#dbe9e4;margin-top:9px}.start-btn{margin-top:18px;background:#f1c86f;color:#243c36;border:0;border-radius:13px;padding:12px 22px;font-weight:900;cursor:pointer}.start-btn:disabled{opacity:.5;cursor:wait}.hidden{display:none!important}.confetti{animation:pop .45s ease}
     @keyframes win{50%{transform:scale(1.05) rotate(-1deg);box-shadow:0 0 0 5px #f1c86f55}}@keyframes pop{50%{transform:scale(1.12)}}
-    @media(max-width:760px){.bingo-layout{grid-template-columns:1fr}.side-panel{display:grid;grid-template-columns:75px 1fr;grid-template-rows:auto auto;text-align:left;justify-items:start;gap:8px 13px}.mascot{width:72px;height:88px;grid-row:span 2}.speech{font-size:15px}.side-panel .hint{align-self:start}.hero{padding:18px}.hero-character{height:88px;width:76px}.game{padding:15px}.job-card{min-height:125px}.job-card img{height:79px}}
-    @media(max-width:430px){.app{padding:10px}.topbar{margin-bottom:10px}.brand-title{font-size:16px}.top-actions .pill{padding:7px 9px;font-size:11px}.controls{padding:12px}.group-label{width:100%}.round-select{max-width:100%;width:100%}.job-card{min-height:112px;padding:5px}.job-card img{height:67px}.job-card span{font-size:11px}.word-grid{gap:2px;padding:7px}.letter{border-radius:4px}}
+    @media(max-width:760px){.bingo-layout{grid-template-columns:1fr}.side-panel{display:grid;grid-template-columns:75px 1fr;grid-template-rows:auto auto;text-align:left;justify-items:start;gap:8px 13px}.mascot{width:72px;height:88px;grid-row:span 2}.speech{font-size:15px}.side-panel .hint{align-self:start}.hero{padding:18px}.hero-character{height:88px;width:76px}.game{padding:15px}.job-card{min-height:125px}.job-card img{height:105px}}
+    @media(max-width:430px){.app{padding:10px}.topbar{margin-bottom:10px}.brand-title{font-size:16px}.top-actions .pill{padding:7px 9px;font-size:11px}.controls{padding:12px}.group-label{width:100%}.round-select{max-width:100%;width:100%}.job-card{min-height:100px;padding:4px}.job-card img{height:88px}.word-grid{gap:2px;padding:7px}.letter{border-radius:4px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+    .search-layout{display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,2.9fr) minmax(130px,1fr);gap:16px;align-items:start;max-width:1030px;margin:0 auto}
+    .word-grid{width:100%;min-width:0;margin:0;grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(1px,.4vw,4px);padding:clamp(4px,1vw,12px);touch-action:none}
+    .letter{min-width:0;padding:0;display:grid;place-items:center;-webkit-touch-callout:none}.letter.path{background:#f5d88c;color:#36534d}.letter:focus-visible{z-index:1;outline-offset:-2px}
+    .words-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}.word-chip{display:block;font-size:clamp(15px,1.6vw,20px);line-height:1.2;overflow-wrap:anywhere}.word-chip.done{color:#35603d}
+    .spell-box{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:center}.spell-figure{margin:0;border:1px solid var(--line);border-radius:20px;background:#f6efe0;min-width:0}.spell-image{width:100%;height:clamp(245px,32vw,375px);margin:0;padding:12px}.hangman{display:flex;justify-content:center;flex-wrap:wrap;gap:.3em .65em;letter-spacing:0;font-size:clamp(17px,3.5vw,32px)}.spell-word{display:inline-flex;gap:.12em}.spell-slot{display:inline-grid;place-items:center;min-width:.72em;border-bottom:2px solid #a5b9b2;line-height:1.2}
+    .action:disabled{opacity:.58;cursor:default;transform:none;filter:none}
+    @media(max-width:780px){.search-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:600px}.word-grid{grid-area:1/1/2/3}.words-list{grid-row:2}}
+    @media(max-width:600px){.spell-box{display:flex;flex-direction:column-reverse}.spell-panel,.spell-figure{width:100%}.spell-image{height:clamp(185px,48vw,245px)}}
   </style>
 </head>
 <body>
 <div class="veil"></div>
-<div class="app">
+<div class="app" inert>
   <header class="topbar">
     <div class="brand"><div class="brand-mark" aria-hidden="true">❄</div><div><div class="brand-title">WINTER JOBS</div><div class="brand-sub">Clay Club · vocabulary games</div></div></div>
     <div class="top-actions"><button class="pill" id="soundToggle" type="button" aria-pressed="true">🔊 Voice on</button><button class="pill" id="restartBtn" type="button">↻ New round</button></div>
@@ -78,7 +86,10 @@
     {label:'Care, travel & action', ids:['doctor','nurse','flight-attendant','pilot','footballer','musician','police-officer','soldier','taxi-driver','teacher']}
   ];
   const GIFS = ['character-listening.gif','character-neutral.gif','character-thinking.gif'];
-  const MASCOT = {neutral:'character-neutral.png', listening:'character-listening.gif', thinking:'character-thinking.gif', happy:'character-happy.png'};
+  const MASCOT = {neutral:'character-neutral.png', listening:'character-listening.png', thinking:'character-thoughtful.png', happy:'character-happy.png'};
+  const MOTION = {neutral:GIFS[1],listening:GIFS[0],thinking:GIFS[2]};
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const failedImages = new Set();
   const BACKGROUND = 'https://i.yapx.ru/edVPg.jpg';
   const state = {mode:'bingo',block:0,voice:true,called:new Set(),marked:new Set(),board:[],bingoDone:false,wordGrid:[],wordPaths:[],foundWords:new Set(),selectedCell:null,hangWord:null,guessed:new Set(),mistakes:0,spellQueue:[],spellIndex:0};
   const $ = s => document.querySelector(s), game = $('#game'), mascotImg = $('.hero-character');
@@ -87,7 +98,7 @@
   const imgPath = id => `./${id}.png`;
 
   // Preload every profession illustration, the mascot states (PNG + GIF), and the room background.
-  const preloadList = [...JOBS.map(j=>imgPath(j.id)), './character-happy.png','./character-thoughtful.png', ...GIFS.map(f=>`./${f}`), BACKGROUND];
+  const preloadList = [...JOBS.map(j=>imgPath(j.id)), ...Object.values(MASCOT).map(f=>`./${f}`), ...GIFS.map(f=>`./${f}`), BACKGROUND];
   let loaded=0,failed=0;
   $('#loadMeta').textContent=`0 / ${preloadList.length} images`;
   $('#startBtn').textContent='Loading…';
@@ -96,46 +107,200 @@
     $('#loadMeta').textContent=`${loaded} / ${preloadList.length} images${failed?` · ${failed} unavailable`:''}`;
     if(loaded>=preloadList.length){$('#startBtn').disabled=false;$('#startBtn').textContent='Open the agency →'; $('#loadMeta').textContent=failed?`${loaded-failed} ready · ${failed} unavailable (the game can still start)`:`All ${loaded} images ready`}
   }
-  preloadList.forEach(src=>{const im=new Image();im.onload=()=>{loaded++;finishPreload()};im.onerror=()=>{loaded++;failed++;finishPreload()};im.src=src});
-  $('#startBtn').addEventListener('click',()=>$('#preloader').classList.add('hidden'));
+  preloadList.forEach(src=>{
+    const im=new Image();
+    const timer=setTimeout(()=>settle(false),25000);
+    function settle(ok){clearTimeout(timer);im.onload=im.onerror=null;if(!ok){failed++;failedImages.add(src)}loaded++;finishPreload()}
+    im.onload=()=>settle(true);im.onerror=()=>settle(false);im.src=src;
+  });
+  $('#startBtn').addEventListener('click',()=>{ $('#preloader').classList.add('hidden'); $('.app').inert=false; resetMode(); $('#callBtn')?.focus(); });
 
   const select = $('#roundSelect'); BLOCKS.forEach((b,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${b.label}`;select.append(o)});
-  function speak(text){if(!state.voice||!('speechSynthesis' in window))return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.86;u.pitch=1.02; const voices=speechSynthesis.getVoices();const v=voices.find(x=>/^en(-|_)/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
-  function mascot(stateName){mascotImg.src='./'+(MASCOT[stateName]||MASCOT.neutral)}
-  function resetMode(){state.called.clear();state.marked.clear();state.bingoDone=false;state.board=[];state.foundWords.clear();state.selectedCell=null;state.hangWord=null;state.guessed.clear();state.mistakes=0;state.spellQueue=[];state.spellIndex=0;state.wordGrid=[];state.wordPaths=[];render()}
+  function speak(text,onError){if(!state.voice||!('speechSynthesis' in window))return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.86;u.pitch=1.02; const voices=speechSynthesis.getVoices();const v=voices.find(x=>/^en(-|_)/i.test(x.lang));if(v)u.voice=v;u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')onError?.()};speechSynthesis.speak(u)}
+  function mascot(stateName){
+    const gif=`./${MOTION[stateName]}`, still=`./${MASCOT[stateName] || MASCOT.neutral}`;
+    const src=stateName!=='neutral' && MOTION[stateName] && !reduceMotion.matches && !failedImages.has(gif)?gif:still;
+    const image=$('#sideMascot') || mascotImg;
+    if(image.getAttribute('src')!==src)image.src=src;
+    if(image!==mascotImg)mascotImg.src='./'+MASCOT.neutral;
+  }
+  function resetMode(){window.speechSynthesis?.cancel();state.lastCalled=null;state.pendingCall=false;state.called.clear();state.marked.clear();state.bingoDone=false;state.board=[];state.foundWords.clear();state.selectedCell=null;state.hangWord=null;state.guessed.clear();state.mistakes=0;state.spellQueue=[];state.spellIndex=0;state.spellScore=0;state.spellDone=false;state.wordGrid=[];state.wordPaths=[];render()}
   function bingo(){
     const jobs=currentJobs(); state.board=shuffle(jobs).slice(0,9);state.called.clear();state.marked.clear();state.bingoDone=false;mascot('neutral');
-    game.innerHTML=`<div class="status-row"><div><div class="status">🎧 Listen and mark the job</div><div class="small-muted">Make a line of three to call BINGO. One job is a decoy!</div></div><div class="group"><button class="action" id="callBtn">▶ Hear a job</button><button class="action secondary" id="repeatBtn">↻ Repeat</button></div></div><div class="bingo-layout"><div class="board" id="board"></div><aside class="side-panel"><img class="mascot" id="sideMascot" src="./character-neutral.png" alt="Dispatcher"><div class="speech" id="speech">Ready to fill a vacancy?</div><div class="hint" id="hint">Listen carefully, then tap the matching picture.</div><div class="progress"><i id="roundProgress"></i></div><div class="small-muted" id="callCount">0 of 10 calls</div></aside></div><div class="feedback" id="feedback" role="status"></div>`;
-    drawBoard(); $('#callBtn').onclick=callJob;$('#repeatBtn').onclick=repeatJob;
+    game.innerHTML=`<div class="status-row"><div><div class="status">🎧 Listen and mark the job</div><div class="small-muted">Get three in a row. One job won’t be on your board.</div></div><div class="group"><button class="action" id="callBtn">▶ Hear a job</button><button class="action secondary" id="repeatBtn" disabled>↻ Repeat</button><button class="action secondary" id="absentBtn" disabled>Not on my board</button></div></div><div class="bingo-layout"><div class="board" id="board"></div><aside class="side-panel"><img class="mascot" id="sideMascot" src="./character-neutral.png" alt="Dispatcher"><div class="speech" id="speech">Ready to fill a vacancy?</div><div class="hint" id="hint">Listen carefully, then tap the matching picture.</div><div class="progress"><i id="roundProgress"></i></div><div class="small-muted" id="callCount">0 of 10 calls</div></aside></div><div class="feedback" id="feedback" role="status"></div>`;
+    drawBoard(); $('#callBtn').onclick=callJob;$('#repeatBtn').onclick=repeatJob;$('#absentBtn').onclick=()=>markJob(null,null);
   }
-  function drawBoard(){const board=$('#board');board.innerHTML='';state.board.forEach(job=>{const b=document.createElement('button');b.className='job-card'+(state.marked.has(job.id)?' selected':'');b.type='button';b.setAttribute('aria-label',job.name);b.innerHTML=`<img src="${imgPath(job.id)}" alt=""><span>${job.name}</span>`;b.onclick=()=>markJob(job.id,b);board.append(b)})}
-  function callJob(){if(state.bingoDone)return;const pool=currentJobs().filter(j=>!state.called.has(j.id));if(!pool.length){$('#feedback').textContent='All jobs called! Start a new round to play again.';return}const j=pool[Math.floor(Math.random()*pool.length)];state.lastCalled=j;state.called.add(j.id);$('#speech').textContent='Who is it?';$('#hint').textContent='Listen to the word. You can replay it before choosing.';$('#callCount').textContent=`${state.called.size} of 10 calls`;$('#roundProgress').style.width=(state.called.size*10)+'%';$('#sideMascot').src='./character-listening.gif';mascot('listening');speak(j.name);$('#feedback').textContent='';}
-  function repeatJob(){if(state.lastCalled)speak(state.lastCalled.name)}
-  function markJob(id,el){if(!state.lastCalled){$('#feedback').textContent='Press “Hear a job” first.';return}if(state.marked.has(id))return;if(id===state.lastCalled.id){state.marked.add(id);el.classList.add('selected');$('#speech').textContent='That’s right!';$('#hint').textContent=`${state.lastCalled.name} — nicely spotted.`;$('#feedback').textContent='Correct!';$('#feedback').className='feedback good';$('#sideMascot').src='./character-happy.png';mascot('happy');speak('Correct! '+state.lastCalled.name);if(hasLine()){state.bingoDone=true;$('#speech').textContent='Bingo!';$('#hint').textContent='Vacancy filled. Brilliant listening!';$('#feedback').textContent='BINGO! A line of three!';document.querySelectorAll('.job-card.selected').forEach(c=>c.classList.add('win'));speak('Bingo! Well done!')}}else{$('#feedback').textContent='Not that one — listen again and try another.';$('#feedback').className='feedback bad';$('#sideMascot').src='./character-thinking.gif';mascot('thinking');speak('Try again.')}}
-  function hasLine(){const ix=[...state.board.keys()].filter(i=>state.marked.has(state.board[i].id));const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];return lines.some(l=>l.every(i=>ix.includes(i)))}
-  function wordsearch(){const words=currentJobs();const size=15;state.wordGrid=Array.from({length:size},()=>Array(size).fill(''));state.wordPaths=[];state.foundWords.clear();const dirs=[[1,0],[0,1],[1,1],[-1,1]];
-    const ordered=shuffle(words).sort((a,b)=>b.name.replaceAll(' ','').length-a.name.replaceAll(' ','').length);
-    ordered.forEach(job=>{const word=job.name.replaceAll(' ','').toUpperCase();let placed=false;for(let tries=0;tries<500&&!placed;tries++){const [dx,dy]=dirs[Math.floor(Math.random()*dirs.length)];const x0=Math.floor(Math.random()*size),y0=Math.floor(Math.random()*size),x1=x0+dx*(word.length-1),y1=y0+dy*(word.length-1);if(x1<0||x1>=size||y1<0||y1>=size)continue;let ok=true;for(let k=0;k<word.length;k++){const ch=state.wordGrid[y0+dy*k][x0+dx*k];if(ch&&ch!==word[k]){ok=false;break}}if(ok){const path=[];for(let k=0;k<word.length;k++){const cell={x:x0+dx*k,y:y0+dy*k};state.wordGrid[cell.y][cell.x]=word[k];path.push(cell)}state.wordPaths.push({id:job.id,word,path});placed=true}}if(!placed)console.warn('Could not place',job.name)});
-    const abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ';state.wordGrid=state.wordGrid.map(row=>row.map(ch=>ch||abc[Math.floor(Math.random()*abc.length)]));mascot('thinking');
-    game.innerHTML=`<div class="status-row"><div><div class="status">🔎 Find all 10 jobs hidden in the letter board</div><div class="small-muted">Words go across, down, or diagonally. Click the first and last letter.</div></div><button class="action secondary" id="sayWords">🔊 Hear the job list</button></div><div class="word-grid" id="wordGrid" role="grid" aria-label="Word search puzzle"></div><div class="words-list" id="wordList"></div><div class="feedback" id="feedback" role="status">Choose the start and end letter of a word.</div>`;
-    const el=$('#wordGrid');state.wordGrid.forEach((row,y)=>row.forEach((ch,x)=>{const b=document.createElement('button');b.type='button';b.className='letter';b.textContent=ch;b.dataset.x=x;b.dataset.y=y;b.setAttribute('aria-label',`${ch} row ${y+1} column ${x+1}`);b.onclick=()=>selectWordCell(x,y,b);el.append(b)}));
-    $('#wordList').innerHTML=words.map(j=>`<span class="word-chip" id="chip-${j.id}">${j.name}</span>`).join('');$('#sayWords').onclick=()=>speak(words.map(j=>j.name).join('. '));
+  function drawBoard(){const board=$('#board');board.innerHTML='';state.board.forEach(job=>{const b=document.createElement('button');b.className='job-card'+(state.marked.has(job.id)?' selected':'');b.type='button';b.setAttribute('aria-label',job.name);b.setAttribute('aria-pressed','false');b.innerHTML=`<img src="${imgPath(job.id)}" alt="">`;b.onclick=()=>markJob(job.id,b);board.append(b)})}
+  function updateBingoButtons(){
+    $('#callBtn').disabled=state.pendingCall||state.bingoDone||state.called.size===10;
+    $('#repeatBtn').disabled=!state.lastCalled||state.bingoDone;
+    $('#absentBtn').disabled=!state.pendingCall||state.bingoDone;
   }
-  function selectWordCell(x,y,button){if(!state.selectedCell){state.selectedCell={x,y};button.classList.add('path');$('#feedback').textContent='Now click the last letter.';return}const a=state.selectedCell,b={x,y};state.selectedCell=null;document.querySelectorAll('.letter.path').forEach(c=>c.classList.remove('path'));if(a.x===b.x&&a.y===b.y){$('#feedback').textContent='Choose a different end letter.';return}const dx=Math.sign(b.x-a.x),dy=Math.sign(b.y-a.y),steps=Math.max(Math.abs(b.x-a.x),Math.abs(b.y-a.y));if(Math.abs(b.x-a.x)!==0&&Math.abs(b.y-a.y)!==0&&Math.abs(b.x-a.x)!==Math.abs(b.y-a.y)){ $('#feedback').textContent='Pick a straight line: across, down, or diagonal.';return}const path=[];for(let k=0;k<=steps;k++)path.push({x:a.x+dx*k,y:a.y+dy*k});const text=path.map(p=>state.wordGrid[p.y][p.x]).join('');const rev=[...text].reverse().join('');const found=state.wordPaths.find(w=>w.word===text||w.word===rev);if(found&&!state.foundWords.has(found.id)){state.foundWords.add(found.id);paintPath(found.path);$(`#chip-${found.id}`).classList.add('done');$('#feedback').textContent=`Found ${jobById(found.id).name}!`;$('#feedback').className='feedback good';speak(jobById(found.id).name);if(state.foundWords.size===10){$('#feedback').textContent='All 10 jobs found — brilliant!';speak('Brilliant! All jobs found!');mascot('happy')}}else{$('#feedback').textContent='No job there yet — try another line.';$('#feedback').className='feedback'} }
-  function paintPath(path){path.forEach(p=>{const c=document.querySelector(`.letter[data-x="${p.x}"][data-y="${p.y}"]`);if(c)c.classList.add('found')})}
-  function hangman(){if(!state.spellQueue.length||state.spellIndex>=state.spellQueue.length){state.spellQueue=shuffle(currentJobs());state.spellIndex=0}state.hangWord=state.spellQueue[state.spellIndex];state.guessed=new Set();state.mistakes=0;mascot('neutral');renderHang();}
-  function renderHang(){const j=state.hangWord;const answer=j.name.replaceAll(' ','').toUpperCase();const won=[...answer].every(c=>state.guessed.has(c));const lost=state.mistakes>=6;const shown=[...j.name.toUpperCase()].map(c=>c===' '?'　':state.guessed.has(c)?c:'_').join(' ');game.innerHTML=`<div class="status-row"><div><div class="status">🔤 Spell the job</div><div class="small-muted">Listen, then guess the letters. Spaces are shown as small gaps.</div></div><div class="small-muted">Job ${Math.min(state.spellIndex+1,state.spellQueue.length)} of 10</div></div><div class="spell-box"><img class="spell-image" src="${imgPath(j.id)}" alt=""><button class="action secondary" id="hearSpell">🔊 Hear the word</button><div class="hangman" aria-label="spelling">${shown}</div><div class="small-muted">Mistakes: ${state.mistakes} / 6</div><div class="letter-bank" id="letterBank"></div><div class="feedback ${won?'good':lost?'bad':''}" id="feedback" role="status">${won?`Correct spelling: ${j.name}!`:lost?`The word was ${j.name}.`:''}</div>${won||lost?'<button class="action" id="nextWord">Next job →</button>':''}</div>`;
-    'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(letter=>{const b=document.createElement('button');b.type='button';b.className='key';b.textContent=letter;b.disabled=state.guessed.has(letter)||won||lost;b.onclick=()=>guess(letter);$('#letterBank').append(b)});$('#hearSpell').onclick=()=>speak(j.name);if(won||lost){$('#nextWord').onclick=()=>{state.spellIndex++;hangman()};if(won){mascot('happy');speak('Correct spelling! '+j.name)}else{mascot('thinking');speak('The word is '+j.name)}}
+  function callJob(){
+    if(state.pendingCall||state.bingoDone)return;
+    if(!state.voice||!window.speechSynthesis){$('#feedback').textContent='Turn on the voice, or use a browser with speech support.';return}
+    const pool=currentJobs().filter(j=>!state.called.has(j.id));if(!pool.length)return;
+    const j=pool[Math.floor(Math.random()*pool.length)];state.lastCalled=j;state.pendingCall=true;state.called.add(j.id);
+    $('#speech').textContent='Who is it?';$('#hint').textContent='Tap the picture, or choose “Not on my board”.';
+    $('#callCount').textContent=`${state.called.size} of 10 calls`;$('#roundProgress').style.width=(state.called.size*10)+'%';
+    $('#feedback').textContent='';$('#feedback').className='feedback';mascot('listening');updateBingoButtons();repeatJob();
   }
-  function guess(letter){if(state.guessed.has(letter))return;state.guessed.add(letter);if(!state.hangWord.name.replaceAll(' ','').toUpperCase().includes(letter))state.mistakes++;renderHang()}
+  function repeatJob(){
+    if(!state.lastCalled||state.bingoDone)return;
+    if(!state.voice){$('#feedback').textContent='Turn on the voice to hear the job.';return}
+    const job=state.lastCalled;
+    speak(job.name,()=>{if(state.mode==='bingo'&&state.lastCalled===job&&state.pendingCall)$('#feedback').textContent='Could not play the voice. Try Repeat or check your browser’s speech settings.'});
+  }
+  function markJob(id,el){
+    if(state.bingoDone)return;
+    if(!state.pendingCall){$('#feedback').textContent='Press “Hear a job” first.';return}
+    const expected=state.board.some(j=>j.id===state.lastCalled.id)?state.lastCalled.id:null;
+    if(id!==expected){$('#feedback').textContent='Not quite — listen again.';$('#feedback').className='feedback bad';mascot('thinking');return}
+    state.pendingCall=false;
+    if(el){state.marked.add(id);el.classList.add('selected');el.setAttribute('aria-pressed','true')}
+    const winningLine=getBingoLine();state.bingoDone=Boolean(winningLine);
+    $('#speech').textContent=winningLine?'Bingo!':'That’s right!';$('#hint').textContent=el?'Vacancy filled.':'That job isn’t on your board.';
+    $('#feedback').textContent=winningLine?'BINGO! A line of three!':'Correct!';$('#feedback').className='feedback good';mascot('happy');
+    if(winningLine)winningLine.forEach(i=>$('#board').children[i].classList.add('win'));
+    updateBingoButtons();if(winningLine)speak('Bingo! Well done!');else $('#callBtn').focus();
+  }
+  function getBingoLine(){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].find(line=>line.every(i=>state.marked.has(state.board[i].id)))}
+  const GRID_SIZE=15;
+  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const lettersFor=job=>job.name.replaceAll(' ','').toUpperCase();
+  const emptyGrid=()=>Array.from({length:GRID_SIZE},()=>Array(GRID_SIZE).fill(''));
+  function makePuzzle(jobs){
+    const placements=shuffle(jobs).sort((a,b)=>lettersFor(b).length-lettersFor(a).length).map(job=>{
+      const word=lettersFor(job),options=[];
+      for(const [dx,dy] of [[1,0],[0,1],[1,1],[-1,1]])for(let y=0;y<GRID_SIZE;y++)for(let x=0;x<GRID_SIZE;x++){
+        const ex=x+dx*(word.length-1),ey=y+dy*(word.length-1);
+        if(ex>=0&&ex<GRID_SIZE&&ey>=0&&ey<GRID_SIZE)options.push([...word].map((_,i)=>({x:x+dx*i,y:y+dy*i})));
+      }
+      return {id:job.id,word,options};
+    });
+    const write=(grid,word,path)=>path.forEach(({x,y},i)=>grid[y][x]=word[i]);
+    let grid,paths;
+    for(let attempt=0;attempt<6;attempt++){
+      grid=emptyGrid();paths=[];
+      for(const {id,word,options} of placements){
+        const path=shuffle(options).find(option=>option.every(({x,y},i)=>!grid[y][x]||grid[y][x]===word[i]));
+        if(!path)break;
+        write(grid,word,path);paths.push({id,word,path});
+      }
+      if(paths.length===jobs.length)break;
+    }
+    if(paths.length!==jobs.length){
+      // All current blocks fit in separate rows (10 words, no more than 15 letters each).
+      grid=emptyGrid();paths=placements.map(({id,word},y)=>{
+        const offset=Math.floor(Math.random()*(GRID_SIZE-word.length+1));
+        const path=[...word].map((_,i)=>({x:offset+i,y}));write(grid,word,path);return {id,word,path};
+      });
+    }
+    return {paths,grid:grid.map(row=>row.map(ch=>ch||alphabet[Math.floor(Math.random()*alphabet.length)]))};
+  }
+  function wordsearch(){
+    const words=currentJobs(),{grid,paths}=makePuzzle(words);
+    state.wordGrid=grid;state.wordPaths=paths;state.foundWords.clear();state.selectedCell=null;mascot('neutral');
+    const list=jobs=>`<ul class="words-list" aria-label="Jobs to find">${jobs.map(j=>`<li class="word-chip" id="chip-${j.id}">${j.name}</li>`).join('')}</ul>`;
+    game.innerHTML=`<div class="status-row"><div><div class="status">🔎 Find all 10 jobs</div><div class="small-muted">Drag across a word, or tap its first and last letters. Spaces are left out.</div></div><button class="action secondary" id="sayWords">🔊 Hear the job list</button></div><div class="search-layout">${list(words.slice(0,5))}<div class="word-grid" id="wordGrid" role="group" aria-label="Word search puzzle"></div>${list(words.slice(5))}</div><div class="feedback" id="feedback" role="status">0 / ${words.length} found</div>`;
+    const el=$('#wordGrid');
+    const cells=grid.map((row,y)=>row.map((ch,x)=>{
+      const b=document.createElement('button');b.type='button';b.className='letter';b.textContent=ch;b.dataset.x=x;b.dataset.y=y;
+      b.setAttribute('aria-label',`${ch}, row ${y+1}, column ${x+1}`);b.tabIndex=x===0&&y===0?0:-1;el.append(b);return b;
+    }));
+    const read=node=>node&&el.contains(node)?{x:Number(node.dataset.x),y:Number(node.dataset.y)}:null;
+    const hit=e=>read(document.elementFromPoint(e.clientX,e.clientY)?.closest('.letter'));
+    const same=(a,b)=>a&&b&&a.x===b.x&&a.y===b.y;
+    const line=(a,b)=>{
+      if(!a||!b)return [];
+      const dx=b.x-a.x,dy=b.y-a.y;
+      if(dx&&dy&&Math.abs(dx)!==Math.abs(dy))return [];
+      return Array.from({length:Math.max(Math.abs(dx),Math.abs(dy))+1},(_,i)=>({x:a.x+i*Math.sign(dx),y:a.y+i*Math.sign(dy)}));
+    };
+    let preview=[],drag=null,suppressClick=false;
+    function paint(path){preview.forEach(({x,y})=>cells[y][x].classList.remove('path'));preview=path;preview.forEach(({x,y})=>cells[y][x].classList.add('path'))}
+    function status(text,type=''){const feedback=$('#feedback');feedback.textContent=text;feedback.className=`feedback ${type}`}
+    function submit(a,b){
+      state.selectedCell=null;paint([]);
+      const path=line(a,b);
+      if(path.length<2){status('Choose two letters in a straight line.','bad');return}
+      const text=path.map(({x,y})=>grid[y][x]).join(''),reverse=[...text].reverse().join('');
+      const found=paths.find(w=>w.word===text||w.word===reverse);
+      if(!found){status('No job there — try another line.','bad');return}
+      if(state.foundWords.has(found.id)){status('You already found that job.');return}
+      state.foundWords.add(found.id);path.forEach(({x,y})=>cells[y][x].classList.add('found'));
+      const j=jobById(found.id);$(`#chip-${j.id}`).classList.add('done');$(`#chip-${j.id}`).setAttribute('aria-label',`${j.name}, found`);
+      const done=state.foundWords.size===words.length;status(done?'All 10 jobs found!':`Found ${j.name}! · ${state.foundWords.size} / ${words.length}`,'good');
+      speak(j.name);if(done)mascot('happy');
+    }
+    el.addEventListener('click',e=>{
+      const pos=read(e.target.closest('.letter'));if(!pos||(suppressClick&&e.detail>0))return;
+      if(same(state.selectedCell,pos)){state.selectedCell=null;paint([]);status('Choose the first letter.');return}
+      if(state.selectedCell){submit(state.selectedCell,pos);return}
+      state.selectedCell=pos;paint([pos]);status('Now choose the last letter.');
+    });
+    el.addEventListener('pointerdown',e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      suppressClick=false;const node=e.target.closest('.letter'),start=read(node);if(!start)return;
+      drag={id:e.pointerId,start,moved:false};node.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove',e=>{
+      if(drag?.id!==e.pointerId)return;
+      const end=hit(e);
+      if(end&&!same(drag.start,end))drag.moved=true;
+      if(drag.moved)paint(line(drag.start,end));
+    });
+    el.addEventListener('pointerup',e=>{
+      if(drag?.id!==e.pointerId)return;
+      const {start,moved}=drag;drag=null;const end=hit(e);
+      if(moved||!same(start,end)){suppressClick=true;submit(start,end)}
+    });
+    el.addEventListener('pointercancel',()=>{drag=null;state.selectedCell=null;paint([]);status('Choose the first letter.')});
+    el.addEventListener('focusin',e=>{const pos=read(e.target.closest('.letter'));if(pos){const previous=el.querySelector('[tabindex="0"]');if(previous)previous.tabIndex=-1;e.target.tabIndex=0}});
+    el.addEventListener('keydown',e=>{
+      const pos=read(e.target.closest('.letter')),delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+      if(e.key==='Escape'){state.selectedCell=null;paint([]);status('Choose the first letter.');return}
+      if(!pos||!delta)return;e.preventDefault();cells[pos.y+delta[1]]?.[pos.x+delta[0]]?.focus();
+    });
+    $('#sayWords').onclick=()=>speak(words.map(j=>j.name).join('. '));
+  }
+  function hangman(){
+    if(!state.spellQueue.length)state.spellQueue=shuffle(currentJobs());
+    if(state.spellIndex>=state.spellQueue.length){
+      state.hangWord=null;mascot('happy');
+      game.innerHTML=`<div class="spell-box" style="display:block"><h2>Spelling round complete!</h2><p>${state.spellScore} / ${state.spellQueue.length} jobs spelled correctly.</p><button class="action" id="playSpelling">Play again</button></div>`;
+      $('#playSpelling').onclick=resetMode;$('#playSpelling').focus();return;
+    }
+    state.hangWord=state.spellQueue[state.spellIndex];state.guessed=new Set();state.mistakes=0;state.spellDone=false;mascot('neutral');renderHang();
+  }
+  function renderHang(){
+    const j=state.hangWord,answer=lettersFor(j);
+    const won=[...answer].every(c=>state.guessed.has(c)),lost=state.mistakes>=6;
+    const shown=j.name.toUpperCase().split(' ').map(word=>`<span class="spell-word">${[...word].map(c=>`<span class="spell-slot">${state.guessed.has(c)?c:'&nbsp;'}</span>`).join('')}</span>`).join('');
+    const progress=j.name.toUpperCase().replace(/[A-Z]/g,c=>state.guessed.has(c)?c:'_');
+    game.innerHTML=`<div class="status-row"><div><div class="status">🔤 Spell the job</div><div class="small-muted">Look or listen. Then choose letters or type them.</div></div><div class="small-muted">Job ${state.spellIndex+1} of ${state.spellQueue.length}</div></div><div class="spell-box"><div class="spell-panel"><button class="action secondary" id="hearSpell">🔊 Hear the word</button><div class="hangman" role="img" aria-label="${progress}">${shown}</div><div class="small-muted">Mistakes: ${state.mistakes} / 6</div><div class="letter-bank" id="letterBank"></div><div class="feedback ${won?'good':lost?'bad':''}" id="feedback" role="status">${won?`Correct spelling: ${j.name}!`:lost?`The word was ${j.name}.`:''}</div>${won||lost?`<button class="action" id="nextWord">${state.spellIndex+1===state.spellQueue.length?'See results':'Next job →'}</button>`:''}</div><figure class="spell-figure"><img class="spell-image" src="${imgPath(j.id)}" alt="Picture clue"></figure></div>`;
+    for(const letter of alphabet){const b=document.createElement('button');b.type='button';b.className='key';b.textContent=letter;b.disabled=state.guessed.has(letter)||won||lost;b.onclick=()=>guess(letter);$('#letterBank').append(b)}
+    $('#hearSpell').onclick=()=>speak(j.name);
+    if(won||lost){
+      state.spellDone=true;if(won)state.spellScore++;
+      $('#nextWord').onclick=()=>{state.spellIndex++;hangman();$('#hearSpell')?.focus()};$('#nextWord').focus();
+      mascot(won?'happy':'thinking');speak(j.name);
+    }
+  }
+  function guess(letter){
+    if(!state.hangWord||state.spellDone||state.guessed.has(letter))return;
+    const focusedKey=document.activeElement?.matches('.key');state.guessed.add(letter);
+    if(!lettersFor(state.hangWord).includes(letter))state.mistakes++;
+    renderHang();if(focusedKey&&!state.spellDone)$('#letterBank button:not(:disabled)')?.focus();
+  }
   function render(){if(state.mode==='bingo')bingo();else if(state.mode==='wordsearch')wordsearch();else hangman()}
   function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
   document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));state.mode=b.dataset.mode;resetMode()}));
   select.addEventListener('change',()=>{state.block=Number(select.value);resetMode()});
   $('#soundToggle').addEventListener('click',e=>{state.voice=!state.voice;e.currentTarget.textContent=state.voice?'🔊 Voice on':'🔇 Voice off';e.currentTarget.setAttribute('aria-pressed',String(state.voice));if(!state.voice&&'speechSynthesis'in window)speechSynthesis.cancel()});
   $('#restartBtn').addEventListener('click',resetMode);
-  document.addEventListener('keydown',e=>{if(state.mode==='hangman'&&/^[a-z]$/i.test(e.key)&&!e.repeat)guess(e.key.toUpperCase())});
-  if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
+  document.addEventListener('keydown',e=>{if($('#preloader').classList.contains('hidden')&&state.mode==='hangman'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.target.matches('input,select,textarea,[contenteditable]')&&/^[a-z]$/i.test(e.key)&&!e.repeat)guess(e.key.toUpperCase())});
+  window.speechSynthesis?.getVoices();
 })();
 </script>
 </body>
