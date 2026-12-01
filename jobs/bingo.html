@@ -1,1 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f43">
+  <title>Winter Jobs — Clay Club</title>
+  <style>
+    :root{--ink:#183c3b;--muted:#617775;--cream:#fffaf0;--paper:#fffdf8;--teal:#1d6662;--teal-dark:#174d4b;--red:#c55849;--gold:#e8b95c;--line:#e8dfcc;--shadow:0 16px 40px #183c3b1c}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;background:#dce9e5 url("https://i.yapx.ru/edVPg.jpg") center/cover fixed no-repeat}
+    button{font:inherit;color:inherit} button:focus-visible{outline:3px solid #edb84e;outline-offset:3px}
+    .veil{position:fixed;inset:0;background:linear-gradient(90deg,#e5ece5ee 0%,#e5ece5c9 48%,#e5ece566 100%);pointer-events:none}
+    .app{position:relative;z-index:1;min-height:100vh;padding:20px;display:flex;flex-direction:column;align-items:center}
+    .topbar{width:min(1160px,100%);display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 15px}
+    .brand{display:flex;align-items:center;gap:12px}.brand-mark{width:46px;height:46px;border-radius:16px;background:var(--teal);display:grid;place-items:center;color:#fff;font-size:24px;box-shadow:0 5px 0 #123e3c}
+    .brand-title{font-weight:900;letter-spacing:.02em;font-size:19px}.brand-sub{font-size:12px;color:var(--muted);margin-top:2px}
+    .top-actions{display:flex;gap:8px}.pill{border:1px solid #ffffffb8;background:#fffaf0d9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;box-shadow:0 3px 10px #23443c12}
+    .shell{width:min(1160px,100%);background:#fffaf0e8;border:1px solid #fff;border-radius:26px;box-shadow:var(--shadow);overflow:hidden;backdrop-filter:blur(8px)}
+    .hero{padding:23px 28px 18px;background:linear-gradient(135deg,#f7ead0,#f7f1df 54%,#e8f0e9);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:22px}
+    .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:900;color:var(--red)} h1{font-size:clamp(25px,4vw,38px);line-height:1.05;margin:6px 0 7px;letter-spacing:-.04em}.hero p{margin:0;color:var(--muted);font-size:14px;max-width:600px}
+    .hero-character{height:112px;width:100px;object-fit:contain;filter:drop-shadow(0 7px 4px #523d2822);flex:none}
+    .controls{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);background:#fffdf8d9;flex-wrap:wrap}
+    .group{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.group-label{font-size:11px;font-weight:900;color:#71807b;text-transform:uppercase;letter-spacing:.08em;margin-right:3px}
+    .seg{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:800;cursor:pointer;transition:.16s}.seg:hover{transform:translateY(-1px)}.seg.active{background:var(--teal);border-color:var(--teal);color:white;box-shadow:0 3px 0 #154845}
+    .round-select{border:1px solid var(--line);border-radius:12px;padding:9px 32px 9px 11px;background:white;font-weight:800;color:var(--ink);font-size:13px;max-width:250px}
+    .game{padding:22px;min-height:420px}.status-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}.status{font-size:14px;font-weight:800}.small-muted{font-size:12px;color:var(--muted)}
+    .action{border:0;border-radius:12px;background:var(--teal);color:#fff;padding:11px 16px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #164b48;transition:transform .15s,filter .15s}.action:hover{filter:brightness(1.08);transform:translateY(-1px)}.action:active{transform:translateY(2px);box-shadow:0 1px 0 #164b48}.action.secondary{background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:0 3px 0 #ded5c5}.action.coral{background:var(--red);box-shadow:0 4px 0 #963e34}
+    .bingo-layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:stretch}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .job-card{position:relative;min-height:142px;border:2px solid #eadfc9;border-radius:18px;background:#fffefa;cursor:pointer;padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:.18s;overflow:hidden}
+    .job-card:hover{transform:translateY(-3px);border-color:#c6a86a;box-shadow:0 7px 15px #68552b19}.job-card img{width:min(100%,110px);height:95px;object-fit:contain;filter:drop-shadow(0 3px 2px #503b211c)}.job-card span{font-size:12px;font-weight:900;line-height:1.1;text-align:center}.job-card.selected{background:#eff8ef;border-color:#6ba879}.job-card.selected:after{content:"✓";position:absolute;top:6px;right:8px;background:#4a9a64;color:white;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:900}.job-card.win{animation:win .55s ease 2}
+    .side-panel{background:#f4efe2;border:1px solid #e9dfcc;border-radius:18px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}.mascot{width:118px;height:150px;object-fit:contain;filter:drop-shadow(0 5px 4px #503b211b)}.speech{font-weight:900;font-size:17px;line-height:1.3}.hint{font-size:12px;color:var(--muted);line-height:1.45}.progress{height:8px;background:#e4ddce;border-radius:9px;width:100%;overflow:hidden}.progress>i{height:100%;display:block;background:var(--gold);width:0%;transition:width .3s}
+    .word-grid{display:grid;grid-template-columns:repeat(15,minmax(24px,1fr));gap:4px;max-width:670px;margin:18px auto;padding:12px;background:#f5eee0;border-radius:18px;border:1px solid #e5dac4;user-select:none;touch-action:manipulation}
+    .letter{aspect-ratio:1;border:0;border-radius:7px;background:#fffdf8;font-weight:900;font-size:clamp(11px,1.6vw,17px);cursor:pointer;color:#36534d}.letter:hover{background:#f6e5bd}.letter.path{background:#f5d88c}.letter.found{background:#b8d9bb;color:#1c5233}.words-list{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0 6px}.word-chip{background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:999px;font-size:12px;font-weight:900}.word-chip.done{text-decoration:line-through;color:#668d68;background:#eff8ef;border-color:#bdd8ba}
+    .spell-box{text-align:center;padding:10px 0 5px}.hangman{font-size:34px;letter-spacing:5px;font-weight:900;color:var(--teal);margin:18px 0}.letter-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;max-width:580px;margin:0 auto 18px}.key{min-width:39px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:900;cursor:pointer}.key:hover:not(:disabled){background:#fff0cc;transform:translateY(-1px)}.key:disabled{opacity:.38;cursor:default}.spell-image{height:112px;width:125px;object-fit:contain;display:block;margin:4px auto;filter:drop-shadow(0 3px 2px #503b211c)}
+    .feedback{min-height:28px;text-align:center;font-weight:900;color:var(--teal);padding:4px}.feedback.bad{color:#b94d40}.feedback.good{color:#36814e}
+    .footer{padding:12px 22px 16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:11px;flex-wrap:wrap}
+    .overlay{position:fixed;z-index:10;inset:0;background:linear-gradient(135deg,#143c3bdc,#1b514ce8);display:grid;place-items:center;padding:20px;color:#fff}.load-card{width:min(440px,100%);border:1px solid #ffffff55;background:#ffffff12;backdrop-filter:blur(14px);border-radius:24px;padding:30px;text-align:center;box-shadow:0 20px 70px #102d2d55}.load-card img{width:92px;height:110px;object-fit:contain}.load-card h2{margin:8px 0;font-size:26px}.load-card p{color:#e2eeea;margin:7px 0 18px}.loadbar{height:10px;background:#ffffff30;border-radius:20px;overflow:hidden}.loadbar i{height:100%;width:0;display:block;background:#f1c86f;border-radius:20px;transition:width .2s}.load-meta{font-size:12px;color:#dbe9e4;margin-top:9px}.start-btn{margin-top:18px;background:#f1c86f;color:#243c36;border:0;border-radius:13px;padding:12px 22px;font-weight:900;cursor:pointer}.start-btn:disabled{opacity:.5;cursor:wait}.hidden{display:none!important}.confetti{animation:pop .45s ease}
+    @keyframes win{50%{transform:scale(1.05) rotate(-1deg);box-shadow:0 0 0 5px #f1c86f55}}@keyframes pop{50%{transform:scale(1.12)}}
+    @media(max-width:760px){.bingo-layout{grid-template-columns:1fr}.side-panel{display:grid;grid-template-columns:75px 1fr;grid-template-rows:auto auto;text-align:left;justify-items:start;gap:8px 13px}.mascot{width:72px;height:88px;grid-row:span 2}.speech{font-size:15px}.side-panel .hint{align-self:start}.hero{padding:18px}.hero-character{height:88px;width:76px}.game{padding:15px}.job-card{min-height:125px}.job-card img{height:79px}}
+    @media(max-width:430px){.app{padding:10px}.topbar{margin-bottom:10px}.brand-title{font-size:16px}.top-actions .pill{padding:7px 9px;font-size:11px}.controls{padding:12px}.group-label{width:100%}.round-select{max-width:100%;width:100%}.job-card{min-height:112px;padding:5px}.job-card img{height:67px}.job-card span{font-size:11px}.word-grid{gap:2px;padding:7px}.letter{border-radius:4px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+<div class="veil"></div>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">❄</div><div><div class="brand-title">WINTER JOBS</div><div class="brand-sub">Clay Club · vocabulary games</div></div></div>
+    <div class="top-actions"><button class="pill" id="soundToggle" type="button" aria-pressed="true">🔊 Voice on</button><button class="pill" id="restartBtn" type="button">↻ New round</button></div>
+  </header>
+  <main class="shell">
+    <section class="hero"><div><div class="eyebrow">A little winter employment agency</div><h1>Help fill the vacancies!</h1><p>Listen, spot the right job, and make sure every word is spelled correctly.</p></div><img class="hero-character" src="./character-neutral.png" alt="The friendly jobs-office dispatcher"></section>
+    <nav class="controls" aria-label="Game settings">
+      <div class="group"><span class="group-label">Game</span><button class="seg active" data-mode="bingo">🎧 Bingo</button><button class="seg" data-mode="wordsearch">🔎 Wordsearch</button><button class="seg" data-mode="hangman">🔤 Spelling</button></div>
+      <div class="group"><label class="group-label" for="roundSelect">Job block</label><select class="round-select" id="roundSelect"></select></div>
+    </nav>
+    <section class="game" id="game" aria-live="polite"></section>
+    <footer class="footer"><span>Tip: use the speaker button to hear a word again.</span><span>Built for curious minds · A1</span></footer>
+  </main>
+</div>
+<div class="overlay" id="preloader">
+  <div class="load-card"><img src="./character-neutral.png" alt=""><h2>Getting the agency ready…</h2><p>Warming up the office and unpacking the job cards.</p><div class="loadbar"><i id="loadFill"></i></div><div class="load-meta" id="loadMeta">Preparing image list…</div><button class="start-btn" id="startBtn" disabled>One moment…</button></div>
+</div>
+<script>
+(() => {
+  'use strict';
+  const JOBS = [
+    {id:'accountant',name:'accountant'}, {id:'actor',name:'actor'}, {id:'administrator',name:'administrator'}, {id:'architect',name:'architect'}, {id:'bank-worker',name:'bank worker'},
+    {id:'builder',name:'builder'}, {id:'chef',name:'chef'}, {id:'cleaner',name:'cleaner'}, {id:'dentist',name:'dentist'}, {id:'doctor',name:'doctor'},
+    {id:'engineer',name:'engineer'}, {id:'factory-worker',name:'factory worker'}, {id:'flight-attendant',name:'flight attendant'}, {id:'footballer',name:'footballer'}, {id:'guide',name:'guide'},
+    {id:'hairdresser',name:'hairdresser'}, {id:'journalist',name:'journalist'}, {id:'lawyer',name:'lawyer'}, {id:'model',name:'model'}, {id:'musician',name:'musician'},
+    {id:'nurse',name:'nurse'}, {id:'pilot',name:'pilot'}, {id:'police-officer',name:'police officer'}, {id:'receptionist',name:'receptionist'}, {id:'shop-assistant',name:'shop assistant'},
+    {id:'soldier',name:'soldier'}, {id:'taxi-driver',name:'taxi driver'}, {id:'teacher',name:'teacher'}, {id:'vet',name:'vet'}, {id:'waiter',name:'waiter'}
+  ];
+  const BLOCKS = [
+    {label:'Office & people', ids:['accountant','administrator','bank-worker','lawyer','journalist','receptionist','shop-assistant','guide','model','actor']},
+    {label:'Making & helping', ids:['architect','builder','engineer','factory-worker','cleaner','chef','waiter','hairdresser','dentist','vet']},
+    {label:'Care, travel & action', ids:['doctor','nurse','flight-attendant','pilot','footballer','musician','police-officer','soldier','taxi-driver','teacher']}
+  ];
+  const GIFS = ['character-listening.gif','character-neutral.gif','character-thinking.gif'];
+  const MASCOT = {neutral:'character-neutral.png', listening:'character-listening.gif', thinking:'character-thinking.gif', happy:'character-happy.png'};
+  const BACKGROUND = 'https://i.yapx.ru/edVPg.jpg';
+  const state = {mode:'bingo',block:0,voice:true,called:new Set(),marked:new Set(),board:[],bingoDone:false,wordGrid:[],wordPaths:[],foundWords:new Set(),selectedCell:null,hangWord:null,guessed:new Set(),mistakes:0,spellQueue:[],spellIndex:0};
+  const $ = s => document.querySelector(s), game = $('#game'), mascotImg = $('.hero-character');
+  const jobById = id => JOBS.find(j=>j.id===id);
+  const currentJobs = () => BLOCKS[state.block].ids.map(jobById);
+  const imgPath = id => `./${id}.png`;
 
+  // Preload every profession illustration, the mascot states (PNG + GIF), and the room background.
+  const preloadList = [...JOBS.map(j=>imgPath(j.id)), './character-happy.png','./character-thoughtful.png', ...GIFS.map(f=>`./${f}`), BACKGROUND];
+  let loaded=0,failed=0;
+  $('#loadMeta').textContent=`0 / ${preloadList.length} images`;
+  $('#startBtn').textContent='Loading…';
+  function finishPreload(){
+    const pct=Math.round(loaded/preloadList.length*100); $('#loadFill').style.width=pct+'%';
+    $('#loadMeta').textContent=`${loaded} / ${preloadList.length} images${failed?` · ${failed} unavailable`:''}`;
+    if(loaded>=preloadList.length){$('#startBtn').disabled=false;$('#startBtn').textContent='Open the agency →'; $('#loadMeta').textContent=failed?`${loaded-failed} ready · ${failed} unavailable (the game can still start)`:`All ${loaded} images ready`}
+  }
+  preloadList.forEach(src=>{const im=new Image();im.onload=()=>{loaded++;finishPreload()};im.onerror=()=>{loaded++;failed++;finishPreload()};im.src=src});
+  $('#startBtn').addEventListener('click',()=>$('#preloader').classList.add('hidden'));
+
+  const select = $('#roundSelect'); BLOCKS.forEach((b,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${b.label}`;select.append(o)});
+  function speak(text){if(!state.voice||!('speechSynthesis' in window))return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.86;u.pitch=1.02; const voices=speechSynthesis.getVoices();const v=voices.find(x=>/^en(-|_)/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
+  function mascot(stateName){mascotImg.src='./'+(MASCOT[stateName]||MASCOT.neutral)}
+  function resetMode(){state.called.clear();state.marked.clear();state.bingoDone=false;state.board=[];state.foundWords.clear();state.selectedCell=null;state.hangWord=null;state.guessed.clear();state.mistakes=0;state.spellQueue=[];state.spellIndex=0;state.wordGrid=[];state.wordPaths=[];render()}
+  function bingo(){
+    const jobs=currentJobs(); state.board=shuffle(jobs).slice(0,9);state.called.clear();state.marked.clear();state.bingoDone=false;mascot('neutral');
+    game.innerHTML=`<div class="status-row"><div><div class="status">🎧 Listen and mark the job</div><div class="small-muted">Make a line of three to call BINGO. One job is a decoy!</div></div><div class="group"><button class="action" id="callBtn">▶ Hear a job</button><button class="action secondary" id="repeatBtn">↻ Repeat</button></div></div><div class="bingo-layout"><div class="board" id="board"></div><aside class="side-panel"><img class="mascot" id="sideMascot" src="./character-neutral.png" alt="Dispatcher"><div class="speech" id="speech">Ready to fill a vacancy?</div><div class="hint" id="hint">Listen carefully, then tap the matching picture.</div><div class="progress"><i id="roundProgress"></i></div><div class="small-muted" id="callCount">0 of 10 calls</div></aside></div><div class="feedback" id="feedback" role="status"></div>`;
+    drawBoard(); $('#callBtn').onclick=callJob;$('#repeatBtn').onclick=repeatJob;
+  }
+  function drawBoard(){const board=$('#board');board.innerHTML='';state.board.forEach(job=>{const b=document.createElement('button');b.className='job-card'+(state.marked.has(job.id)?' selected':'');b.type='button';b.setAttribute('aria-label',job.name);b.innerHTML=`<img src="${imgPath(job.id)}" alt=""><span>${job.name}</span>`;b.onclick=()=>markJob(job.id,b);board.append(b)})}
+  function callJob(){if(state.bingoDone)return;const pool=currentJobs().filter(j=>!state.called.has(j.id));if(!pool.length){$('#feedback').textContent='All jobs called! Start a new round to play again.';return}const j=pool[Math.floor(Math.random()*pool.length)];state.lastCalled=j;state.called.add(j.id);$('#speech').textContent='Who is it?';$('#hint').textContent='Listen to the word. You can replay it before choosing.';$('#callCount').textContent=`${state.called.size} of 10 calls`;$('#roundProgress').style.width=(state.called.size*10)+'%';$('#sideMascot').src='./character-listening.gif';mascot('listening');speak(j.name);$('#feedback').textContent='';}
+  function repeatJob(){if(state.lastCalled)speak(state.lastCalled.name)}
+  function markJob(id,el){if(!state.lastCalled){$('#feedback').textContent='Press “Hear a job” first.';return}if(state.marked.has(id))return;if(id===state.lastCalled.id){state.marked.add(id);el.classList.add('selected');$('#speech').textContent='That’s right!';$('#hint').textContent=`${state.lastCalled.name} — nicely spotted.`;$('#feedback').textContent='Correct!';$('#feedback').className='feedback good';$('#sideMascot').src='./character-happy.png';mascot('happy');speak('Correct! '+state.lastCalled.name);if(hasLine()){state.bingoDone=true;$('#speech').textContent='Bingo!';$('#hint').textContent='Vacancy filled. Brilliant listening!';$('#feedback').textContent='BINGO! A line of three!';document.querySelectorAll('.job-card.selected').forEach(c=>c.classList.add('win'));speak('Bingo! Well done!')}}else{$('#feedback').textContent='Not that one — listen again and try another.';$('#feedback').className='feedback bad';$('#sideMascot').src='./character-thinking.gif';mascot('thinking');speak('Try again.')}}
+  function hasLine(){const ix=[...state.board.keys()].filter(i=>state.marked.has(state.board[i].id));const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];return lines.some(l=>l.every(i=>ix.includes(i)))}
+  function wordsearch(){const words=currentJobs();const size=15;state.wordGrid=Array.from({length:size},()=>Array(size).fill(''));state.wordPaths=[];state.foundWords.clear();const dirs=[[1,0],[0,1],[1,1],[-1,1]];
+    const ordered=shuffle(words).sort((a,b)=>b.name.replaceAll(' ','').length-a.name.replaceAll(' ','').length);
+    ordered.forEach(job=>{const word=job.name.replaceAll(' ','').toUpperCase();let placed=false;for(let tries=0;tries<500&&!placed;tries++){const [dx,dy]=dirs[Math.floor(Math.random()*dirs.length)];const x0=Math.floor(Math.random()*size),y0=Math.floor(Math.random()*size),x1=x0+dx*(word.length-1),y1=y0+dy*(word.length-1);if(x1<0||x1>=size||y1<0||y1>=size)continue;let ok=true;for(let k=0;k<word.length;k++){const ch=state.wordGrid[y0+dy*k][x0+dx*k];if(ch&&ch!==word[k]){ok=false;break}}if(ok){const path=[];for(let k=0;k<word.length;k++){const cell={x:x0+dx*k,y:y0+dy*k};state.wordGrid[cell.y][cell.x]=word[k];path.push(cell)}state.wordPaths.push({id:job.id,word,path});placed=true}}if(!placed)console.warn('Could not place',job.name)});
+    const abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ';state.wordGrid=state.wordGrid.map(row=>row.map(ch=>ch||abc[Math.floor(Math.random()*abc.length)]));mascot('thinking');
+    game.innerHTML=`<div class="status-row"><div><div class="status">🔎 Find all 10 jobs hidden in the letter board</div><div class="small-muted">Words go across, down, or diagonally. Click the first and last letter.</div></div><button class="action secondary" id="sayWords">🔊 Hear the job list</button></div><div class="word-grid" id="wordGrid" role="grid" aria-label="Word search puzzle"></div><div class="words-list" id="wordList"></div><div class="feedback" id="feedback" role="status">Choose the start and end letter of a word.</div>`;
+    const el=$('#wordGrid');state.wordGrid.forEach((row,y)=>row.forEach((ch,x)=>{const b=document.createElement('button');b.type='button';b.className='letter';b.textContent=ch;b.dataset.x=x;b.dataset.y=y;b.setAttribute('aria-label',`${ch} row ${y+1} column ${x+1}`);b.onclick=()=>selectWordCell(x,y,b);el.append(b)}));
+    $('#wordList').innerHTML=words.map(j=>`<span class="word-chip" id="chip-${j.id}">${j.name}</span>`).join('');$('#sayWords').onclick=()=>speak(words.map(j=>j.name).join('. '));
+  }
+  function selectWordCell(x,y,button){if(!state.selectedCell){state.selectedCell={x,y};button.classList.add('path');$('#feedback').textContent='Now click the last letter.';return}const a=state.selectedCell,b={x,y};state.selectedCell=null;document.querySelectorAll('.letter.path').forEach(c=>c.classList.remove('path'));if(a.x===b.x&&a.y===b.y){$('#feedback').textContent='Choose a different end letter.';return}const dx=Math.sign(b.x-a.x),dy=Math.sign(b.y-a.y),steps=Math.max(Math.abs(b.x-a.x),Math.abs(b.y-a.y));if(Math.abs(b.x-a.x)!==0&&Math.abs(b.y-a.y)!==0&&Math.abs(b.x-a.x)!==Math.abs(b.y-a.y)){ $('#feedback').textContent='Pick a straight line: across, down, or diagonal.';return}const path=[];for(let k=0;k<=steps;k++)path.push({x:a.x+dx*k,y:a.y+dy*k});const text=path.map(p=>state.wordGrid[p.y][p.x]).join('');const rev=[...text].reverse().join('');const found=state.wordPaths.find(w=>w.word===text||w.word===rev);if(found&&!state.foundWords.has(found.id)){state.foundWords.add(found.id);paintPath(found.path);$(`#chip-${found.id}`).classList.add('done');$('#feedback').textContent=`Found ${jobById(found.id).name}!`;$('#feedback').className='feedback good';speak(jobById(found.id).name);if(state.foundWords.size===10){$('#feedback').textContent='All 10 jobs found — brilliant!';speak('Brilliant! All jobs found!');mascot('happy')}}else{$('#feedback').textContent='No job there yet — try another line.';$('#feedback').className='feedback'} }
+  function paintPath(path){path.forEach(p=>{const c=document.querySelector(`.letter[data-x="${p.x}"][data-y="${p.y}"]`);if(c)c.classList.add('found')})}
+  function hangman(){if(!state.spellQueue.length||state.spellIndex>=state.spellQueue.length){state.spellQueue=shuffle(currentJobs());state.spellIndex=0}state.hangWord=state.spellQueue[state.spellIndex];state.guessed=new Set();state.mistakes=0;mascot('neutral');renderHang();}
+  function renderHang(){const j=state.hangWord;const answer=j.name.replaceAll(' ','').toUpperCase();const won=[...answer].every(c=>state.guessed.has(c));const lost=state.mistakes>=6;const shown=[...answer].map(c=>state.guessed.has(c)?c:'_').join(' ');game.innerHTML=`<div class="status-row"><div><div class="status">🔤 Spell the job</div><div class="small-muted">Listen, then guess the letters. Spaces are shown as small gaps.</div></div><div class="small-muted">Job ${Math.min(state.spellIndex+1,state.spellQueue.length)} of 10</div></div><div class="spell-box"><img class="spell-image" src="${imgPath(j.id)}" alt=""><button class="action secondary" id="hearSpell">🔊 Hear the word</button><div class="hangman" aria-label="spelling">${shown}</div><div class="small-muted">Mistakes: ${state.mistakes} / 6</div><div class="letter-bank" id="letterBank"></div><div class="feedback ${won?'good':lost?'bad':''}" id="feedback" role="status">${won?`Correct spelling: ${j.name}!`:lost?`The word was ${j.name}.`:''}</div>${won||lost?'<button class="action" id="nextWord">Next job →</button>':''}</div>`;
+    'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(letter=>{const b=document.createElement('button');b.type='button';b.className='key';b.textContent=letter;b.disabled=state.guessed.has(letter)||won||lost;b.onclick=()=>guess(letter);$('#letterBank').append(b)});$('#hearSpell').onclick=()=>speak(j.name);if(won||lost){$('#nextWord').onclick=()=>{state.spellIndex++;hangman()};if(won){mascot('happy');speak('Correct spelling! '+j.name)}else{mascot('thinking');speak('The word is '+j.name)}}
+  }
+  function guess(letter){if(state.guessed.has(letter))return;state.guessed.add(letter);if(!state.hangWord.name.replaceAll(' ','').toUpperCase().includes(letter))state.mistakes++;renderHang()}
+  function render(){if(state.mode==='bingo')bingo();else if(state.mode==='wordsearch')wordsearch();else hangman()}
+  function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));state.mode=b.dataset.mode;resetMode()}));
+  select.addEventListener('change',()=>{state.block=Number(select.value);resetMode()});
+  $('#soundToggle').addEventListener('click',e=>{state.voice=!state.voice;e.currentTarget.textContent=state.voice?'🔊 Voice on':'🔇 Voice off';e.currentTarget.setAttribute('aria-pressed',String(state.voice));if(!state.voice&&'speechSynthesis'in window)speechSynthesis.cancel()});
+  $('#restartBtn').addEventListener('click',resetMode);
+  document.addEventListener('keydown',e=>{if(state.mode==='hangman'&&/^[a-z]$/i.test(e.key)&&!e.repeat)guess(e.key.toUpperCase())});
+  if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
+})();
+</script>
+</body>
+</html>
