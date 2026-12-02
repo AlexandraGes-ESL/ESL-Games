@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#173f43">
   <title>Winter Jobs — Clay Club</title>
   <style>
@@ -40,13 +40,112 @@
     @media(max-width:430px){.app{padding:10px}.topbar{margin-bottom:10px}.brand-title{font-size:16px}.top-actions .pill{padding:7px 9px;font-size:11px}.controls{padding:12px}.group-label{width:100%}.round-select{max-width:100%;width:100%}.job-card{min-height:100px;padding:4px}.job-card img{height:88px}.word-grid{gap:2px;padding:7px}.letter{border-radius:4px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
     .search-layout{display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,2.9fr) minmax(130px,1fr);gap:16px;align-items:start;max-width:1030px;margin:0 auto}
-    .word-grid{width:100%;min-width:0;margin:0;grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(1px,.4vw,4px);padding:clamp(4px,1vw,12px);touch-action:none}
+    .word-grid{width:100%;min-width:0;margin:0;grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(1px,.4vw,4px);padding:clamp(4px,1vw,12px);touch-action:pinch-zoom}
     .letter{min-width:0;padding:0;display:grid;place-items:center;-webkit-touch-callout:none}.letter.path{background:#f5d88c;color:#36534d}.letter:focus-visible{z-index:1;outline-offset:-2px}
     .words-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}.word-chip{display:block;font-size:clamp(15px,1.6vw,20px);line-height:1.2;overflow-wrap:anywhere}.word-chip.done{color:#35603d}
     .spell-box{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:center}.spell-figure{margin:0;border:1px solid var(--line);border-radius:20px;background:#f6efe0;min-width:0}.spell-image{width:100%;height:clamp(245px,32vw,375px);margin:0;padding:12px}.hangman{display:flex;justify-content:center;flex-wrap:wrap;gap:.3em .65em;letter-spacing:0;font-size:clamp(17px,3.5vw,32px)}.spell-word{display:inline-flex;gap:.12em}.spell-slot{display:inline-grid;place-items:center;min-width:.72em;border-bottom:2px solid #a5b9b2;line-height:1.2}
     .action:disabled{opacity:.58;cursor:default;transform:none;filter:none}
     @media(max-width:780px){.search-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:600px}.word-grid{grid-area:1/1/2/3}.words-list{grid-row:2}}
     @media(max-width:600px){.spell-box{display:flex;flex-direction:column-reverse}.spell-panel,.spell-figure{width:100%}.spell-image{height:clamp(185px,48vw,245px)}}
+
+    .search-tip{flex-basis:100%}
+    .bingo-layout .feedback{grid-column:1/-1;grid-row:2}
+    .search-layout .feedback{grid-column:1/-1;grid-row:2}
+    @media(min-width:781px){.search-layout .feedback{grid-column:2}}
+    @media(min-width:761px) and (max-width:780px){.search-layout .feedback{grid-row:3}}
+
+    /* Touch layouts: keep game controls and the current task in the same visual block. */
+    @media(max-width:780px), (max-width:1000px) and (max-height:500px) and (orientation:landscape){
+      body{background-attachment:scroll;background-position:center top}
+      .veil{background:#e5ece5b3}
+      .app{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+      .shell{border-radius:18px;backdrop-filter:none}
+      .topbar{gap:6px;flex-wrap:wrap;margin-bottom:8px}
+      .brand{gap:6px}.brand-mark{width:30px;height:30px;border-radius:10px;font-size:17px;flex:none;box-shadow:0 3px 0 #123e3c}
+      .brand-title{font-size:13px}.brand-sub{display:none}
+      .top-actions{gap:4px;margin-left:auto}
+      .top-actions .pill{min-height:44px;padding:5px 8px;font-size:11px;white-space:nowrap}
+      .hero{padding:5px 11px;min-height:56px;gap:8px}
+      .hero .eyebrow,.hero p{display:none}
+      .hero h1{font-size:clamp(20px,4.8vw,28px);margin:0}
+      .hero-character{width:42px;height:46px}
+      .controls{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:8px 10px 9px}
+      .mode-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+      .mode-group .group-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+      .mode-group .seg{min-height:44px;padding:3px 2px;font-size:12px;line-height:1.15;overflow-wrap:anywhere}
+      .block-group{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px}
+      .block-group .group-label{width:auto;margin:0;white-space:nowrap}
+      .round-select{min-height:44px;width:100%;max-width:none;padding:4px 8px;font-size:16px}
+      .game{min-height:0;padding:10px}
+      .status-row{gap:7px;margin-bottom:8px}
+      .action,.start-btn{min-height:44px;padding:6px 9px;font-size:14px;line-height:1.15}
+      .bingo-actions{display:grid;grid-template-columns:1.1fr .85fr 1.15fr;gap:5px;width:100%}
+      .bingo-actions .action{padding:4px 3px;font-size:13px}
+      .bingo-layout{grid-template-columns:minmax(0,1fr);gap:7px}
+      .side-panel{display:grid}
+      .bingo-layout .feedback{grid-row:1;min-height:24px;padding:1px 3px;font-size:13px;text-align:left}
+      .board{gap:5px}
+      .job-card{min-height:0;aspect-ratio:1.12;padding:3px;border-radius:12px}
+      .job-card img{width:100%;height:100%;min-height:0}
+      .job-card.selected:after{top:3px;right:4px;width:20px;height:20px;font-size:13px}
+      .side-panel{grid-template-columns:38px minmax(0,1fr) auto;grid-template-rows:auto auto;gap:3px 8px;padding:6px 8px;align-items:center;text-align:left}
+      .mascot{width:35px;height:41px;grid-area:1/1/3/2}
+      .side-panel .speech{grid-column:2;font-size:13px}
+      .side-panel .hint{display:none}
+      .side-panel .progress{grid-area:2/2/3/4;height:5px}
+      #callCount{grid-area:1/3;white-space:nowrap}
+      .search-status{display:grid;grid-template-columns:minmax(0,1fr) auto}
+      .search-status .small-muted{grid-column:1/-1}
+      .search-status .action{font-size:12px}
+      .search-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:480px}
+      .word-grid{grid-area:2/1/3/3;gap:0;padding:3px;border-radius:11px;touch-action:pinch-zoom}
+      .letter{border:1px solid transparent;border-radius:4px;background-clip:padding-box;font-size:clamp(11px,3.45vw,18px);line-height:1}
+      .words-list{grid-row:3;gap:4px}
+      .word-chip{font-size:clamp(13px,3.7vw,17px);padding:4px 7px;border-radius:9px}
+      .search-layout .feedback{grid-area:1/1/2/3;min-height:2.6em;padding:0 2px;text-align:left;font-size:13px}
+      .spell-box{display:flex;flex-direction:column-reverse;gap:7px;padding:0}
+      .spell-panel,.spell-figure{width:100%;min-width:0}
+      .spell-image{height:clamp(100px,32vw,184px);padding:4px}
+      .hangman{margin:5px 0 4px;font-size:clamp(19px,5.6vw,27px)}
+      .spell-word{max-width:100%;gap:.08em}
+      .letter-bank{gap:4px;margin:6px auto 0}
+      .key{width:44px;min-width:44px;height:44px;padding:0}
+      .spell-panel .feedback{min-height:25px;padding:3px;font-size:13px}
+      .spell-panel #nextWord{width:100%;max-width:320px}
+      .footer{padding:8px 10px;gap:4px}
+      .footer span:first-child{display:none}
+      .overlay{overflow:auto;place-items:safe center;padding:12px}
+      .load-card{padding:16px}
+    }
+    @media(max-width:780px) and (hover:none), (max-width:1000px) and (max-height:500px) and (orientation:landscape) and (hover:none){
+      .seg:hover,.job-card:hover,.key:hover:not(:disabled),.action:hover:not(:active){transform:none}
+      .job-card:hover{box-shadow:none;border-color:#eadfc9}
+      .job-card.selected:hover{border-color:#6ba879}
+      .letter:hover:not(.path):not(.found){background-color:#fffdf8}
+    }
+    @media(max-width:780px) and (min-width:540px), (max-width:1000px) and (max-height:500px) and (orientation:landscape){
+      .controls{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}
+      .board{max-width:460px;width:100%;margin-inline:auto}
+      .bingo-layout{max-width:460px;margin-inline:auto}
+    }
+    @media(max-width:350px){
+      .topbar{flex-wrap:nowrap}
+      .brand-mark{display:none}
+      .brand-title{font-size:12px}
+      .letter-bank{gap:3px}
+    }
+    @media(max-width:430px) and (max-height:700px){
+      .hero{display:none}
+      .game{padding-top:8px}
+    }
+    @media(max-height:500px) and (orientation:landscape) and (max-width:1000px){
+      .hero{display:none}
+      .bingo-layout{max-width:310px}
+      .search-layout{max-width:350px}
+      .spell-box{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+      .spell-image{height:clamp(125px,48vh,230px)}
+      .load-card img{height:50px}
+    }
   </style>
 </head>
 <body>
@@ -59,8 +158,8 @@
   <main class="shell">
     <section class="hero"><div><div class="eyebrow">A little winter employment agency</div><h1>Help fill the vacancies!</h1><p>Listen, spot the right job, and make sure every word is spelled correctly.</p></div><img class="hero-character" src="./character-neutral.png" alt="The friendly jobs-office dispatcher"></section>
     <nav class="controls" aria-label="Game settings">
-      <div class="group"><span class="group-label">Game</span><button class="seg active" data-mode="bingo">🎧 Bingo</button><button class="seg" data-mode="wordsearch">🔎 Wordsearch</button><button class="seg" data-mode="hangman">🔤 Spelling</button></div>
-      <div class="group"><label class="group-label" for="roundSelect">Job block</label><select class="round-select" id="roundSelect"></select></div>
+      <div class="group mode-group"><span class="group-label">Game</span><button class="seg active" data-mode="bingo">🎧 Bingo</button><button class="seg" data-mode="wordsearch">🔎 Wordsearch</button><button class="seg" data-mode="hangman">🔤 Spelling</button></div>
+      <div class="group block-group"><label class="group-label" for="roundSelect">Job block</label><select class="round-select" id="roundSelect"></select></div>
     </nav>
     <section class="game" id="game" aria-live="polite"></section>
     <footer class="footer"><span>Tip: use the speaker button to hear a word again.</span><span>Built for curious minds · A1</span></footer>
@@ -127,7 +226,7 @@
   function resetMode(){window.speechSynthesis?.cancel();state.lastCalled=null;state.pendingCall=false;state.called.clear();state.marked.clear();state.bingoDone=false;state.board=[];state.foundWords.clear();state.selectedCell=null;state.hangWord=null;state.guessed.clear();state.mistakes=0;state.spellQueue=[];state.spellIndex=0;state.spellScore=0;state.spellDone=false;state.wordGrid=[];state.wordPaths=[];render()}
   function bingo(){
     const jobs=currentJobs(); state.board=shuffle(jobs).slice(0,9);state.called.clear();state.marked.clear();state.bingoDone=false;mascot('neutral');
-    game.innerHTML=`<div class="status-row"><div><div class="status">🎧 Listen and mark the job</div><div class="small-muted">Get three in a row. One job won’t be on your board.</div></div><div class="group"><button class="action" id="callBtn">▶ Hear a job</button><button class="action secondary" id="repeatBtn" disabled>↻ Repeat</button><button class="action secondary" id="absentBtn" disabled>Not on my board</button></div></div><div class="bingo-layout"><div class="board" id="board"></div><aside class="side-panel"><img class="mascot" id="sideMascot" src="./character-neutral.png" alt="Dispatcher"><div class="speech" id="speech">Ready to fill a vacancy?</div><div class="hint" id="hint">Listen carefully, then tap the matching picture.</div><div class="progress"><i id="roundProgress"></i></div><div class="small-muted" id="callCount">0 of 10 calls</div></aside></div><div class="feedback" id="feedback" role="status"></div>`;
+    game.innerHTML=`<div class="status-row"><div><div class="status">🎧 Listen and mark the job</div><div class="small-muted">Get three in a row. One job won’t be on your board.</div></div><div class="group bingo-actions"><button class="action" id="callBtn">▶ Hear a job</button><button class="action secondary" id="repeatBtn" disabled>↻ Repeat</button><button class="action secondary" id="absentBtn" disabled>Not on my board</button></div></div><div class="bingo-layout"><div class="feedback" id="feedback" role="status" aria-atomic="true"></div><div class="board" id="board"></div><aside class="side-panel"><img class="mascot" id="sideMascot" src="./character-neutral.png" alt="Dispatcher"><div class="speech" id="speech">Ready to fill a vacancy?</div><div class="hint" id="hint">Listen carefully, then tap the matching picture.</div><div class="progress"><i id="roundProgress"></i></div><div class="small-muted" id="callCount">0 of 10 calls</div></aside></div>`;
     drawBoard(); $('#callBtn').onclick=callJob;$('#repeatBtn').onclick=repeatJob;$('#absentBtn').onclick=()=>markJob(null,null);
   }
   function drawBoard(){const board=$('#board');board.innerHTML='';state.board.forEach(job=>{const b=document.createElement('button');b.className='job-card'+(state.marked.has(job.id)?' selected':'');b.type='button';b.setAttribute('aria-label',job.name);b.setAttribute('aria-pressed','false');b.innerHTML=`<img src="${imgPath(job.id)}" alt="">`;b.onclick=()=>markJob(job.id,b);board.append(b)})}
@@ -162,7 +261,7 @@
     $('#speech').textContent=winningLine?'Bingo!':'That’s right!';$('#hint').textContent=el?'Vacancy filled.':'That job isn’t on your board.';
     $('#feedback').textContent=winningLine?'BINGO! A line of three!':'Correct!';$('#feedback').className='feedback good';mascot('happy');
     if(winningLine)winningLine.forEach(i=>$('#board').children[i].classList.add('win'));
-    updateBingoButtons();if(winningLine)speak('Bingo! Well done!');else $('#callBtn').focus();
+    updateBingoButtons();if(winningLine)speak('Bingo! Well done!');else $('#callBtn').focus({preventScroll:true});
   }
   function getBingoLine(){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].find(line=>line.every(i=>state.marked.has(state.board[i].id)))}
   const GRID_SIZE=15;
@@ -202,7 +301,7 @@
     const words=currentJobs(),{grid,paths}=makePuzzle(words);
     state.wordGrid=grid;state.wordPaths=paths;state.foundWords.clear();state.selectedCell=null;mascot('neutral');
     const list=jobs=>`<ul class="words-list" aria-label="Jobs to find">${jobs.map(j=>`<li class="word-chip" id="chip-${j.id}">${j.name}</li>`).join('')}</ul>`;
-    game.innerHTML=`<div class="status-row"><div><div class="status">🔎 Find all 10 jobs</div><div class="small-muted">Drag across a word, or tap its first and last letters. Spaces are left out.</div></div><button class="action secondary" id="sayWords">🔊 Hear the job list</button></div><div class="search-layout">${list(words.slice(0,5))}<div class="word-grid" id="wordGrid" role="group" aria-label="Word search puzzle"></div>${list(words.slice(5))}</div><div class="feedback" id="feedback" role="status">0 / ${words.length} found</div>`;
+    game.innerHTML=`<div class="status-row search-status"><div class="status">🔎 Find all 10 jobs</div><button class="action secondary" id="sayWords">🔊 Hear the job list</button><div class="small-muted search-tip">Tap the first and last letters, or drag across the word. Skip spaces.</div></div><div class="search-layout"><div class="feedback" id="feedback" role="status" aria-atomic="true">0 / ${words.length} found</div>${list(words.slice(0,5))}<div class="word-grid" id="wordGrid" role="group" aria-label="Word search puzzle"></div>${list(words.slice(5))}</div>`;
     const el=$('#wordGrid');
     const cells=grid.map((row,y)=>row.map((ch,x)=>{
       const b=document.createElement('button');b.type='button';b.className='letter';b.textContent=ch;b.dataset.x=x;b.dataset.y=y;
@@ -289,9 +388,9 @@
   }
   function guess(letter){
     if(!state.hangWord||state.spellDone||state.guessed.has(letter))return;
-    const focusedKey=document.activeElement?.matches('.key');state.guessed.add(letter);
+    const focusedKey=document.activeElement?.matches('.key:focus-visible');state.guessed.add(letter);
     if(!lettersFor(state.hangWord).includes(letter))state.mistakes++;
-    renderHang();if(focusedKey&&!state.spellDone)$('#letterBank button:not(:disabled)')?.focus();
+    renderHang();if(focusedKey&&!state.spellDone)$('#letterBank button:not(:disabled)')?.focus({preventScroll:true});
   }
   function render(){if(state.mode==='bingo')bingo();else if(state.mode==='wordsearch')wordsearch();else hangman()}
   function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
