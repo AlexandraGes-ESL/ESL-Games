@@ -174,8 +174,7 @@
 <div id="err">
   <div>
     <h2 id="errtitle">Loading…</h2>
-    <p>Files are looked for next to <code>index.html</code>, either as
-       <code>assets/sheets/name.png</code> or just <code>name.png</code>.</p>
+    <p>All pictures must sit next to <code>index.html</code> in the same folder.</p>
     <p style="opacity:.75">Tried: <span id="errlist"></span></p>
   </div>
 </div>
@@ -183,71 +182,224 @@
 <script>
 (async function(){
 
-  /* ------------------------------------------------------------------
-     Пути. В репозитории файлы лежат ПЛОСКО (без папок), поэтому для
-     каждого ассета пробуем и полный путь из data.json, и одно имя файла.
-     Ручной выбор папки: ?dir=decorate-ur-room/
-     ---------------------------------------------------------------- */
+  /* ==================================================================
+     ОПИСАНИЕ ЛИСТОВ: имя файла, сетка (cols × rows) и предметы
+     в порядке слева-направо, сверху-вниз.
+     Рамки предметов НЕ хранятся — они вычисляются из альфа-канала
+     при загрузке страницы.
+     ================================================================== */
+  const SHEETS = {
+    heroine: {file:'heroine.png', cols:3, rows:1, items:[
+      ['heroine-wave','Elf','char','floor',15],
+      ['heroine-think','Elf thinking','char','floor',15],
+      ['heroine-point','Elf pointing','char','floor',15]
+    ]},
+    goat: {file:'goat.png', cols:3, rows:1, items:[
+      ['goat-shy','Goat','char','floor',11],
+      ['goat-wave','Goat','char','floor',11],
+      ['goat-key','Goat with key','char','floor',11]
+    ]},
+    cat: {file:'cat.png', cols:3, rows:2, items:[
+      ['cat-sit','Cat sitting','char','floor',10],
+      ['cat-tilt','Cat curious','char','floor',10],
+      ['cat-point','Cat pointing','char','floor',11],
+      ['cat-peek','Cat peeking','char','floor',9],
+      ['cat-stretch','Cat stretching','char','floor',12],
+      ['cat-sleep','Cat asleep','char','floor',12]
+    ]},
+    animals: {file:'animals.png', cols:4, rows:2, items:[
+      ['animal-bear','Polar bear','char','floor',12],
+      ['animal-reindeer','Reindeer','char','floor',12],
+      ['animal-penguin','Penguin','char','floor',12],
+      ['animal-raccoon','Raccoon','char','floor',12],
+      ['animal-husky','Husky','char','floor',12],
+      ['animal-santa','Santa','char','floor',12],
+      ['animal-snowman','Snowman','char','floor',12],
+      ['animal-horse','Pony','char','floor',12]
+    ]},
+    boxes: {file:'boxes.png', cols:3, rows:1, items:[
+      ['box-locked','Locked box','room','floor',13],
+      ['box-open','Open box','room','floor',13],
+      ['box-tray','Wooden tray','room','floor',12]
+    ]},
+    decor: {file:'decor.png', cols:4, rows:2, items:[
+      ['decor-wreath','Wreath','decor','wall',11],
+      ['decor-stocking','Stocking','decor','wall',6],
+      ['decor-lights','Fairy lights','lights','wall',17],
+      ['decor-snowglobe','Snow globe','decor','small',7],
+      ['decor-gingerbread','Gingerbread man','decor','small',6],
+      ['decor-small-tree','Small tree','decor','floor',9],
+      ['decor-bauble-cluster','Baubles','decor','small',9],
+      ['decor-candycane','Candy cane','decor','small',5]
+    ]},
+    'decor-small': {file:'decor-small.png', cols:4, rows:3, items:[
+      ['bauble-gold','Gold bauble','decor','small',4],
+      ['bauble-red','Red bauble','decor','small',4],
+      ['bauble-teal','Teal bauble','decor','small',4],
+      ['bauble-silver','Silver bauble','decor','small',4],
+      ['decor-tinsel','Tinsel','decor','wall',13],
+      ['decor-star','Star','decor','small',5],
+      ['decor-bell','Bell','decor','wall',5],
+      ['decor-candle','Candle','lights','small',6],
+      ['decor-gift','Gift box','decor','floor',7],
+      ['decor-snowflake','Snowflake','decor','wall',5],
+      ['decor-mandarin','Mandarin','decor','small',4],
+      ['decor-sparkler','Sparkler','lights','small',6]
+    ]},
+    furniture: {file:'furniture.png', cols:4, rows:3, items:[
+      ['sofa-steady','Sofa','room','floor',26],
+      ['armchair','Armchair','room','floor',15],
+      ['side-table','Side table','room','floor',12],
+      ['floor-lamp','Floor lamp','lights','floor',13],
+      ['rug','Rug','room','wall',22],
+      ['bookshelf','Bookshelf','room','floor',16],
+      ['fir-in-pot','Fir in a pot','room','floor',11],
+      ['books-mittens','Books & mittens','room','floor',8],
+      ['cocoa','Hot cocoa','room','small',6],
+      ['mandarins','Mandarins','room','small',8],
+      ['sleeping-cat','Sleeping cat','room','floor',10],
+      ['rocking-horse','Rocking horse','room','floor',12]
+    ]},
+    trees: {file:'trees.png', cols:3, rows:1, items:[
+      ['tree-classic','Big fir tree','room','floor',17],
+      ['tree-slim','Slim spruce','room','floor',15],
+      ['tree-tabletop','Tabletop fir','decor','floor',9]
+    ]},
+    'decor-classic': {file:'decor-classic.png', cols:4, rows:2, items:[
+      ['classic-gold-bauble','Gold bauble','decor','small',6],
+      ['classic-velvet-bow','Velvet bow','decor','wall',7],
+      ['classic-brass-bell','Brass bell','decor','wall',6],
+      ['classic-pinecone','Gilded pinecone','decor','wall',6],
+      ['classic-cinnamon','Cinnamon sticks','decor','small',6],
+      ['classic-plaid-bow','Tartan bow','decor','wall',7],
+      ['classic-crystal-drop','Crystal drop','decor','wall',5],
+      ['classic-holly','Holly','decor','wall',6]
+    ]},
+    'decor-trends': {file:'decor-trends.png', cols:4, rows:2, items:[
+      ['trend-chrome-bauble','Chrome bauble','decor','small',5],
+      ['trend-holo-bauble','Holo bauble','decor','small',5],
+      ['trend-prism','Crystal prism','decor','wall',5],
+      ['trend-neon-star','Neon star','lights','wall',8],
+      ['trend-disco-ball','Disco ball','decor','wall',7],
+      ['trend-acrylic-fir','Acrylic fir','lights','floor',9],
+      ['trend-snowflake','Chrome snowflake','decor','wall',6],
+      ['trend-led-strip','LED strip','lights','wall',11]
+    ]},
+    'decor-nostalgia': {file:'decor-nostalgia.png', cols:4, rows:2, items:[
+      ['nost-tinsel','Silver tinsel','decor','wall',12],
+      ['nost-rain','Tinsel rain','decor','wall',8],
+      ['nost-baubles','String of baubles','decor','wall',11],
+      ['nost-flags','Paper flags','decor','wall',11],
+      ['nost-star','Foil star','decor','wall',6],
+      ['nost-snow','Cotton snowballs','decor','wall',9],
+      ['nost-beads','Glass beads','decor','wall',11],
+      ['nost-bulbs','Bulb garland','lights','wall',12]
+    ]},
+    sofas: {file:'sofas.png', cols:4, rows:1, items:[
+      ['sofa-blue','Blue sofa','room','floor',26],
+      ['sofa-green','Green sofa','room','floor',26],
+      ['sofa-cream','Cream sofa','room','floor',26],
+      ['sofa-burgundy','Burgundy sofa','room','floor',26]
+    ]},
+    'year-2027': {file:'year-2027.png', cols:4, rows:1, items:[
+      ['year-2','2027 — 2','decor','wall',7],
+      ['year-0','2027 — 0','decor','wall',7],
+      ['year-2b','2027 — 2','decor','wall',7],
+      ['year-7','2027 — 7','decor','wall',7]
+    ]}
+  };
+
+  const ROOMS = {
+    trends:    {file:'room-trends.jpg',    floor:0.765, label:'2027'},
+    nostalgia: {file:'room-nostalgia.jpg', floor:0.771, label:'90s'},
+    classic:   {file:'room-classic.jpg',   floor:0.542, label:'Classic'},
+    elf:       {file:'room-elf.jpg',       floor:0.527, label:'Elf room'}
+  };
+
+  /* ---------------- поиск файлов ---------------- */
   const extra = new URLSearchParams(location.search).get('dir');
   const DIRS = [''];
   if (extra) DIRS.unshift(extra.endsWith('/') ? extra : extra + '/');
-  DIRS.push('decorate-ur-room/', '../',
-            '/ESL-Games/decorate-ur-room/', '/ESL-Games/');
+  DIRS.push('assets/sheets/', 'assets/rooms/', 'decorate-ur-room/',
+            'assets/', '../', '/ESL-Games/decorate-ur-room/', '/ESL-Games/');
 
-  function imgOk(url){
-    return new Promise(res => {
-      const i = new Image();
-      i.onload  = () => res(true);
-      i.onerror = () => res(false);
-      i.src = url;
-    });
-  }
+  const loadImg = src => new Promise((res, rej) => {
+    const i = new Image();
+    i.onload = () => res(i);
+    i.onerror = () => rej(new Error('not found: ' + src));
+    i.src = src;
+  });
 
-  async function resolve(path){
-    const base = String(path).split('/').pop();
-    const tries = [];
-    for (const d of DIRS){
-      tries.push(d + path);   // как в data.json (assets/sheets/…)
-      tries.push(d + base);   // плоско (просто имя файла)
-    }
-    for (const t of [...new Set(tries)]){
-      if (await imgOk(t)) return t;
+  async function resolve(file){
+    const tries = [...new Set(DIRS.map(d => d + file))];
+    for (const t of tries){
+      try { await loadImg(t); return t; } catch(e){ /* next */ }
     }
     return null;
   }
 
-  function showError(title, tried){
+  function showError(title, list){
     document.getElementById('errtitle').textContent = title;
-    document.getElementById('errlist').textContent = tried.slice(0, 10).join('   ·   ');
+    document.getElementById('errlist').textContent = list.slice(0, 12).join('   ·   ');
     document.getElementById('err').classList.add('on');
   }
 
-  /* --- data.json --- */
-  let D = null;
-  for (const d of DIRS){
-    try{
-      const r = await fetch(d + 'data.json', {cache:'no-store'});
-      if (r.ok){ D = await r.json(); break; }
-    }catch(e){ /* next */ }
-  }
-  if (!D){ showError('data.json could not be loaded', DIRS.map(d => d + 'data.json')); return; }
-
-  /* --- все картинки --- */
+  /* ---------------- загрузка + вычисление рамок ---------------- */
+  const D = {rooms:{}, sheets:{}, items:[]};
   const misses = [];
-  await Promise.all([
-    ...Object.keys(D.rooms).map(async k => {
-      const u = await resolve(D.rooms[k].src);
-      if (u) D.rooms[k].src = u; else misses.push(D.rooms[k].src);
-    }),
-    ...Object.keys(D.sheets).map(async k => {
-      const u = await resolve(D.sheets[k].file);
-      if (u) D.sheets[k].file = u; else misses.push(D.sheets[k].file);
-    })
-  ]);
-  if (misses.length){
-    showError('Some images were not found (' + misses.length + ')', misses);
-    return;
+
+  await Promise.all(Object.entries(ROOMS).map(async ([k, r]) => {
+    const u = await resolve(r.file);
+    if (!u){ misses.push(r.file); return; }
+    D.rooms[k] = {src:u, floor:r.floor, label:r.label};
+  }));
+
+  for (const [key, sh] of Object.entries(SHEETS)){
+    const u = await resolve(sh.file);
+    if (!u){ misses.push(sh.file); continue; }
+
+    const img = await loadImg(u);
+    const w = img.naturalWidth, h = img.naturalHeight;
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d', {willReadFrequently:true});
+    ctx.drawImage(img, 0, 0);
+    const px = ctx.getImageData(0, 0, w, h).data;
+
+    const cw = w / sh.cols, ch = h / sh.rows;
+    const frames = [];
+    for (let r = 0; r < sh.rows; r++){
+      for (let c = 0; c < sh.cols; c++){
+        const sx = Math.floor(c * cw), ex = Math.min(w, Math.ceil((c + 1) * cw));
+        const sy = Math.floor(r * ch), ey = Math.min(h, Math.ceil((r + 1) * ch));
+        let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+        for (let y = sy; y < ey; y++){
+          const row = y * w;
+          for (let x = sx; x < ex; x++){
+            if (px[(row + x) * 4 + 3] > 40){
+              if (x < x0) x0 = x;
+              if (x > x1) x1 = x;
+              if (y < y0) y0 = y;
+              if (y > y1) y1 = y;
+            }
+          }
+        }
+        frames.push(x1 < 0 ? null : {x:x0, y:y0, w:x1 - x0 + 1, h:y1 - y0 + 1});
+      }
+    }
+
+    D.sheets[key] = {file:u, w, h};
+    sh.items.forEach((it, i) => {
+      const f = frames[i];
+      if (!f) return;
+      D.items.push({
+        id: it[0], name: it[1], cat: it[2], layer: it[3], wPct: it[4],
+        sheet: key, x: f.x, y: f.y, w: f.w, h: f.h
+      });
+    });
   }
+
+  if (misses.length){ showError('Some images were not found (' + misses.length + ')', misses); return; }
 
   const ITEMS = {}; D.items.forEach(i => ITEMS[i.id] = i);
 
