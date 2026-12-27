@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Decorate the Room</title>
+<style>
+  :root{--ink:#3a2318;--ink2:#6b4a34;--cream:#f8edda}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b0812;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+
+  #viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;
+    background:radial-gradient(circle at 50% 40%,#31243a,#080b16 73%)}
+  #box{position:relative;width:min(100vw,177.7778vh);height:min(100vh,56.25vw);
+    width:min(100vw,177.7778dvh);height:min(100dvh,56.25vw);
+    overflow:hidden;border-radius:18px;box-shadow:0 10px 85px rgba(0,0,0,.7);
+    isolation:isolate;background:#0d0a14}
+  #frame{position:absolute;left:0;top:0;width:1600px;height:900px;
+    transform-origin:0 0;transform:scale(1);overflow:hidden;color:var(--ink);
+    background:radial-gradient(1100px 620px at 50% -10%,#2a2040 0%,#15101f 55%,#0d0a14 100%)}
+
+  .screen{position:absolute;inset:0;display:none}
+  .screen.on{display:block}
+
+  #fs{position:absolute;right:14px;top:14px;z-index:70;width:44px;height:44px;border-radius:12px;
+    border:1px solid rgba(255,255,255,.18);background:rgba(20,14,28,.6);color:#f3e3c4;
+    font-size:20px;cursor:pointer}
+  #fs:hover{background:rgba(255,255,255,.14)}
+
+  .btn{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#e8d7bb;
+    border-radius:999px;padding:14px 30px;font-size:20px;cursor:pointer;transition:.15s}
+  .btn:hover{background:rgba(255,255,255,.16)}
+  .btn.gold{border:0;background:linear-gradient(180deg,#e8b45a,#c98b2b);color:#3a2318;font-weight:700}
+
+  /* ============ INTRO / GATE / REWARD ============ */
+  .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:26px;padding:40px 80px;text-align:center}
+  .center h2{margin:0;font-size:42px;color:#f6e7c6;line-height:1.25}
+  .center p{margin:0;font-size:22px;color:#c2b096;line-height:1.45;max-width:1100px}
+  #introText{font-size:46px;color:#f6e7c6;max-width:1150px;line-height:1.25;font-weight:600}
+  #introElf{height:280px;display:flex;align-items:flex-end}
+  .dots{display:flex;gap:10px}
+  .dots i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.18)}
+  .dots i.on{background:#e8b45a}
+
+  /* ============ CHOOSE ============ */
+  .choose{position:absolute;inset:0;display:flex;flex-direction:column;padding:44px 60px 30px}
+  .choose h2{margin:0 0 6px;font-size:38px;color:#f6e7c6}
+  .choose p{margin:0;font-size:19px;color:#c2b096}
+  #chooseCards{flex:1;display:flex;gap:32px;align-items:center;justify-content:center}
+  .rcard{width:360px;height:430px;border-radius:22px;overflow:hidden;background:var(--cream);
+    cursor:pointer;transition:.18s;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+  .rcard:hover{transform:translateY(-8px)}
+  .rthumb{height:270px;background-size:cover;background-position:center}
+  .rmeta{padding:18px 22px}
+  .rmeta h3{margin:0;font-size:28px;color:var(--ink)}
+  .rmeta p{margin:8px 0 0;font-size:16px;color:var(--ink2)}
+
+  /* ============ QUIZ 1 — matching ============ */
+  .quiz{position:absolute;inset:0;display:flex;flex-direction:column;padding:34px 56px}
+  .qhead{display:flex;align-items:baseline;gap:18px}
+  .qhead h2{margin:0;font-size:38px;color:#f6e7c6}
+  .qhead span{font-size:17px;color:#c2b096}
+  #q1grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;
+    gap:14px;padding:14px 0}
+  .p1card{background:var(--cream);border-radius:16px;border:3px solid transparent;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    cursor:pointer;padding:8px;position:relative;transition:.12s}
+  .p1card:hover{background:#fff}
+  .p1card.sel{border-color:#e8b45a}
+  .p1card.right{border-color:#2e5a41;background:#cfe9d3}
+  .p1card.shake{animation:sh .35s}
+  @keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  .p1spot{height:132px;display:flex;align-items:center;justify-content:center}
+  .p1slot{font-size:17px;font-weight:700;color:#3a2318;min-height:24px}
+  .p1slot.empty{color:#b3a08c;font-weight:500}
+  #bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:4px 0 12px;min-height:56px}
+  .chip{background:var(--cream);border-radius:999px;padding:10px 20px;font-size:19px;font-weight:600;
+    cursor:pointer;border:3px solid transparent;transition:.12s}
+  .chip:hover{background:#fff}
+  .chip.on{border-color:#e8b45a}
+  .qfoot{display:flex;align-items:center;justify-content:center;gap:20px}
+  .feed{font-size:22px;font-weight:700;min-height:28px}
+  .feed.ok{color:#8fd48a}.feed.bad{color:#f0a09a}
+
+  /* ============ QUIZ 2 — typing ============ */
+  #q2pic{height:330px;display:flex;align-items:center;justify-content:center}
+  #q2row{display:flex;gap:14px;align-items:center}
+  #q2input{width:460px;padding:18px 24px;border-radius:14px;border:2px solid rgba(58,35,24,.2);
+    font-size:26px;color:var(--ink);background:var(--cream)}
+  #q2input:focus{outline:0;border-color:#e8b45a}
+  .q2card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+  #q2dots{display:flex;gap:8px;justify-content:center}
+  #q2dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.2)}
+  #q2dots i.done{background:#e8b45a}
+
+  /* ============ ROOM ============ */
+  .room{position:absolute;inset:0;display:flex;flex-direction:column}
+  .roomtop{height:64px;display:flex;align-items:center;gap:14px;padding:0 74px 0 18px}
+  .roomtop .rname{font-size:26px;color:#f6e7c6;font-weight:700}
+  .roomtop .btn{padding:10px 22px;font-size:16px}
+  #done{border:0;border-radius:999px;padding:11px 26px;font-size:17px;font-weight:700;cursor:pointer;
+    background:linear-gradient(180deg,#e8b45a,#c98b2b);color:#3a2318;margin-left:auto}
+  #done:disabled{opacity:.35;cursor:default}
+  .roommid{flex:1;display:flex;align-items:center;justify-content:center}
+  #stage{position:relative;width:1120px;height:630px;border-radius:16px;overflow:hidden;
+    background-size:cover;background-position:center;touch-action:none;
+    box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  #stage .vignette{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)}
+  #items{position:absolute;inset:0}
+  .item{position:absolute;background-repeat:no-repeat;cursor:grab;touch-action:none;
+    filter:drop-shadow(0 5px 7px rgba(0,0,0,.35))}
+  .item.drag{cursor:grabbing;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
+  .item.sel{filter:drop-shadow(0 0 8px rgba(255,214,120,.95)) drop-shadow(0 5px 7px rgba(0,0,0,.35))}
+  #boxzone{position:absolute;right:14px;bottom:12px;width:92px;opacity:.6;transition:.2s;pointer-events:none}
+  #boxzone .img{width:100%;background-repeat:no-repeat}
+  #boxzone.hot{opacity:1;transform:scale(1.08)}
+  #boxzone .lbl{position:absolute;left:50%;transform:translateX(-50%);bottom:-2px;font-size:11px;
+    color:#f3e3c4;background:rgba(20,14,28,.6);padding:1px 8px;border-radius:8px;white-space:nowrap}
+  #hero{position:absolute;left:14px;bottom:10px;width:150px;pointer-events:none}
+  #hero .elf{width:100%;background-repeat:no-repeat}
+  #hero .bubble{position:absolute;left:104%;bottom:60%;background:var(--cream);border-radius:16px;
+    padding:8px 16px;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap;
+    box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;transition:.3s}
+  #hero .bubble.on{opacity:1}
+  #bar{position:absolute;z-index:40;display:none;gap:6px;transform:translate(-50%,-100%)}
+  #bar.on{display:flex}
+  #bar button{width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;font-size:16px;
+    background:var(--cream);color:var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.4);font-weight:700}
+  #bar button:active{transform:scale(.92)}
+  .roombottom{height:196px;background:linear-gradient(180deg,#f8edda,#eddfc6);
+    border-top:1px solid rgba(58,35,24,.15)}
+  #tabs{display:flex;align-items:center;gap:6px;height:44px;padding:0 14px;
+    border-bottom:1px solid rgba(58,35,24,.12)}
+  #tabs button{border:0;background:transparent;color:var(--ink2);font-size:15px;font-weight:600;
+    padding:7px 14px;border-radius:10px;cursor:pointer}
+  #tabs button.on{background:rgba(58,35,24,.1);color:var(--ink)}
+  #tray{height:150px;overflow-x:auto;overflow-y:hidden;display:flex;align-items:center;gap:8px;
+    padding:6px 14px}
+  .titem{flex:0 0 auto;width:86px;height:86px;border-radius:14px;background:#fffaf0;
+    border:1px solid rgba(58,35,24,.12);display:flex;align-items:center;justify-content:center;
+    cursor:grab;touch-action:none;transition:.15s;position:relative}
+  .titem:hover{background:#fff;transform:translateY(-2px)}
+  .titem .pic{background-repeat:no-repeat;pointer-events:none}
+  .titem span{position:absolute;bottom:-1px;left:0;right:0;text-align:center;font-size:9px;
+    color:var(--ink2);opacity:.75;pointer-events:none}
+  #ghost{position:absolute;pointer-events:none;z-index:60;background-repeat:no-repeat;display:none;
+    filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+  .confetti{position:absolute;top:-5%;width:9px;height:14px;border-radius:2px;opacity:.95;
+    animation:fall 2.2s linear forwards}
+  @keyframes fall{0%{transform:translate(0,0) rotate(0)}
+    100%{transform:translate(var(--dx),700px) rotate(var(--rot));opacity:0}}
+
+  /* ============ CHAT ============ */
+  .chat{position:absolute;inset:0;display:flex;flex-direction:column;padding:40px 90px;gap:20px}
+  .chat .lead{font-size:24px;color:#c2b096}
+  .chat .q{flex:1;display:flex;align-items:center;justify-content:center;text-align:center}
+  .chat .q p{margin:0;font-size:46px;color:#f6e7c6;line-height:1.25;font-weight:600;max-width:1150px}
+  .chat .foot{display:flex;align-items:center;justify-content:space-between}
+  .chat .count{font-size:18px;color:#8d7a63}
+
+  /* ============ MISC ============ */
+  #credit{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:11px;color:#8d7a63}
+  #credit a{color:#8d7a63}
+
+  #rotateBar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:300;
+    display:none;align-items:center;gap:12px;padding:10px 16px;border-radius:999px;
+    background:rgba(20,14,28,.9);border:1px solid rgba(255,255,255,.14);color:#f3e3c4;font-size:14px}
+  #rotateBar.on{display:flex}
+  #rotateBar button{border:0;background:rgba(255,255,255,.12);color:#f3e3c4;border-radius:999px;
+    padding:6px 14px;font-size:13px;cursor:pointer}
+
+  #load{position:fixed;inset:0;z-index:350;display:flex;align-items:center;justify-content:center;
+    background:#0b0812;color:#f3e3c4;font-size:18px;letter-spacing:.3px}
+  #load.off{display:none}
+
+  #err{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;
+    background:rgba(12,9,18,.96);color:#f3e3c4;padding:24px;text-align:center;font-size:14px;line-height:1.6}
+  #err.on{display:flex}
+  #err code{background:rgba(255,255,255,.1);padding:2px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="box">
+    <div id="frame">
+
+      <!-- ===== 1. INTRO ===== -->
+      <section class="screen on" id="s-intro">
+        <div class="center">
+          <div id="introElf"></div>
+          <div id="introText">Hi! Are you ready for Christmas?</div>
+          <div class="dots" id="introDots"></div>
+          <button class="btn gold" id="introNext">Next</button>
+        </div>
+      </section>
+
+      <!-- ===== 2. CHOOSE ROOM ===== -->
+      <section class="screen" id="s-choose">
+        <div class="choose">
+          <h2>First, you need to choose the room you like…</h2>
+          <p>Pick one — the others stay locked for today.</p>
+          <div id="chooseCards"></div>
+        </div>
+      </section>
+
+      <!-- ===== 3. GATE ===== -->
+      <section class="screen" id="s-gate">
+        <div class="center">
+          <h2 id="gateLine1">Good choice, but wait…</h2>
+          <p id="gateLine2">My elf friends tell me we have to unlock Xmas decorations…</p>
+          <button class="btn gold" id="gateGo">Let's unlock them →</button>
+        </div>
+      </section>
+
+      <!-- ===== 4. QUIZ 1 — Who are they? ===== -->
+      <section class="screen" id="s-q1">
+        <div class="quiz">
+          <div class="qhead"><h2>Who are they?</h2><span>Tap a picture, then tap the word.</span></div>
+          <div id="q1grid"></div>
+          <div id="bank"></div>
+          <div class="qfoot">
+            <div class="feed" id="q1feed"></div>
+            <button class="btn gold" id="q1check">Check</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 5. QUIZ 2 — What are these things? ===== -->
+      <section class="screen" id="s-q2">
+        <div class="quiz">
+          <div class="qhead"><h2>What are these things?</h2><span>Type the word and press Check.</span></div>
+          <div class="q2card">
+            <div id="q2pic"></div>
+            <div id="q2row">
+              <input id="q2input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type here">
+              <button class="btn gold" id="q2check" style="padding:18px 30px">Check</button>
+            </div>
+            <div class="feed" id="q2feed"></div>
+          </div>
+          <div id="q2dots"></div>
+        </div>
+      </section>
+
+      <!-- ===== 6. REWARD ===== -->
+      <section class="screen" id="s-reward">
+        <div class="center">
+          <h2>Wow! That was cool!</h2>
+          <p>Now we have the decorations…</p>
+          <button class="btn gold" id="rewardGo">Let's make this room more festive! →</button>
+        </div>
+      </section>
+
+      <!-- ===== 7. ROOM ===== -->
+      <section class="screen" id="s-room">
+        <div class="room">
+          <div class="roomtop">
+            <div class="rname" id="roomName">Room</div>
+            <button id="done" disabled>Done</button>
+          </div>
+          <div class="roommid">
+            <div id="stage">
+              <div class="vignette"></div>
+              <div id="items"></div>
+              <div id="hero">
+                <div class="bubble">Help me decorate my room!</div>
+                <div class="elf"></div>
+              </div>
+              <div id="boxzone"><div class="img"></div><div class="lbl">Charity Box</div></div>
+              <div id="bar">
+                <button data-act="big">+</button>
+                <button data-act="small">–</button>
+                <button data-act="flip">⇋</button>
+                <button data-act="del">✕</button>
+              </div>
+            </div>
+          </div>
+          <div class="roombottom">
+            <div id="tabs">
+              <button data-cat="room" class="on">Room</button>
+              <button data-cat="decor">Decorations</button>
+              <button data-cat="lights">Lights</button>
+            </div>
+            <div id="tray"></div>
+          </div>
+        </div>
+        <div id="ghost"></div>
+      </section>
+
+      <!-- ===== 8. CHAT ===== -->
+      <section class="screen" id="s-chat">
+        <div class="chat">
+          <div class="lead">And this is my room. Do you like it? Come in, let's chat for a while ^^</div>
+          <div class="q"><p id="chatQ">…</p></div>
+          <div class="foot">
+            <div class="count" id="chatCount">1 / 8</div>
+            <button class="btn" id="chatNext">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 9. OUTRO ===== -->
+      <section class="screen" id="s-outro">
+        <div class="center">
+          <h2>Thank you! It was a nice chat ^^</h2>
+          <p>Merry Xmas and Happy New Year!</p>
+          <button class="btn" id="again">Play again</button>
+        </div>
+      </section>
+
+      <div id="credit">
+        “Decorate ur Room” — original game by
+        <a href="https://t.me/cozygamesESL" target="_blank" rel="noopener">@AlexandraGes_ESL</a> ·
+        <a href="https://boosty.to/alexandrages_esl" target="_blank" rel="noopener">Boosty</a> ·
+        <a href="https://t.me/cozygamesESL" target="_blank" rel="noopener">Telegram</a> ·
+        Personal use only — not for resale
+      </div>
+
+      <button id="fs" title="Fullscreen">⛶</button>
+    </div>
+  </div>
+</div>
+
+<div id="rotateBar"><span>📱 Turn your phone sideways — the game is 16:9</span><button id="rotateOk">OK</button></div>
+<div id="load">Loading…</div>
+<div id="err"><div>
+  <h2 id="errtitle">Loading…</h2>
+  <p>All pictures must sit next to <code>index.html</code>.</p>
+  <p style="opacity:.75">Tried: <span id="errlist"></span></p>
+</div></div>
+
+<script>
+(async function(){
+
+  /* ================= СПРАЙТ-ЛИСТЫ ================= */
+  const SHEETS = {
+    heroine: {file:'heroine.png', cols:3, rows:1, items:[
+      ['heroine-wave','Elf','char','floor',15],
+      ['heroine-think','Elf thinking','char','floor',15],
+      ['heroine-point','Elf pointing','char','floor',15]
+    ]},
+    goat: {file:'goat.png', cols:3, rows:1, items:[
+      ['goat-shy','Goat','char','floor',11],
+      ['goat-wave','Goat','char','floor',11],
+      ['goat-key','Goat with key','char','floor',11]
+    ]},
+    cat: {file:'cat.png', cols:3, rows:2, items:[
+      ['cat-sit','Cat sitting','char','floor',10],
+      ['cat-tilt','Cat curious','char','floor',10],
+      ['cat-point','Cat pointing','char','floor',11],
+      ['cat-peek','Cat peeking','char','floor',9],
+      ['cat-stretch','Cat stretching','char','floor',12],
+      ['cat-sleep','Cat asleep','char','floor',12]
+    ]},
+    animals: {file:'animals.png', cols:4, rows:2, items:[
+      ['animal-bear','Polar bear','char','floor',12],
+      ['animal-reindeer','Reindeer','char','floor',12],
+      ['animal-penguin','Penguin','char','floor',12],
+      ['animal-raccoon','Raccoon','char','floor',12],
+      ['animal-husky','Dog','char','floor',12],
+      ['animal-santa','Santa','char','floor',12],
+      ['animal-snowman','Snowman','char','floor',12],
+      ['animal-horse','Horse','char','floor',12]
+    ]},
+    boxes: {file:'boxes.png', cols:3, rows:1, items:[
+      ['box-locked','Locked box','room','floor',13],
+      ['box-open','Open box','room','floor',13],
+      ['box-tray','Wooden tray','room','floor',12]
+    ]},
+    decor: {file:'decor.png', cols:4, rows:2, items:[
+      ['decor-wreath','Wreath','decor','wall',11],
+      ['decor-stocking','Stocking','decor','wall',6],
+      ['decor-lights','Fairy lights','lights','wall',17],
+      ['decor-snowglobe','Snow globe','decor','small',7],
+      ['decor-gingerbread','Gingerbread man','decor','small',6],
+      ['decor-small-tree','Christmas tree','decor','floor',9],
+      ['decor-bauble-cluster','Baubles','decor','small',9],
+      ['decor-candycane','Candy cane','decor','small',5]
+    ]},
+    'decor-small': {file:'decor-small.png', cols:4, rows:3, items:[
+      ['bauble-gold','Gold bauble','decor','small',4],
+      ['bauble-red','Red bauble','decor','small',4],
+      ['bauble-teal','Teal bauble','decor','small',4],
+      ['bauble-silver','Silver bauble','decor','small',4],
+      ['decor-tinsel','Tinsel','decor','wall',13],
+      ['decor-star','Star','decor','small',5],
+      ['decor-bell','Bell','decor','wall',5],
+      ['decor-candle','Candle','lights','small',6],
+      ['decor-gift','Gift box','decor','floor',7],
+      ['decor-snowflake','Snowflake','decor','wall',5],
+      ['decor-mandarin','Mandarin','decor','small',4],
+      ['decor-sparkler','Sparkler','lights','small',6]
+    ]},
+    furniture: {file:'furniture.png', cols:4, rows:3, items:[
+      ['sofa-steady','Sofa','room','floor',26],
+      ['armchair','Armchair','room','floor',15],
+      ['side-table','Side table','room','floor',12],
+      ['floor-lamp','Floor lamp','lights','floor',13],
+      ['rug','Rug','room','wall',22],
+      ['bookshelf','Bookshelf','room','floor',16],
+      ['fir-in-pot','Fir in a pot','room','floor',11],
+      ['books-mittens','Books & mittens','room','floor',8],
+      ['cocoa','Hot cocoa','room','small',6],
+      ['mandarins','Mandarins','room','small',8],
+      ['sleeping-cat','Sleeping cat','room','floor',10],
+      ['rocking-horse','Rocking horse','room','floor',12]
+    ]},
+    trees: {file:'trees.png', cols:3, rows:1, items:[
+      ['tree-classic','Big fir tree','room','floor',17],
+      ['tree-slim','Slim spruce','room','floor',15],
+      ['tree-tabletop','Tabletop fir','decor','floor',9]
+    ]},
+    'decor-classic': {file:'decor-classic.png', cols:4, rows:2, items:[
+      ['classic-gold-bauble','Gold bauble','decor','small',6],
+      ['classic-velvet-bow','Velvet bow','decor','wall',7],
+      ['classic-brass-bell','Brass bell','decor','wall',6],
+      ['classic-pinecone','Gilded pinecone','decor','wall',6],
+      ['classic-cinnamon','Cinnamon sticks','decor','small',6],
+      ['classic-plaid-bow','Tartan bow','decor','wall',7],
+      ['classic-crystal-drop','Crystal drop','decor','wall',5],
+      ['classic-holly','Holly','decor','wall',6]
+    ]},
+    'decor-trends': {file:'decor-trends.png', cols:4, rows:2, items:[
+      ['trend-chrome-bauble','Chrome bauble','decor','small',5],
+      ['trend-holo-bauble','Holo bauble','decor','small',5],
+      ['trend-prism','Crystal prism','decor','wall',5],
+      ['trend-neon-star','Neon star','lights','wall',8],
+      ['trend-disco-ball','Disco ball','decor','wall',7],
+      ['trend-acrylic-fir','Acrylic fir','lights','floor',9],
+      ['trend-snowflake','Chrome snowflake','decor','wall',6],
+      ['trend-led-strip','LED strip','lights','wall',11]
+    ]},
+    'decor-nostalgia': {file:'decor-nostalgia.png', cols:4, rows:2, items:[
+      ['nost-tinsel','Silver tinsel','decor','wall',12],
+      ['nost-rain','Tinsel rain','decor','wall',8],
+      ['nost-baubles','String of baubles','decor','wall',11],
+      ['nost-flags','Paper flags','decor','wall',11],
+      ['nost-star','Foil star','decor','wall',6],
+      ['nost-snow','Cotton snowballs','decor','wall',9],
+      ['nost-beads','Glass beads','decor','wall',11],
+      ['nost-bulbs','Bulb garland','lights','wall',12]
+    ]},
+    sofas: {file:'sofas.png', cols:4, rows:1, items:[
+      ['sofa-blue','Blue sofa','room','floor',26],
+      ['sofa-green','Green sofa','room','floor',26],
+      ['sofa-cream','Cream sofa','room','floor',26],
+      ['sofa-burgundy','Burgundy sofa','room','floor',26]
+    ]},
+    'year-2027': {file:'year-2027.png', cols:4, rows:1, items:[
+      ['year-2','2027 — 2','decor','wall',7],
+      ['year-0','2027 — 0','decor','wall',7],
+      ['year-2b','2027 — 2','decor','wall',7],
+      ['year-7','2027 — 7','decor','wall',7]
+    ]}
+  };
+
+  const ROOMS = {
+    trends:    {file:'room-trends.jpg',    floor:0.765, label:'2027 room'},
+    nostalgia: {file:'room-nostalgia.jpg', floor:0.771, label:'90s room'},
+    classic:   {file:'room-classic.jpg',   floor:0.542, label:'Classic room'},
+    elf:       {file:'room-elf.jpg',       floor:0.527, label:'Elf room'}
+  };
+
+  /* три комнаты на выбор — как в оригинале */
+  const CHOOSE = ['nostalgia','classic','elf'];
+
+  /* ================= ПОИСК ФАЙЛОВ ================= */
+  const extra = new URLSearchParams(location.search).get('dir');
+  const DIRS = [''];
+  if (extra) DIRS.unshift(extra.endsWith('/') ? extra : extra + '/');
+  DIRS.push('assets/sheets/', 'assets/rooms/', 'decorate-ur-room/',
+            'assets/', '../', '/ESL-Games/decorate-ur-room/', '/ESL-Games/');
+
+  const loadImg = src => new Promise((res, rej) => {
+    const i = new Image();
+    i.onload = () => res(i);
+    i.onerror = () => rej(new Error('nf'));
+    i.src = src;
+  });
+
+  async function resolve(file){
+    for (const t of [...new Set(DIRS.map(d => d + file))]){
+      try { await loadImg(t); return t; } catch(e){}
+    }
+    return null;
+  }
+
+  function showError(title, list){
+    document.getElementById('load').classList.add('off');
+    document.getElementById('errtitle').textContent = title;
+    document.getElementById('errlist').textContent = list.slice(0, 12).join('   ·   ');
+    document.getElementById('err').classList.add('on');
+  }
+
+  /* ================= ДЕФРИНГ =================
+     Исходники пришли JPEG-ом (прозрачность сплющило в белый фон),
+     поэтому по контуру остаётся белёсая бахрома. Гасим её:
+     у полупрозрачных пикселей, у которых min(RGB) высокий, режем альфу.
+     Полностью непрозрачные пиксели (белый мех, снег) не трогаем.
+     ============================================ */
+  function defringe(data){
+    for (let i = 0; i < data.length; i += 4){
+      const a = data[i+3];
+      if (a === 0 || a === 255) continue;
+      const m = Math.min(data[i], data[i+1], data[i+2]);
+      if (m > 110){
+        const k = 1 - Math.pow(m / 255, 4);
+        data[i+3] = Math.round(a * k);
+      }
+    }
+  }
+
+  /* ================= ЗАГРУЗКА ================= */
+  const D = {rooms:{}, sheets:{}, items:[]};
+  const misses = [];
+
+  await Promise.all(Object.entries(ROOMS).map(async ([k, r]) => {
+    const u = await resolve(r.file);
+    if (!u){ misses.push(r.file); return; }
+    D.rooms[k] = {src:u, floor:r.floor, label:r.label};
+  }));
+
+  for (const [key, sh] of Object.entries(SHEETS)){
+    const u = await resolve(sh.file);
+    if (!u){ misses.push(sh.file); continue; }
+    const img = await loadImg(u);
+    const w = img.naturalWidth, h = img.naturalHeight;
+
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d', {willReadFrequently:true});
+    ctx.drawImage(img, 0, 0);
+
+    const id = ctx.getImageData(0, 0, w, h);
+    defringe(id.data);
+    ctx.putImageData(id, 0, 0);
+
+    const px = id.data;
+    const cw = w / sh.cols, ch = h / sh.rows, frames = [];
+    for (let r = 0; r < sh.rows; r++){
+      for (let c = 0; c < sh.cols; c++){
+        const sx = Math.floor(c*cw), ex = Math.min(w, Math.ceil((c+1)*cw));
+        const sy = Math.floor(r*ch), ey = Math.min(h, Math.ceil((r+1)*ch));
+        let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+        for (let y = sy; y < ey; y++){
+          const row = y*w;
+          for (let x = sx; x < ex; x++){
+            if (px[(row+x)*4+3] > 40){
+              if (x < x0) x0 = x; if (x > x1) x1 = x;
+              if (y < y0) y0 = y; if (y > y1) y1 = y;
+            }
+          }
+        }
+        frames.push(x1 < 0 ? null : {x:x0, y:y0, w:x1-x0+1, h:y1-y0+1});
+      }
+    }
+
+    const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+    D.sheets[key] = {file:URL.createObjectURL(blob), w, h};
+    sh.items.forEach((it, i) => {
+      const f = frames[i]; if (!f) return;
+      D.items.push({id:it[0], name:it[1], cat:it[2], layer:it[3], wPct:it[4],
+                    sheet:key, x:f.x, y:f.y, w:f.w, h:f.h});
+    });
+  }
+
+  if (misses.length){ showError('Some images were not found (' + misses.length + ')', misses); return; }
+  document.getElementById('load').classList.add('off');
+
+  const ITEMS = {}; D.items.forEach(i => ITEMS[i.id] = i);
+  const $ = id => document.getElementById(id);
+
+  /* ================= МАСШТАБ 16:9 ================= */
+  const frame = $('frame'), box = $('box');
+
+  function setStageSize(){
+    frame.style.transform = `scale(${box.clientWidth / 1600})`;
+    const w = innerWidth, h = innerHeight;
+    const portrait = h > w * 1.05 && w < 900;
+    if (!window.__rotateDismissed) $('rotateBar').classList.toggle('on', portrait);
+    positionBar();
+  }
+  addEventListener('resize', setStageSize);
+  addEventListener('orientationchange', () => setTimeout(setStageSize, 250));
+  if (window.ResizeObserver) new ResizeObserver(setStageSize).observe(box);
+  if (window.visualViewport) visualViewport.addEventListener('resize', setStageSize);
+  $('rotateOk').onclick = () => { window.__rotateDismissed = true; $('rotateBar').classList.remove('on'); };
+
+  /* ================= ПОЛНЫЙ ЭКРАН ================= */
+  const fsBtn = $('fs');
+  const enterFS = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+  const exitFS  = document.exitFullscreen || document.webkitExitFullscreen;
+  const fsEl    = () => document.fullscreenElement || document.webkitFullscreenElement;
+  if (!enterFS) fsBtn.style.display = 'none';
+  fsBtn.onclick = async () => {
+    try{
+      if (!fsEl()){
+        await enterFS.call(document.documentElement);
+        if (screen.orientation && screen.orientation.lock){
+          try{ await screen.orientation.lock('landscape'); }catch(e){}
+        }
+      } else { await exitFS.call(document); }
+    }catch(e){}
+  };
+  document.addEventListener('fullscreenchange', () => setTimeout(setStageSize, 200));
+
+  /* ================= СПРАЙТ-ХЕЛПЕР ================= */
+  function spriteBox(id, size){
+    const it = ITEMS[id], s = D.sheets[it.sheet];
+    const k = size / Math.max(it.w, it.h);
+    const d = document.createElement('div');
+    d.style.width = (it.w*k)+'px';
+    d.style.height = (it.h*k)+'px';
+    d.style.backgroundImage = `url(${s.file})`;
+    d.style.backgroundSize = (s.w*k)+'px '+(s.h*k)+'px';
+    d.style.backgroundPosition = (-it.x*k)+'px '+(-it.y*k)+'px';
+    d.style.backgroundRepeat = 'no-repeat';
+    return d;
+  }
+
+  function showScreen(name){
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
+  }
+
+  /* ================= 1. INTRO ================= */
+  const INTRO = [
+    'Hi! Are you ready for Christmas?',
+    'Do you usually decorate your room?',
+    "Let's do it together!"
+  ];
+  let introStep = 0;
+
+  function renderIntro(){
+    $('introText').textContent = INTRO[introStep];
+    const dots = $('introDots'); dots.innerHTML = '';
+    INTRO.forEach((_, i) => {
+      const d = document.createElement('i');
+      if (i <= introStep) d.className = 'on';
+      dots.appendChild(d);
+    });
+    const elf = $('introElf'); elf.innerHTML = '';
+    elf.appendChild(spriteBox(introStep === 1 ? 'heroine-think' : 'heroine-wave', 280));
+  }
+  $('introNext').onclick = () => {
+    introStep++;
+    if (introStep >= INTRO.length){ showScreen('choose'); renderChoose(); return; }
+    renderIntro();
+  };
+
+  /* ================= 2. ВЫБОР КОМНАТЫ ================= */
+  let roomKey = CHOOSE[0];
+
+  function renderChoose(){
+    const wrap = $('chooseCards'); wrap.innerHTML = '';
+    CHOOSE.forEach(k => {
+      const card = document.createElement('div');
+      card.className = 'rcard';
+      card.innerHTML =
+        `<div class="rthumb" style="background-image:url(${D.rooms[k].src})"></div>
+         <div class="rmeta"><h3>${D.rooms[k].label}</h3><p>Tap to pick this room</p></div>`;
+      card.onclick = () => { roomKey = k; showScreen('gate'); };
+      wrap.appendChild(card);
+    });
+  }
+
+  /* ================= 4. QUIZ 1 — matching ================= */
+  const Q1 = [
+    {id:'animal-bear',     word:'a polar bear'},
+    {id:'animal-reindeer', word:'a reindeer'},
+    {id:'animal-penguin',  word:'a penguin'},
+    {id:'animal-raccoon',  word:'a raccoon'},
+    {id:'animal-husky',    word:'a dog'},
+    {id:'animal-santa',    word:'Santa'},
+    {id:'animal-snowman',  word:'a snowman'},
+    {id:'animal-horse',    word:'a horse'}
+  ];
+  const DISTRACTOR = 'a snake';
+
+  let q1sel = null, q1pending = null, q1filled = {}, q1locked = false;
+
+  function q1bank(){
+    const used = Object.values(q1filled);
+    return shuffle([...Q1.map(q => q.word), DISTRACTOR].filter(w => !used.includes(w)));
+  }
+
+  function renderQ1(){
+    const grid = $('q1grid'); grid.innerHTML = '';
+    Q1.forEach(q => {
+      const card = document.createElement('div');
+      card.className = 'p1card';
+      if (q1sel === q.id) card.classList.add('sel');
+      if (q1locked) card.classList.add('right');
+
+      const spot = document.createElement('div');
+      spot.className = 'p1spot';
+      spot.appendChild(spriteBox(q.id, 130));
+
+      const slot = document.createElement('div');
+      slot.className = 'p1slot' + (q1filled[q.id] ? '' : ' empty');
+      slot.textContent = q1filled[q.id] || '?';
+
+      card.appendChild(spot); card.appendChild(slot);
+      card.onclick = () => {
+        if (q1locked) return;
+        if (q1filled[q.id]){ delete q1filled[q.id]; q1sel = null; }
+        else if (q1pending){ q1filled[q.id] = q1pending; q1pending = null; q1sel = null; }
+        else q1sel = q.id;
+        renderQ1();
+      };
+      grid.appendChild(card);
+    });
+
+    const bank = $('bank'); bank.innerHTML = '';
+    q1bank().forEach(w => {
+      const b = document.createElement('div');
+      b.className = 'chip' + (q1pending === w ? ' on' : '');
+      b.textContent = w;
+      b.onclick = () => { if (q1locked) return; q1pending = (q1pending === w ? null : w); q1sel = null; renderQ1(); };
+      bank.appendChild(b);
+    });
+  }
+
+  $('q1check').onclick = () => {
+    if (q1locked) return;
+    let correct = 0;
+    Q1.forEach(q => { if (q1filled[q.id] === q.word) correct++; });
+    const feed = $('q1feed');
+    if (correct === Q1.length){
+      q1locked = true;
+      feed.textContent = '✓ All right!'; feed.className = 'feed ok';
+      renderQ1();
+      setTimeout(() => { showScreen('q2'); startQ2(); }, 900);
+      return;
+    }
+    feed.textContent = correct + ' / ' + Q1.length + ' — try again';
+    feed.className = 'feed bad';
+    Q1.forEach(q => {
+      if (q1filled[q.id] && q1filled[q.id] !== q.word) delete q1filled[q.id];
+    });
+    renderQ1();
+    setTimeout(() => { feed.textContent = ''; }, 1600);
+  };
+
+  /* ================= 5. QUIZ 2 — typing ================= */
+  const Q2 = [
+    {id:'decor-wreath',   ok:['a wreath','wreath','wreaths']},
+    {id:'decor-stocking', ok:['a stocking','stocking','xmas stocking','christmas stocking','a christmas stocking']},
+    {id:'decor-lights',   ok:['lights','light','fairy lights','garland','a garland']},
+    {id:'decor-snowglobe',ok:['a snow globe','snow globe','snowglobe','a snowglobe']},
+    {id:'decor-gingerbread', ok:['gingerbread','a gingerbread man','gingerbread man','a gingerbread']},
+    {id:'decor-small-tree',  ok:['a christmas tree','christmas tree','xmas tree','a xmas tree','fir tree','a fir tree']},
+    {id:'decor-bauble-cluster', ok:['baubles','bauble','ornament','ornaments','an ornament','a bauble']},
+    {id:'decor-candycane', ok:['a candy cane','candy cane','candy canes','candycane']}
+  ];
+
+  let q2i = 0, q2done = [];
+
+  function norm(s){ return s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]/g,'').replace(/\s+/g,' ').trim(); }
+
+  function startQ2(){ q2i = 0; q2done = []; renderQ2(); }
+
+  function renderQ2(){
+    const it = Q2[q2i];
+    const pic = $('q2pic'); pic.innerHTML = '';
+    pic.appendChild(spriteBox(it.id, 320));
+
+    const dots = $('q2dots'); dots.innerHTML = '';
+    Q2.forEach((_, i) => {
+      const d = document.createElement('i');
+      if (i < q2i) d.className = 'done';
+      dots.appendChild(d);
+    });
+
+    const inp = $('q2input');
+    inp.value = '';
+    inp.classList.remove('bad');
+    $('q2feed').textContent = '';
+    setTimeout(() => inp.focus(), 50);
+  }
+
+  function q2check(){
+    const inp = $('q2input');
+    const v = norm(inp.value);
+    if (!v) return;
+    const it = Q2[q2i];
+    if (it.ok.includes(v)){
+      $('q2feed').textContent = '✓ Yes!'; $('q2feed').className = 'feed ok';
+      q2i++;
+      setTimeout(() => {
+        if (q2i >= Q2.length){ showScreen('reward'); }
+        else renderQ2();
+      }, 700);
+    } else {
+      $('q2feed').textContent = 'Hint: ' + it.ok[0][0] + ' … (' + it.ok[0].length + ' letters)';
+      $('q2feed').className = 'feed bad';
+      inp.classList.add('shake');
+      setTimeout(() => inp.classList.remove('shake'), 400);
+    }
+  }
+  $('q2check').onclick = q2check;
+  $('q2input').addEventListener('keydown', e => { if (e.key === 'Enter') q2check(); });
+
+  /* ================= 6. REWARD → ROOM ================= */
+  $('rewardGo').onclick = () => { openRoom(); };
+
+  /* ================= 7. ROOM ================= */
+  const stage = $('stage'), itemsEl = $('items'), trayEl = $('tray'),
+        doneBtn = $('done'), barEl = $('bar'), ghostEl = $('ghost'),
+        boxzone = $('boxzone'), hero = $('hero');
+
+  const ASPECT = 1120/630;
+  const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+
+  let placed = [], sel = null, curCat = 'room';
+
+  function openRoom(){
+    stage.style.backgroundImage = `url(${D.rooms[roomKey].src})`;
+    $('roomName').textContent = D.rooms[roomKey].label;
+    clearAll();
+    buildTray();
+    showScreen('room');
+    setBubble('Help me decorate this room!');
+  }
+
+  function hPctOf(it){ return it.wPct * (it.h / it.w) * ASPECT; }
+
+  function paintSprite(el, item){
+    const s = D.sheets[item.sheet];
+    el.style.backgroundImage = `url(${s.file})`;
+    el.style.backgroundSize = (s.w / item.w * 100) + '% auto';
+    el.style.backgroundPosition =
+      (item.x / (s.w - item.w) * 100) + '% ' + (item.y / (s.h - item.h) * 100) + '%';
+  }
+
+  function addItem(id, xPct, yPct){
+    const it = ITEMS[id];
+    const p = {data:it, wPct:it.wPct, x:xPct, y:yPct, flip:false};
+    const el = document.createElement('div');
+    el.className = 'item';
+    el.style.width = it.wPct + '%';
+    el.style.aspectRatio = it.w + ' / ' + it.h;
+    paintSprite(el, it);
+    el.__p = p; p.el = el;
+    itemsEl.appendChild(el);
+    snap(p); placed.push(p); select(p); updateDone();
+    return p;
+  }
+
+  function snap(p){
+    const floor = D.rooms[roomKey].floor * 100, h = hPctOf(p.data);
+    if (p.data.layer === 'floor'){
+      p.y = floor - h;
+      p.x = clamp(p.x, -p.wPct*0.2, 100 - p.wPct*0.8);
+    } else {
+      p.y = clamp(p.y, -h*0.15, Math.max(0, floor - h*0.6));
+      p.x = clamp(p.x, -p.wPct*0.2, 100 - p.wPct*0.8);
+    }
+    apply(p);
+  }
+
+  function apply(p){
+    p.el.style.left = p.x + '%';
+    p.el.style.top  = p.y + '%';
+    const base = p.data.layer === 'wall' ? 100 : p.data.layer === 'floor' ? 200 : 300;
+    p.el.style.zIndex = base + Math.round(p.y * 3);
+    p.el.style.transform = p.flip ? 'scaleX(-1)' : 'none';
+  }
+
+  function select(p){
+    if (sel) sel.el.classList.remove('sel');
+    sel = p;
+    if (p){ p.el.classList.add('sel'); itemsEl.appendChild(p.el); }
+    positionBar();
+  }
+
+  function positionBar(){
+    if (!sel){ barEl.classList.remove('on'); return; }
+    barEl.classList.add('on');
+    barEl.style.left = (sel.el.offsetLeft + sel.el.offsetWidth/2) + 'px';
+    barEl.style.top = Math.max(sel.el.offsetTop - 14, 6) + 'px';
+  }
+
+  barEl.addEventListener('pointerdown', e => {
+    e.stopPropagation();
+    const act = e.target.dataset.act;
+    if (!act || !sel) return;
+    if (act === 'del'){ remove(sel); return; }
+    if (act === 'flip'){ sel.flip = !sel.flip; apply(sel); return; }
+    sel.wPct = clamp(sel.wPct * (act === 'big' ? 1.18 : 0.85), 2, 45);
+    sel.el.style.width = sel.wPct + '%';
+    snap(sel); positionBar();
+  });
+
+  function remove(p){
+    p.el.remove();
+    placed = placed.filter(x => x !== p);
+    if (sel === p){ sel = null; barEl.classList.remove('on'); }
+    updateDone();
+  }
+
+  function clearAll(){
+    itemsEl.querySelectorAll('.item').forEach(e => e.remove());
+    placed = []; sel = null; barEl.classList.remove('on');
+    updateDone();
+  }
+
+  function updateDone(){
+    doneBtn.disabled = placed.length < 3;
+    doneBtn.textContent = placed.length >= 3 ? 'Done ✓' : 'Done';
+  }
+
+  let drag = null;
+
+  stage.addEventListener('pointerdown', e => {
+    const el = e.target.closest('.item');
+    if (!el){ select(null); return; }
+    e.preventDefault();
+    const p = el.__p, sr = stage.getBoundingClientRect();
+    const px = (e.clientX - sr.left)/sr.width*100;
+    const py = (e.clientY - sr.top)/sr.height*100;
+    drag = {p, dx:px - p.x, dy:py - p.y};
+    el.classList.add('drag');
+    select(p);
+    el.setPointerCapture(e.pointerId);
+  });
+
+  stage.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const sr = stage.getBoundingClientRect();
+    drag.p.x = (e.clientX - sr.left)/sr.width*100 - drag.dx;
+    drag.p.y = (e.clientY - sr.top)/sr.height*100 - drag.dy;
+    snap(drag.p); positionBar();
+    boxzone.classList.toggle('hot', overBox(e));
+  });
+
+  function overBox(e){
+    const r = boxzone.getBoundingClientRect();
+    return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
+  }
+
+  stage.addEventListener('pointerup', e => {
+    if (!drag) return;
+    drag.p.el.classList.remove('drag');
+    if (overBox(e)) remove(drag.p);
+    boxzone.classList.remove('hot');
+    drag = null;
+  });
+  stage.addEventListener('pointercancel', () => {
+    if (drag){ drag.p.el.classList.remove('drag'); drag = null; }
+  });
+
+  document.querySelectorAll('#tabs button[data-cat]').forEach(b => {
+    b.onclick = () => {
+      curCat = b.dataset.cat;
+      document.querySelectorAll('#tabs button[data-cat]')
+        .forEach(x => x.classList.toggle('on', x === b));
+      buildTray();
+    };
+  });
+
+  function buildTray(){
+    trayEl.innerHTML = '';
+    D.items.filter(i => i.cat === curCat).forEach(it => {
+      const s = D.sheets[it.sheet];
+      const k = 58 / Math.max(it.w, it.h);
+      const t = document.createElement('div');
+      t.className = 'titem'; t.title = it.name;
+      const pic = document.createElement('div');
+      pic.className = 'pic';
+      pic.style.width = (it.w*k)+'px'; pic.style.height = (it.h*k)+'px';
+      pic.style.backgroundImage = `url(${s.file})`;
+      pic.style.backgroundSize = (s.w*k)+'px '+(s.h*k)+'px';
+      pic.style.backgroundPosition = (-it.x*k)+'px '+(-it.y*k)+'px';
+      t.appendChild(pic);
+      const cap = document.createElement('span'); cap.textContent = it.name;
+      t.appendChild(cap);
+      attachSpawn(t, it);
+      trayEl.appendChild(t);
+    });
+  }
+
+  function attachSpawn(el, it){
+    let start = null, moved = false;
+    el.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      start = {x:e.clientX, y:e.clientY}; moved = false;
+      ghostEl.style.backgroundImage = `url(${D.sheets[it.sheet].file})`;
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', e => {
+      if (!start) return;
+      if (Math.hypot(e.clientX-start.x, e.clientY-start.y) > 8) moved = true;
+      if (!moved) return;
+      const s = D.sheets[it.sheet], sr = stage.getBoundingClientRect();
+      const k = (it.wPct/100*sr.width) / it.w;
+      ghostEl.style.display = 'block';
+      ghostEl.style.width = (it.w*k)+'px'; ghostEl.style.height = (it.h*k)+'px';
+      ghostEl.style.backgroundSize = (s.w*k)+'px '+(s.h*k)+'px';
+      ghostEl.style.backgroundPosition = (-it.x*k)+'px '+(-it.y*k)+'px';
+      const fr = frame.getBoundingClientRect();
+      const sc = fr.width / 1600;
+      ghostEl.style.left = ((e.clientX - fr.left)/sc - it.w*k/2) + 'px';
+      ghostEl.style.top = ((e.clientY - fr.top)/sc - it.h*k*0.8) + 'px';
+    });
+    el.addEventListener('pointerup', e => {
+      if (!start) return;
+      ghostEl.style.display = 'none';
+      const sr = stage.getBoundingClientRect();
+      const inside = e.clientX > sr.left && e.clientX < sr.right &&
+                     e.clientY > sr.top && e.clientY < sr.bottom;
+      if (moved && inside){
+        const x = (e.clientX - sr.left)/sr.width*100 - it.wPct/2;
+        const y = (e.clientY - sr.top)/sr.height*100 - hPctOf(it)/2;
+        addItem(it.id, x, y);
+      } else if (!moved){
+        addItem(it.id, 50 - it.wPct/2, 40);
+      }
+      start = null;
+    });
+  }
+
+  function setBubble(text){
+    const b = hero.querySelector('.bubble');
+    b.textContent = text; b.classList.add('on');
+    clearTimeout(b.__t);
+    b.__t = setTimeout(() => b.classList.remove('on'), 3600);
+  }
+
+  function confetti(){
+    const colors = ['#f2c14e','#e2574c','#3fa7a0','#f6e7c1','#8fbf6a','#c98b2b'];
+    for (let i = 0; i < 60; i++){
+      const c = document.createElement('i');
+      c.className = 'confetti';
+      c.style.left = (10 + Math.random()*80) + '%';
+      c.style.background = colors[i % colors.length];
+      c.style.animationDelay = (Math.random()*0.5) + 's';
+      c.style.setProperty('--dx', (Math.random()*2-1)*160 + 'px');
+      c.style.setProperty('--rot', (Math.random()*900-450) + 'deg');
+      stage.appendChild(c);
+      setTimeout(() => c.remove(), 3200);
+    }
+  }
+
+  doneBtn.onclick = () => {
+    if (placed.length < 3) return;
+    confetti();
+    setBubble('It looks amazing! Thank you!');
+    setTimeout(() => { showScreen('chat'); renderChat(); }, 1300);
+  };
+
+  /* ================= 8. CHAT ================= */
+  const CHAT = [
+    "What's your favorite thing about Christmas?",
+    'Do you have a favorite Christmas film?',
+    'What kind of decorations do you put up?',
+    'Do you buy a real tree or a fake Christmas tree?',
+    'What presents do you want to get this year?',
+    'What was your best Christmas present?',
+    "What's your favorite Christmas food?",
+    'What was your favourite game in the Advent Calendar?'
+  ];
+  let chatI = 0;
+
+  function renderChat(){
+    $('chatQ').textContent = CHAT[chatI];
+    $('chatCount').textContent = (chatI + 1) + ' / ' + CHAT.length;
+    $('chatNext').textContent = chatI === CHAT.length - 1 ? 'Finish ✓' : 'Next →';
+  }
+  $('chatNext').onclick = () => {
+    chatI++;
+    if (chatI >= CHAT.length){ showScreen('outro'); return; }
+    renderChat();
+  };
+
+  $('again').onclick = () => location.reload();
+
+  /* ================= СТАРТ ================= */
+  const boxItem = ITEMS['box-open'], bs = D.sheets[boxItem.sheet];
+  const bimg = boxzone.querySelector('.img');
+  bimg.style.aspectRatio = boxItem.w + ' / ' + boxItem.h;
+  bimg.style.backgroundImage = `url(${bs.file})`;
+  bimg.style.backgroundSize = (bs.w/boxItem.w*100) + '% auto';
+  bimg.style.backgroundPosition =
+    (boxItem.x/(bs.w-boxItem.w)*100) + '% ' + (boxItem.y/(bs.h-boxItem.h)*100) + '%';
+
+  const heroItem = ITEMS['heroine-wave'], hs = D.sheets[heroItem.sheet];
+  const elfEl = hero.querySelector('.elf');
+  elfEl.style.aspectRatio = heroItem.w + ' / ' + heroItem.h;
+  elfEl.style.backgroundImage = `url(${hs.file})`;
+  elfEl.style.backgroundSize = (hs.w/heroItem.w*100) + '% auto';
+  elfEl.style.backgroundPosition =
+    (heroItem.x/(hs.w-heroItem.w)*100) + '% ' + (heroItem.y/(hs.h-heroItem.h)*100) + '%';
+
+  renderIntro();
+  setStageSize();
+
+})().catch(err => console.error(err));
+</script>
+</body>
+</html>
