@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Decorate the Room — Happy New Year 2027</title>
 <style>
-  :root{--ink:#2a1f16;--ink2:#6b4a34;--cream:#fbf3e2}
+  :root{--ink:#2a1f16;--ink2:#6b4a34;--cream:#fbf3e2;--gold:#ffc257}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden;background:#08060f;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
@@ -19,163 +19,157 @@
     transform:scale(1);overflow:hidden;color:#fff}
 
   /* ============ ФОН-КОМНАТА ============ */
-  .bg{position:absolute;inset:-4%;background-size:cover;background-position:center;
-    transition:background-image .3s;z-index:0}
-  .bg.blur{filter:blur(11px) brightness(.62) saturate(.95);transform:scale(1.06)}
+  .bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+  .bg.blur{filter:blur(9px) brightness(.55) saturate(.95);transform:scale(1.05)}
   .shade{position:absolute;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(120% 95% at 50% 45%,rgba(6,4,12,.10) 40%,rgba(6,4,12,.62) 100%)}
+    background:radial-gradient(120% 95% at 50% 45%,rgba(6,4,12,.06) 45%,rgba(6,4,12,.42) 100%)}
 
   .screen{position:absolute;inset:0;display:none;z-index:2}
   .screen.on{display:block}
 
   /* ============ СНЕГ ============ */
   .snow{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
-  .flake{position:absolute;top:-8%;width:5px;height:5px;border-radius:50%;background:#fff;
-    box-shadow:0 0 7px rgba(255,255,255,.9);opacity:.75;animation:fall linear infinite}
+  .flake{position:absolute;top:-8%;border-radius:50%;background:#fff;
+    box-shadow:0 0 7px rgba(255,255,255,.9);opacity:.7;animation:fall linear infinite}
   @keyframes fall{to{transform:translate(var(--dx,30px),1000px)}}
 
-  /* ============ ЭЛЬФИЙКА + ОБЛАЧКО ============ */
-  .elf{position:absolute;z-index:6;background-repeat:no-repeat;pointer-events:none;
-    filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))}
+  /* ============ ПЕРСОНАЖИ ============ */
+  .hero,.mascot,.animal{position:absolute;background-repeat:no-repeat;pointer-events:none;z-index:6;
+    filter:drop-shadow(0 18px 26px rgba(0,0,0,.5))}
+  .mascot{z-index:7}
+  .mascot.bob{animation:bob 3.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 
-  .bubble{position:absolute;z-index:7;background:#fff;border:3px solid #1d1610;border-radius:34px;
-    padding:26px 36px;color:#1d1610;font-family:"Courier New",Courier,monospace;font-weight:700;
-    font-size:30px;line-height:1.32;letter-spacing:.4px;max-width:620px;
-    box-shadow:0 16px 40px rgba(0,0,0,.5)}
-  .bubble::after{content:"";position:absolute;left:56px;bottom:-26px;width:22px;height:22px;
+  /* ============ ОБЛАЧКО РЕЧИ ============ */
+  .bubble{position:absolute;z-index:8;background:#fff;border:3px solid #1d1610;border-radius:34px;
+    padding:24px 34px;color:#1d1610;font-family:"Courier New",Courier,monospace;font-weight:700;
+    font-size:30px;line-height:1.32;letter-spacing:.3px;max-width:660px;
+    box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .bubble::after{content:"";position:absolute;left:44px;bottom:-22px;width:20px;height:20px;
     border-radius:50%;background:#fff;border:3px solid #1d1610}
-  .bubble::before{content:"";position:absolute;left:38px;bottom:-52px;width:13px;height:13px;
+  .bubble::before{content:"";position:absolute;left:28px;bottom:-46px;width:12px;height:12px;
     border-radius:50%;background:#fff;border:3px solid #1d1610}
-  .bubble.big{font-size:38px;max-width:900px}
+  .bubble.big{font-size:40px;max-width:940px}
+  .bubble.sm{font-size:26px;max-width:560px}
 
-  .btn{border:0;border-radius:999px;padding:16px 38px;font-size:22px;font-weight:800;cursor:pointer;
+  .btn{border:0;border-radius:999px;padding:15px 36px;font-size:22px;font-weight:800;cursor:pointer;
     background:linear-gradient(180deg,#ffd27a,#e0a33c);color:#2a1f16;
     box-shadow:0 10px 26px rgba(0,0,0,.45);transition:.15s;font-family:inherit}
   .btn:hover{transform:translateY(-2px)}
   .btn:active{transform:translateY(0)}
-  .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+  .btn.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.32)}
 
   /* ============ INTRO / OUTRO ============ */
-  .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
-    justify-content:flex-end;padding:0 60px 78px;gap:22px;text-align:center}
-  .dots{display:flex;gap:12px}
-  .dots i{width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.28)}
-  .dots i.on{background:#ffc257}
-  #introBubble{position:relative;left:auto;top:auto;margin-bottom:8px}
+  .dots{position:absolute;left:0;right:0;bottom:40px;display:flex;gap:12px;justify-content:center;z-index:9}
+  .dots i{width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.3)}
+  .dots i.on{background:var(--gold)}
+  #introNext{position:absolute;left:50%;transform:translateX(-50%);bottom:70px;z-index:9}
+  #outroAgain{position:absolute;left:50%;transform:translateX(-50%);bottom:70px;z-index:9}
 
   /* ============ ВЫБОР КОМНАТЫ ============ */
-  .choose{position:absolute;inset:0;display:flex;flex-direction:column;padding:120px 60px 40px}
-  #chooseCards{flex:1;display:flex;gap:26px;align-items:center;justify-content:center}
-  .rcard{width:330px;border-radius:20px;overflow:hidden;background:var(--cream);cursor:pointer;
-    transition:.18s;box-shadow:0 18px 44px rgba(0,0,0,.55)}
-  .rcard:hover{transform:translateY(-8px) scale(1.02)}
-  .rthumb{height:230px;background-size:cover;background-position:center}
-  .rmeta{padding:16px 20px 20px}
-  .rmeta h3{margin:0;font-size:26px;color:var(--ink)}
+  #chooseCards{position:absolute;right:40px;top:120px;bottom:40px;left:520px;
+    display:flex;gap:22px;align-items:center;justify-content:center;z-index:9}
+  .rcard{flex:1;max-width:330px;border-radius:22px;overflow:hidden;background:var(--cream);
+    cursor:pointer;transition:.18s;box-shadow:0 18px 44px rgba(0,0,0,.6)}
+  .rcard:hover{transform:translateY(-10px) scale(1.03)}
+  .rthumb{height:260px;background-size:cover;background-position:center}
+  .rmeta{padding:16px 18px 22px}
+  .rmeta h3{margin:0;font-size:27px;color:var(--ink)}
   .rmeta p{margin:6px 0 0;font-size:15px;color:var(--ink2)}
 
   /* ============ ГЕЙТ ============ */
-  #lockWrap{position:absolute;right:150px;bottom:110px;z-index:6;text-align:center}
-  #lockWrap .box{width:250px;background-repeat:no-repeat;margin:0 auto}
-  #lockWrap .cap{margin-top:10px;font-size:15px;color:#ffe6b8;opacity:.85}
+  #lockBox{position:absolute;left:700px;bottom:330px;width:300px;z-index:5;background-repeat:no-repeat;
+    filter:drop-shadow(0 16px 22px rgba(0,0,0,.55))}
+  #gateGo{position:absolute;left:800px;bottom:150px;transform:translateX(-50%);z-index:9}
 
-  /* ============ QUIZ 1 ============ */
-  .quiz{position:absolute;inset:0;display:flex;flex-direction:column;padding:40px 56px 34px}
-  .qhead{display:flex;align-items:baseline;gap:18px;margin-bottom:8px}
-  .qhead h2{margin:0;font-size:40px;color:#ffe9c2;text-shadow:0 4px 16px rgba(0,0,0,.7)}
-  .qhead span{font-size:17px;color:#e6d3b4;opacity:.9}
-  #q1grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:12px}
-  .p1card{background:rgba(251,243,226,.96);border-radius:16px;border:4px solid transparent;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-    cursor:pointer;padding:6px;transition:.12s}
-  .p1card:hover{background:#fff}
-  .p1card.sel{border-color:#e0a33c}
-  .p1card.right{border-color:#2e5a41;background:#d8eedd}
-  .p1spot{height:120px;display:flex;align-items:center;justify-content:center}
-  .p1slot{font-size:18px;font-weight:800;color:#2a1f16;min-height:22px;text-align:center}
-  .p1slot.empty{color:#b3a08c;font-weight:600}
-  #bank{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;padding:12px 0 6px;min-height:58px}
-  .chip{background:var(--cream);border-radius:999px;padding:10px 20px;font-size:19px;font-weight:700;
-    cursor:pointer;border:4px solid transparent;color:var(--ink);transition:.12s}
+  /* ============ КВИЗЫ ============ */
+  .quiz{position:absolute;inset:0;display:flex;flex-direction:column;padding:26px 50px 22px;z-index:9}
+  .qhead{display:flex;align-items:baseline;gap:16px;margin-bottom:6px}
+  .qhead h2{margin:0;font-size:40px;color:#ffe9c2;text-shadow:0 4px 16px rgba(0,0,0,.8)}
+  .qhead span{font-size:17px;color:#e6d3b4;opacity:.92}
+  .qgrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:14px}
+  .pcard{background:#fff;border-radius:20px;border:4px solid #e6d6b6;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    cursor:pointer;padding:10px;transition:.12s;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  .pcard:hover{background:#fffdf6;border-color:#c9ab73}
+  .pcard.sel{border-color:#e0a33c;box-shadow:0 0 0 4px rgba(255,194,87,.45),0 10px 26px rgba(0,0,0,.35)}
+  .pcard.right{border-color:#3f7a56;background:#f2fbf4}
+  .pspot{display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .pslot{font-size:19px;font-weight:800;color:#2a1f16;min-height:24px;text-align:center;line-height:1.15}
+  .pslot.empty{color:#b9a78f;font-weight:600}
+  .bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:12px 0 8px;min-height:62px}
+  .chip{background:var(--cream);border-radius:999px;padding:11px 22px;font-size:20px;font-weight:700;
+    cursor:pointer;border:4px solid transparent;color:var(--ink);transition:.12s;
+    box-shadow:0 6px 16px rgba(0,0,0,.35)}
   .chip:hover{background:#fff}
   .chip.on{border-color:#e0a33c}
-  .qfoot{display:flex;align-items:center;justify-content:center;gap:22px}
-  .feed{font-size:23px;font-weight:800;min-height:30px;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+  .qfoot{display:flex;align-items:center;justify-content:center;gap:22px;min-height:56px}
+  .feed{font-size:24px;font-weight:800;text-shadow:0 3px 12px rgba(0,0,0,.8)}
   .feed.ok{color:#9ce89a}.feed.bad{color:#ffb0a8}
 
-  /* ============ QUIZ 2 ============ */
-  .q2card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
-  #q2pic{height:310px;display:flex;align-items:center;justify-content:center;
-    background:rgba(251,243,226,.14);border-radius:22px;padding:14px 26px}
-  #q2row{display:flex;gap:14px;align-items:center}
-  #q2input{width:470px;padding:18px 24px;border-radius:16px;border:3px solid rgba(255,255,255,.35);
-    font-size:26px;color:var(--ink);background:var(--cream);font-family:inherit}
-  #q2input:focus{outline:0;border-color:#ffc257}
-  #q2dots{display:flex;gap:9px;justify-content:center;padding-bottom:6px}
-  #q2dots i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.25)}
-  #q2dots i.done{background:#ffc257}
-
   /* ============ КОМНАТА ============ */
-  .room{position:absolute;inset:0;display:flex;flex-direction:column}
-  .roomtop{height:60px;display:flex;align-items:center;gap:14px;padding:0 74px 0 18px;z-index:5}
+  .room{position:absolute;inset:0}
+  .roomtop{position:absolute;left:0;right:0;top:0;height:54px;display:flex;align-items:center;
+    gap:14px;padding:0 74px 0 230px;z-index:12}
   .roomtop .rname{font-size:24px;color:#ffe9c2;font-weight:800;text-shadow:0 3px 12px rgba(0,0,0,.8)}
-  #done{border:0;border-radius:999px;padding:11px 26px;font-size:17px;font-weight:800;cursor:pointer;
+  #done{border:0;border-radius:999px;padding:10px 24px;font-size:17px;font-weight:800;cursor:pointer;
     background:linear-gradient(180deg,#ffd27a,#e0a33c);color:#2a1f16;margin-left:auto}
   #done:disabled{opacity:.35;cursor:default}
-  .roommid{flex:1;display:flex;align-items:center;justify-content:center}
-  #stage{position:relative;width:1120px;height:630px;border-radius:16px;overflow:hidden;
-    background-size:cover;background-position:center;touch-action:none;
-    box-shadow:0 18px 50px rgba(0,0,0,.6)}
+  #stage{position:absolute;left:210px;top:56px;width:1180px;height:664px;border-radius:16px;
+    overflow:hidden;background-size:cover;background-position:center;touch-action:none;
+    box-shadow:0 18px 50px rgba(0,0,0,.65);z-index:5}
   #stage .vignette{position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)}
+    background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 60%,rgba(0,0,0,.3) 100%)}
   #items{position:absolute;inset:0}
   .item{position:absolute;background-repeat:no-repeat;cursor:grab;touch-action:none;
     filter:drop-shadow(0 5px 7px rgba(0,0,0,.35))}
   .item.drag{cursor:grabbing;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
   .item.sel{filter:drop-shadow(0 0 9px rgba(255,214,120,.95)) drop-shadow(0 5px 7px rgba(0,0,0,.35))}
-  #boxzone{position:absolute;right:14px;bottom:12px;width:104px;opacity:.92;pointer-events:none;
-    transition:.2s}
-  #boxzone .img{width:100%;background-repeat:no-repeat}
-  #boxzone.hot{transform:scale(1.1)}
+  #boxzone{position:absolute;right:12px;bottom:10px;width:104px;z-index:20;pointer-events:none;transition:.2s}
+  #boxzone .img{width:100%;background-repeat:no-repeat;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5))}
+  #boxzone.hot{transform:scale(1.12)}
   #boxzone .lbl{position:absolute;left:50%;transform:translateX(-50%);bottom:-4px;font-size:12px;
     color:#2a1f16;background:#f3d9a8;padding:2px 10px;border-radius:8px;white-space:nowrap;font-weight:700}
   #bar{position:absolute;z-index:40;display:none;gap:6px;transform:translate(-50%,-100%)}
   #bar.on{display:flex}
-  #bar button{width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;font-size:17px;
-    background:var(--cream);color:var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.45);font-weight:800}
+  #bar button{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;font-size:17px;
+    background:var(--cream);color:var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.45);font-weight:800;
+    line-height:1;padding:0}
   #bar button:active{transform:scale(.92)}
-  .roombottom{height:190px;background:linear-gradient(180deg,#fbf3e2,#ecdfc6);
-    border-top:1px solid rgba(58,35,24,.15);z-index:5}
-  #tabs{display:flex;align-items:center;gap:6px;height:42px;padding:0 14px;
+  .tray{position:absolute;left:210px;top:730px;width:1180px;height:150px;z-index:8;
+    background:linear-gradient(180deg,#fbf3e2,#ecdfc6);border-radius:0 0 16px 16px;
+    box-shadow:0 14px 34px rgba(0,0,0,.5)}
+  #tabs{display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;
     border-bottom:1px solid rgba(58,35,24,.12)}
   #tabs button{border:0;background:transparent;color:#6b4a34;font-size:15px;font-weight:700;
-    padding:7px 14px;border-radius:10px;cursor:pointer}
+    padding:6px 14px;border-radius:10px;cursor:pointer}
   #tabs button.on{background:rgba(58,35,24,.1);color:#2a1f16}
-  #tray{height:146px;overflow-x:auto;overflow-y:hidden;display:flex;align-items:center;gap:8px;
-    padding:6px 14px}
-  .titem{flex:0 0 auto;width:84px;height:84px;border-radius:14px;background:#fffaf0;
-    border:1px solid rgba(58,35,24,.12);display:flex;align-items:center;justify-content:center;
-    cursor:grab;touch-action:none;transition:.15s;position:relative}
-  .titem:hover{background:#fff;transform:translateY(-2px)}
+  #tray{height:108px;overflow-x:auto;overflow-y:hidden;display:flex;align-items:center;gap:8px;padding:4px 12px}
+  .titem{flex:0 0 auto;width:82px;height:82px;border-radius:14px;background:#fff;
+    border:2px solid #e6d6b6;display:flex;align-items:center;justify-content:center;
+    cursor:grab;touch-action:none;transition:.15s;position:relative;overflow:hidden}
+  .titem:hover{background:#fffdf6;transform:translateY(-2px)}
   .titem .pic{background-repeat:no-repeat;pointer-events:none}
   #ghost{position:absolute;pointer-events:none;z-index:60;background-repeat:no-repeat;display:none;
     filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
-  .confetti{position:absolute;top:-5%;width:9px;height:14px;border-radius:2px;opacity:.95;
+  .confetti{position:absolute;top:-5%;width:9px;height:14px;border-radius:2px;opacity:.95;z-index:30;
     animation:fall 2.2s linear forwards}
-  @keyframes fall{0%{transform:translate(0,0) rotate(0)}
-    100%{transform:translate(var(--dx),700px) rotate(var(--rot));opacity:0}}
 
-  /* ============ ЧАТ ============ */
-  #chatAnimal{position:absolute;z-index:6;pointer-events:none;
-    filter:drop-shadow(0 14px 20px rgba(0,0,0,.55));transition:.35s;opacity:0}
-  #chatAnimal.on{opacity:1}
-  .chatfoot{position:absolute;left:0;right:0;bottom:34px;display:flex;align-items:center;
-    justify-content:space-between;padding:0 60px;z-index:8}
-  .chatfoot .count{font-size:18px;color:#ffe9c2;opacity:.85;text-shadow:0 3px 10px rgba(0,0,0,.8)}
+  /* ============ ЗВУК ============ */
+  #sndBtn{position:absolute;right:70px;top:14px;z-index:70;width:44px;height:44px;border-radius:12px;
+    border:1px solid rgba(255,255,255,.18);background:rgba(20,14,28,.65);color:#f3e3c4;
+    font-size:19px;cursor:pointer}
+  #sndBtn:hover{background:rgba(255,255,255,.16)}
+  #sndPanel{position:absolute;right:70px;top:66px;z-index:70;display:none;width:300px;
+    background:rgba(16,11,24,.94);border:1px solid rgba(255,255,255,.16);border-radius:16px;
+    padding:16px 18px;color:#f3e3c4;font-size:14px}
+  #sndPanel.on{display:block}
+  #sndPanel .row{margin:10px 0 0}
+  #sndPanel label{display:flex;justify-content:space-between;margin-bottom:6px;opacity:.9}
+  #sndPanel input[type=range]{width:100%;accent-color:#e0a33c}
 
-  /* ============ СЛУЖЕБНОЕ ============ */
   #fs{position:absolute;right:14px;top:14px;z-index:70;width:44px;height:44px;border-radius:12px;
-    border:1px solid rgba(255,255,255,.18);background:rgba(20,14,28,.6);color:#f3e3c4;
+    border:1px solid rgba(255,255,255,.18);background:rgba(20,14,28,.65);color:#f3e3c4;
     font-size:20px;cursor:pointer}
   #fs:hover{background:rgba(255,255,255,.16)}
   #credit{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:11px;color:#b9a58c;
@@ -208,54 +202,38 @@
 
       <!-- ============ 1. INTRO ============ -->
       <section class="screen on" id="s-intro">
-        <div class="bg" id="bgIntro"></div>
+        <div class="bg" data-bg="elf"></div>
         <div class="shade"></div>
-        <div class="elf" id="introElf"></div>
-        <div class="center">
-          <div class="bubble big" id="introBubble">Hi! Are you ready for New Year?</div>
-          <div class="dots" id="introDots"></div>
-          <button class="btn" id="introNext">Next</button>
-        </div>
+        <div class="layer" id="introLayer"></div>
+        <div class="dots" id="introDots"></div>
+        <button class="btn" id="introNext">Next</button>
       </section>
 
       <!-- ============ 2. ВЫБОР КОМНАТЫ ============ -->
       <section class="screen" id="s-choose">
-        <div class="bg blur" id="bgChoose"></div>
+        <div class="bg blur" data-bg="elf"></div>
         <div class="shade"></div>
-        <div class="elf" id="chooseElf"></div>
-        <div class="bubble" id="chooseBubble" style="left:70px;top:70px">
-          First, you need to choose the room you like…
-        </div>
-        <div class="choose">
-          <div id="chooseCards"></div>
-        </div>
+        <div class="layer" id="chooseLayer"></div>
+        <div id="chooseCards"></div>
       </section>
 
       <!-- ============ 3. ГЕЙТ ============ -->
       <section class="screen" id="s-gate">
-        <div class="bg" id="bgGate"></div>
+        <div class="bg" id="gateBg"></div>
         <div class="shade"></div>
-        <div class="elf" id="gateElf"></div>
-        <div class="bubble" id="gateBubble" style="left:200px;top:90px">
-          Good choice, but wait…<br>My elf friends tell me we have to unlock New Year decorations…
-        </div>
-        <div id="lockWrap">
-          <div class="box" id="lockBox"></div>
-          <div class="cap">Locked box — do the task first</div>
-        </div>
-        <div style="position:absolute;left:0;right:0;bottom:96px;text-align:center;z-index:8">
-          <button class="btn" id="gateGo">Let's unlock them →</button>
-        </div>
+        <div class="layer" id="gateLayer"></div>
+        <div id="lockBox"></div>
+        <button class="btn" id="gateGo">Let's unlock it →</button>
       </section>
 
       <!-- ============ 4. QUIZ 1 ============ -->
       <section class="screen" id="s-q1">
-        <div class="bg blur" id="bgQ1"></div>
+        <div class="bg blur" id="q1Bg"></div>
         <div class="shade"></div>
         <div class="quiz">
           <div class="qhead"><h2>Who are they?</h2><span>Tap a picture, then tap the word.</span></div>
-          <div id="q1grid"></div>
-          <div id="bank"></div>
+          <div class="qgrid" id="q1grid"></div>
+          <div class="bank" id="q1bank"></div>
           <div class="qfoot">
             <div class="feed" id="q1feed"></div>
             <button class="btn" id="q1check">Check</button>
@@ -265,38 +243,28 @@
 
       <!-- ============ 5. QUIZ 2 ============ -->
       <section class="screen" id="s-q2">
-        <div class="bg blur" id="bgQ2"></div>
+        <div class="bg blur" id="q2Bg"></div>
         <div class="shade"></div>
         <div class="quiz">
-          <div class="qhead"><h2>What are these things?</h2><span>Type the word and press Check.</span></div>
-          <div class="q2card">
-            <div id="q2pic"></div>
-            <div id="q2row">
-              <input id="q2input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type here">
-              <button class="btn" id="q2check">Check</button>
-            </div>
+          <div class="qhead"><h2>What are these things?</h2><span>Tap a picture, then tap the word.</span></div>
+          <div class="qgrid" id="q2grid"></div>
+          <div class="bank" id="q2bank"></div>
+          <div class="qfoot">
             <div class="feed" id="q2feed"></div>
+            <button class="btn" id="q2check">Check</button>
           </div>
-          <div id="q2dots"></div>
         </div>
       </section>
 
       <!-- ============ 6. НАГРАДА ============ -->
       <section class="screen" id="s-reward">
-        <div class="bg blur" id="bgReward"></div>
+        <div class="bg" id="rewardBg"></div>
         <div class="shade"></div>
-        <div class="elf" id="rewardElf"></div>
-        <div class="bubble" id="rewardBubble" style="left:150px;top:80px">
-          Wow! That was cool!<br>Now we have the decorations…
-        </div>
-        <div style="position:absolute;right:150px;top:150px;z-index:7;text-align:center">
-          <div id="rewardThumb" style="width:430px;height:242px;border-radius:18px;
-               background-size:cover;background-position:center;border:5px solid #fff;
-               box-shadow:0 18px 40px rgba(0,0,0,.6)"></div>
-        </div>
-        <div style="position:absolute;left:0;right:0;bottom:90px;text-align:center;z-index:8">
-          <button class="btn" id="rewardGo">Let's make this room more festive! →</button>
-        </div>
+        <div class="layer" id="rewardLayer"></div>
+        <div id="rewardBox"></div>
+        <button class="btn" id="rewardGo" style="position:absolute;left:50%;transform:translateX(-50%);bottom:60px;z-index:9">
+          Let's make this room more festive! →
+        </button>
       </section>
 
       <!-- ============ 7. КОМНАТА ============ -->
@@ -306,20 +274,22 @@
             <div class="rname" id="roomName">Room</div>
             <button id="done" disabled>Done</button>
           </div>
-          <div class="roommid">
-            <div id="stage">
-              <div class="vignette"></div>
-              <div id="items"></div>
-              <div id="boxzone"><div class="img"></div><div class="lbl">Charity Box</div></div>
-              <div id="bar">
-                <button data-act="big">+</button>
-                <button data-act="small">–</button>
-                <button data-act="flip">⇋</button>
-                <button data-act="del">✕</button>
-              </div>
+          <div id="stage">
+            <div class="vignette"></div>
+            <div id="items"></div>
+            <div id="boxzone"><div class="img"></div><div class="lbl">Charity Box</div></div>
+            <div id="bar">
+              <button data-act="rotL" title="Rotate left">⟲</button>
+              <button data-act="rotR" title="Rotate right">⟳</button>
+              <button data-act="up" title="Layer up">▲</button>
+              <button data-act="down" title="Layer down">▼</button>
+              <button data-act="big" title="Bigger">+</button>
+              <button data-act="small" title="Smaller">–</button>
+              <button data-act="flip" title="Flip">⇋</button>
+              <button data-act="del" title="Remove">✕</button>
             </div>
           </div>
-          <div class="roombottom">
+          <div class="tray">
             <div id="tabs">
               <button data-cat="room" class="on">Room</button>
               <button data-cat="decor">Decorations</button>
@@ -331,30 +301,24 @@
         <div id="ghost"></div>
       </section>
 
-      <!-- ============ 8. ЧАТ В КОМНАТЕ ЭЛЬФИЙКИ ============ -->
+      <!-- ============ 8. ЧАТ ============ -->
       <section class="screen" id="s-chat">
-        <div class="bg" id="bgChat"></div>
+        <div class="bg" data-bg="elf"></div>
         <div class="shade"></div>
-        <div id="chatAnimal"></div>
-        <div class="elf" id="chatElf"></div>
-        <div class="bubble" id="chatBubble" style="left:560px;top:110px">…</div>
-        <div class="chatfoot">
-          <div class="count" id="chatCount">1 / 8</div>
-          <button class="btn" id="chatNext">Next →</button>
-        </div>
+        <div class="layer" id="chatLayer"></div>
+        <div class="animal" id="chatAnimal"></div>
+        <div class="dots" style="bottom:26px"></div>
+        <div style="position:absolute;left:60px;bottom:28px;z-index:9;font-size:19px;color:#ffe9c2;
+             opacity:.85;text-shadow:0 3px 10px rgba(0,0,0,.85)" id="chatCount">1 / 8</div>
+        <button class="btn" id="chatNext" style="position:absolute;right:60px;bottom:20px;z-index:9">Next →</button>
       </section>
 
       <!-- ============ 9. ФИНАЛ ============ -->
       <section class="screen" id="s-outro">
-        <div class="bg blur" id="bgOutro"></div>
+        <div class="bg" data-bg="elf"></div>
         <div class="shade"></div>
-        <div class="elf" id="outroElf"></div>
-        <div class="center">
-          <div class="bubble big" id="outroBubble">
-            Thank you! It was a nice chat ^^<br>Happy New Year 2027!
-          </div>
-          <button class="btn" id="again">Play again</button>
-        </div>
+        <div class="layer" id="outroLayer"></div>
+        <button class="btn" id="again">Play again</button>
       </section>
 
       <div id="credit">
@@ -363,6 +327,17 @@
         <a href="https://boosty.to/alexandrages_esl" target="_blank" rel="noopener">Boosty</a> ·
         <a href="https://t.me/cozygamesESL" target="_blank" rel="noopener">Telegram</a> ·
         Personal use only — not for resale
+      </div>
+
+      <button id="sndBtn" title="Sound">♪</button>
+      <div id="sndPanel">
+        <div style="font-weight:800;margin-bottom:4px">Sound</div>
+        <div class="row"><label>Music <span id="vMusicTxt">45</span></label>
+          <input type="range" id="vMusic" min="0" max="100" value="45"></div>
+        <div class="row"><label>Effects <span id="vSfxTxt">70</span></label>
+          <input type="range" id="vSfx" min="0" max="100" value="70"></div>
+        <div class="row"><label>Elf voice <span id="vVoiceTxt">100</span></label>
+          <input type="range" id="vVoice" min="0" max="100" value="100"></div>
       </div>
 
       <button id="fs" title="Fullscreen">⛶</button>
@@ -388,11 +363,6 @@
       ['heroine-think','Elf thinking','char','floor',15],
       ['heroine-point','Elf pointing','char','floor',15]
     ]},
-    goat: {file:'goat.png', cols:3, rows:1, items:[
-      ['goat-shy','Goat','char','floor',11],
-      ['goat-wave','Goat','char','floor',11],
-      ['goat-key','Goat with key','char','floor',11]
-    ]},
     cat: {file:'cat.png', cols:3, rows:2, items:[
       ['cat-sit','Cat sitting','char','floor',10],
       ['cat-tilt','Cat curious','char','floor',10],
@@ -400,6 +370,11 @@
       ['cat-peek','Cat peeking','char','floor',9],
       ['cat-stretch','Cat stretching','char','floor',12],
       ['cat-sleep','Cat asleep','char','floor',12]
+    ]},
+    goat: {file:'goat.png', cols:3, rows:1, items:[
+      ['goat-shy','Goat','char','floor',11],
+      ['goat-wave','Goat','char','floor',11],
+      ['goat-key','Goat with key','char','floor',11]
     ]},
     animals: {file:'animals.png', cols:4, rows:2, items:[
       ['animal-bear','Polar bear','char','floor',12],
@@ -677,34 +652,196 @@
   };
   document.addEventListener('fullscreenchange', () => setTimeout(setStageSize, 200));
 
-  /* ================= СПРАЙТ-ХЕЛПЕРЫ ================= */
-  function spriteBox(id, size){
-    const it = ITEMS[id], s = D.sheets[it.sheet];
-    const k = size / Math.max(it.w, it.h);
-    const d = document.createElement('div');
-    d.style.width = (it.w*k)+'px';
-    d.style.height = (it.h*k)+'px';
-    d.style.backgroundImage = `url(${s.file})`;
-    d.style.backgroundSize = (s.w*k)+'px '+(s.h*k)+'px';
-    d.style.backgroundPosition = (-it.x*k)+'px '+(-it.y*k)+'px';
-    d.style.backgroundRepeat = 'no-repeat';
-    return d;
-  }
+  /* ================= ЗВУК ================= */
+  const VOICE_FILES = {
+    intro1:'voice-intro-1', intro2:'voice-intro-2', intro3:'voice-intro-3',
+    choose:'voice-choose', gate:'voice-gate', unlock:'voice-unlock',
+    q1:'voice-quiz-1', q2:'voice-quiz-2', reward:'voice-reward', festive:'voice-festive',
+    room:'voice-room', done:'voice-done',
+    chat1:'voice-chat-1', chat2:'voice-chat-2', chat3:'voice-chat-3', chat4:'voice-chat-4',
+    chat5:'voice-chat-5', chat6:'voice-chat-6', chat7:'voice-chat-7', chat8:'voice-chat-8',
+    outro:'voice-outro'
+  };
+  const SFX_FILES = {
+    click:'sfx-click', correct:'sfx-correct', wrong:'sfx-wrong',
+    pop:'sfx-pop', win:'sfx-win', drop:'sfx-drop'
+  };
 
-  /* поставить спрайт на элемент-контейнер (фоном) */
-  function paintInto(el, id, size){
+  const SND = {
+    vol:{music:0.45, sfx:0.7, voice:1},
+    musicEl:null, voiceEl:null, sfxCache:{}, audioOn:false,
+
+    load(){
+      try{
+        const s = JSON.parse(localStorage.getItem('dtr-vol') || 'null');
+        if (s) Object.assign(this.vol, s);
+      }catch(e){}
+      $('vMusic').value = Math.round(this.vol.music*100);
+      $('vSfx').value   = Math.round(this.vol.sfx*100);
+      $('vVoice').value = Math.round(this.vol.voice*100);
+      ['music','sfx','voice'].forEach(k => $('v'+k[0].toUpperCase()+k.slice(1)+'Txt').textContent =
+        Math.round(this.vol[k]*100));
+
+      const bind = (id, key) => {
+        $(id).oninput = e => {
+          this.vol[key] = (+e.target.value)/100;
+          $('v'+key[0].toUpperCase()+key.slice(1)+'Txt').textContent = e.target.value;
+          this.apply();
+          try{ localStorage.setItem('dtr-vol', JSON.stringify(this.vol)); }catch(e){}
+        };
+      };
+      bind('vMusic','music'); bind('vSfx','sfx'); bind('vVoice','voice');
+
+      $('sndBtn').onclick = () => $('sndPanel').classList.toggle('on');
+    },
+
+    apply(){
+      if (this.musicEl) this.musicEl.volume = this.vol.music;
+      if (this.voiceEl) this.voiceEl.volume = this.vol.voice;
+    },
+
+    async startMusic(){
+      if (this.musicEl) return;
+      const u = await resolve('music.mp3');
+      if (!u) return;
+      const a = new Audio(u);
+      a.loop = true; a.volume = this.vol.music;
+      this.musicEl = a;
+      try{ await a.play(); }catch(e){}
+    },
+
+    /* мягкий старт по первому жесту */
+    unlock(){
+      if (this.audioOn) return;
+      this.audioOn = true;
+      this.startMusic();
+    },
+
+    sfx(name){
+      const a = this.sfxCache[name];
+      if (!a){ if (!this.sfxReady) return; }
+      try{ a.currentTime = 0; a.volume = this.vol.sfx; a.play().catch(()=>{}); }catch(e){}
+    },
+
+    async preloadSfx(){
+      this.sfxReady = true;
+      for (const [k, f] of Object.entries(SFX_FILES)){
+        const u = await resolve(f + '.mp3');
+        if (!u) continue;
+        const a = new Audio(u); a.preload = 'auto'; a.volume = this.vol.sfx;
+        this.sfxCache[k] = a;
+      }
+    },
+
+    async voice(key){
+      const f = VOICE_FILES[key];
+      if (!f) return;
+      if (this.voiceEl){ try{ this.voiceEl.pause(); }catch(e){} }
+      const u = await resolve(f + '.mp3');
+      if (!u) return;
+      const a = new Audio(u);
+      a.volume = this.vol.voice;
+      this.voiceEl = a;
+      try{ await a.play(); }catch(e){}
+    }
+  };
+
+  document.addEventListener('pointerdown', () => SND.unlock(), {once:true});
+  document.addEventListener('keydown', () => SND.unlock(), {once:true});
+  SND.load();
+  SND.preloadSfx();
+
+  /* ================= СПРАЙТ-ХЕЛПЕРЫ ================= */
+  function paintInto(el, id, h){
     const it = ITEMS[id], s = D.sheets[it.sheet];
-    const k = size / Math.max(it.w, it.h);
-    el.style.width  = (it.w*k)+'px';
-    el.style.height = (it.h*k)+'px';
+    const k = h / it.h;
+    el.style.width  = Math.round(it.w*k) + 'px';
+    el.style.height = Math.round(it.h*k) + 'px';
     el.style.backgroundImage = `url(${s.file})`;
     el.style.backgroundSize = (s.w*k)+'px '+(s.h*k)+'px';
     el.style.backgroundPosition = (-it.x*k)+'px '+(-it.y*k)+'px';
     el.style.backgroundRepeat = 'no-repeat';
+    return {w:it.w*k, h:it.h*k};
   }
 
-  function setBg(el, roomKey, blur){
-    el.style.backgroundImage = `url(${D.rooms[roomKey].src})`;
+  function spriteBox(id, h){
+    const d = document.createElement('div');
+    paintInto(d, id, h);
+    return d;
+  }
+
+  /* поставить персонажа: left/bottom в координатах кадра 1600x900 */
+  function put(el, id, {left, bottom, h, cls, flip}){
+    const d = document.createElement('div');
+    d.className = cls || 'hero';
+    if (flip) d.style.transform = 'scaleX(-1)';
+    const size = paintInto(d, id, h);
+    d.style.left = left + 'px';
+    d.style.bottom = bottom + 'px';
+    el.appendChild(d);
+    return {el:d, w:size.w, h:size.h, left, bottom};
+  }
+
+  /* облачко над головой героини */
+  function speech(layer, text, hero, opts = {}){
+    const b = document.createElement('div');
+    b.className = 'bubble' + (opts.big ? ' big' : opts.sm ? ' sm' : '');
+    b.innerHTML = text;
+    layer.appendChild(b);
+
+    const headY = hero.bottom + hero.h;                 /* верх героини от низа кадра */
+    b.style.left = Math.round(hero.left + hero.w * 0.42) + 'px';
+    b.style.bottom = Math.round(headY + 6) + 'px';
+    b.style.transform = 'translateY(-100%)';
+
+    /* если облачко вылезает вправо — прижимаем */
+    const maxW = 1600 - 40;
+    requestAnimationFrame(() => {
+      const r = b.getBoundingClientRect();
+      const scale = box.clientWidth / 1600 || 1;
+      const right = (hero.left + hero.w * 0.42) + r.width / scale;
+      if (right > maxW){
+        b.style.left = Math.round(maxW - r.width / scale) + 'px';
+      }
+    });
+    return b;
+  }
+
+  function clearLayer(id){
+    const el = $(id);
+    el.innerHTML = '';
+    el.style.position = 'absolute';
+    el.style.inset = '0';
+    el.style.zIndex = '6';
+    return el;
+  }
+
+  /* ================= СЦЕНЫ ================= */
+  function scene(name, {room, heroPose='heroine-wave', mascot='cat-sit', animal=null,
+                        bubble='', big=false, sm=false}){
+    const defs = {
+      intro:   {layer:'introLayer',   hero:{left:120, bottom:-70, h:700}, cat:{left:430, bottom:-8, h:215}},
+      choose:  {layer:'chooseLayer',  hero:{left:60,  bottom:-70, h:560}, cat:{left:320, bottom:-8, h:180}},
+      gate:    {layer:'gateLayer',    hero:{left:80,  bottom:-70, h:640}, cat:{left:370, bottom:-8, h:200}},
+      reward:  {layer:'rewardLayer',  hero:{left:80,  bottom:-70, h:640}, cat:{left:370, bottom:-8, h:200}},
+      chat:    {layer:'chatLayer',    hero:{left:60,  bottom:-70, h:600}, cat:{left:330, bottom:-8, h:190}},
+      outro:   {layer:'outroLayer',   hero:{left:60,  bottom:-70, h:600}, cat:{left:330, bottom:-8, h:190}}
+    };
+    const d = defs[name];
+    const layer = clearLayer(d.layer);
+
+    const hero = put(layer, heroPose, {left:d.hero.left, bottom:d.hero.bottom, h:d.hero.h});
+    const m = put(layer, mascot, {left:d.cat.left, bottom:d.cat.bottom, h:d.cat.h, cls:'mascot bob'});
+    if (animal){
+      const a = put(layer, animal, {left:860, bottom:120, h:230, cls:'animal'});
+    }
+    if (bubble) speech(layer, bubble, hero, {big, sm});
+    return {layer, hero, mascot:m};
+  }
+
+  /* глобальные фоны по data-bg */
+  function setRoomBg(el, key, blur){
+    el.style.backgroundImage = `url(${D.rooms[key].src})`;
     el.classList.toggle('blur', !!blur);
   }
 
@@ -723,13 +860,13 @@
   /* ================= СНЕГ ================= */
   (function snow(){
     const wrap = $('snow');
-    for (let i = 0; i < 46; i++){
+    for (let i = 0; i < 40; i++){
       const f = document.createElement('i');
       f.className = 'flake';
       f.style.left = (Math.random()*100) + '%';
       const s = 3 + Math.random()*5;
       f.style.width = s+'px'; f.style.height = s+'px';
-      f.style.animationDuration = (7 + Math.random()*9) + 's';
+      f.style.animationDuration = (8 + Math.random()*9) + 's';
       f.style.animationDelay = (-Math.random()*12) + 's';
       f.style.setProperty('--dx', (Math.random()*140-70) + 'px');
       wrap.appendChild(f);
@@ -745,18 +882,22 @@
   let introStep = 0;
 
   function renderIntro(){
-    $('introBubble').textContent = INTRO[introStep];
+    scene('intro', {
+      heroPose: introStep === 1 ? 'heroine-think' : 'heroine-wave',
+      mascot: introStep === 1 ? 'cat-tilt' : 'cat-sit',
+      bubble: INTRO[introStep],
+      big: introStep === 0
+    });
     const dots = $('introDots'); dots.innerHTML = '';
     INTRO.forEach((_, i) => {
       const d = document.createElement('i');
       if (i <= introStep) d.className = 'on';
       dots.appendChild(d);
     });
-    paintInto($('introElf'), introStep === 1 ? 'heroine-think' : 'heroine-wave', 420);
-    $('introElf').style.left = '180px';
-    $('introElf').style.bottom = '-30px';
+    SND.voice('intro' + (introStep + 1));
   }
   $('introNext').onclick = () => {
+    SND.sfx('click');
     introStep++;
     if (introStep >= INTRO.length){ showScreen('choose'); renderChoose(); return; }
     renderIntro();
@@ -766,6 +907,11 @@
   let roomKey = CHOOSE[0];
 
   function renderChoose(){
+    scene('choose', {
+      heroPose: 'heroine-point',
+      mascot: 'cat-peek',
+      bubble: 'First, you need to choose the room you like…'
+    });
     const wrap = $('chooseCards'); wrap.innerHTML = '';
     CHOOSE.forEach(k => {
       const card = document.createElement('div');
@@ -773,182 +919,173 @@
       card.innerHTML =
         `<div class="rthumb" style="background-image:url(${D.rooms[k].src})"></div>
          <div class="rmeta"><h3>${D.rooms[k].label}</h3><p>Tap to pick this room</p></div>`;
-      card.onclick = () => { roomKey = k; openGate(); };
+      card.onclick = () => { SND.sfx('click'); roomKey = k; openGate(); };
       wrap.appendChild(card);
     });
-    setBg($('bgChoose'), 'classic', true);
-    paintInto($('chooseElf'), 'heroine-wave', 470);
-    $('chooseElf').style.left = '10px';
-    $('chooseElf').style.bottom = '-40px';
+    SND.voice('choose');
   }
 
   /* ================= 3. ГЕЙТ ================= */
   function openGate(){
-    setBg($('bgGate'), roomKey, true);
-    paintInto($('gateElf'), 'heroine-think', 470);
-    $('gateElf').style.left = '20px';
-    $('gateElf').style.bottom = '-40px';
-    paintInto($('lockBox'), 'box-locked', 230);
+    setRoomBg($('gateBg'), roomKey, false);
+    scene('gate', {
+      heroPose: 'heroine-think',
+      mascot: 'cat-tilt',
+      bubble: 'Good choice, but wait…<br>My elf friends tell me we have to unlock the decorations…'
+    });
+    /* коробка по центру комнаты, на полу */
+    const floorY = 900 - Math.round(D.rooms[roomKey].floor * 900);
+    const lb = $('lockBox');
+    paintInto(lb, 'box-locked', 300);
+    lb.style.left = '690px';
+    lb.style.bottom = (floorY - 20) + 'px';
+
+    /* козлик с ключом рядом с коробкой */
+    const layer = $('gateLayer');
+    put(layer, 'goat-key', {left:1010, bottom:floorY - 20, h:330, cls:'mascot'});
+
+    $('gateGo').style.bottom = (floorY - 130) + 'px';
+    $('gateGo').style.left = '840px';
     showScreen('gate');
+    SND.voice('gate');
   }
-  $('gateGo').onclick = () => { showScreen('q1'); renderQ1(); };
+  $('gateGo').onclick = () => { SND.sfx('pop'); SND.voice('unlock'); showScreen('q1'); renderQuiz(1); };
 
-  /* ================= 4. QUIZ 1 — matching ================= */
-  const Q1 = [
-    {id:'animal-bear',     word:'a polar bear'},
-    {id:'animal-reindeer', word:'a reindeer'},
-    {id:'animal-penguin',  word:'a penguin'},
-    {id:'animal-raccoon',  word:'a raccoon'},
-    {id:'animal-husky',    word:'a dog'},
-    {id:'animal-santa',    word:'Santa'},
-    {id:'animal-snowman',  word:'a snowman'},
-    {id:'animal-horse',    word:'a horse'}
-  ];
-  const DISTRACTOR = 'a snake';
+  /* ================= КВИЗЫ (общий движок) ================= */
+  const QUIZ1 = {
+    grid:'q1grid', bank:'q1bank', feed:'q1feed', check:'q1check',
+    items:[
+      {id:'animal-bear',     word:'a polar bear'},
+      {id:'animal-reindeer', word:'a reindeer'},
+      {id:'animal-penguin',  word:'a penguin'},
+      {id:'animal-raccoon',  word:'a raccoon'},
+      {id:'animal-husky',    word:'a dog'},
+      {id:'animal-santa',    word:'Santa'},
+      {id:'animal-snowman',  word:'a snowman'},
+      {id:'animal-horse',    word:'a horse'}
+    ],
+    distractor:'a snake'
+  };
 
-  let q1pending = null, q1filled = {}, q1locked = false;
+  const QUIZ2 = {
+    grid:'q2grid', bank:'q2bank', feed:'q2feed', check:'q2check',
+    items:[
+      {id:'decor-wreath',        word:'a wreath'},
+      {id:'decor-stocking',      word:'a stocking'},
+      {id:'decor-lights',        word:'fairy lights'},
+      {id:'decor-snowglobe',     word:'a snow globe'},
+      {id:'decor-gingerbread',   word:'a gingerbread man'},
+      {id:'decor-small-tree',    word:'a New Year tree'},
+      {id:'decor-bauble-cluster',word:'baubles'},
+      {id:'decor-candycane',     word:'a candy cane'}
+    ],
+    distractor:'a candle'
+  };
 
-  function q1bank(){
-    const used = Object.values(q1filled);
-    return shuffle([...Q1.map(q => q.word), DISTRACTOR].filter(w => !used.includes(w)));
-  }
+  const QS = {1:{pending:null, filled:{}, locked:false, cfg:QUIZ1},
+              2:{pending:null, filled:{}, locked:false, cfg:QUIZ2}};
 
-  function renderQ1(){
-    setBg($('bgQ1'), roomKey, true);
-    const grid = $('q1grid'); grid.innerHTML = '';
-    Q1.forEach(q => {
+  function renderQuiz(n){
+    const st = QS[n], cfg = st.cfg;
+    setRoomBg($(n === 1 ? 'q1Bg' : 'q2Bg'), roomKey, true);
+
+    const grid = $(cfg.grid); grid.innerHTML = '';
+    cfg.items.forEach(q => {
       const card = document.createElement('div');
-      card.className = 'p1card';
-      if (q1locked) card.classList.add('right');
+      card.className = 'pcard';
+      if (st.locked) card.classList.add('right');
+      if (st.pending === q.id) card.classList.add('sel');
 
       const spot = document.createElement('div');
-      spot.className = 'p1spot';
-      spot.appendChild(spriteBox(q.id, 120));
+      spot.className = 'pspot';
+      spot.appendChild(spriteBox(q.id, 150));
 
       const slot = document.createElement('div');
-      slot.className = 'p1slot' + (q1filled[q.id] ? '' : ' empty');
-      slot.textContent = q1filled[q.id] || '?';
+      slot.className = 'pslot' + (st.filled[q.id] ? '' : ' empty');
+      slot.textContent = st.filled[q.id] || '?';
 
       card.appendChild(spot); card.appendChild(slot);
       card.onclick = () => {
-        if (q1locked) return;
-        if (q1filled[q.id]){ delete q1filled[q.id]; q1pending = null; }
-        else if (q1pending){ q1filled[q.id] = q1pending; q1pending = null; }
-        renderQ1();
+        if (st.locked) return;
+        if (st.filled[q.id]){ delete st.filled[q.id]; st.pending = null; SND.sfx('click'); }
+        else if (st.pending){ st.filled[q.id] = st.pending; st.pending = null; SND.sfx('pop'); }
+        renderQuiz(n);
       };
       grid.appendChild(card);
     });
 
-    const bank = $('bank'); bank.innerHTML = '';
-    q1bank().forEach(w => {
+    const used = Object.values(st.filled);
+    const words = shuffle([...cfg.items.map(i => i.word), cfg.distractor]
+                    .filter(w => !used.includes(w)));
+    const bank = $(cfg.bank); bank.innerHTML = '';
+    words.forEach(w => {
       const b = document.createElement('div');
-      b.className = 'chip' + (q1pending === w ? ' on' : '');
+      b.className = 'chip' + (st.pending === w ? ' on' : '');
       b.textContent = w;
-      b.onclick = () => { if (q1locked) return; q1pending = (q1pending === w ? null : w); renderQ1(); };
+      b.onclick = () => {
+        if (st.locked) return;
+        st.pending = (st.pending === w ? null : w);
+        SND.sfx('click');
+        renderQuiz(n);
+      };
       bank.appendChild(b);
     });
+
+    $(cfg.check).onclick = () => {
+      if (st.locked) return;
+      let correct = 0;
+      cfg.items.forEach(q => { if (st.filled[q.id] === q.word) correct++; });
+      const feed = $(cfg.feed);
+      if (correct === cfg.items.length){
+        st.locked = true;
+        feed.textContent = '✓ All right!'; feed.className = 'feed ok';
+        SND.sfx('correct');
+        renderQuiz(n);
+        setTimeout(() => {
+          if (n === 1){ showScreen('q2'); renderQuiz(2); SND.voice('q2'); }
+          else openReward();
+        }, 950);
+        return;
+      }
+      feed.textContent = correct + ' / ' + cfg.items.length + ' — try again';
+      feed.className = 'feed bad';
+      SND.sfx('wrong');
+      cfg.items.forEach(q => { if (st.filled[q.id] && st.filled[q.id] !== q.word) delete st.filled[q.id]; });
+      renderQuiz(n);
+      setTimeout(() => { feed.textContent = ''; }, 1700);
+    };
   }
-
-  $('q1check').onclick = () => {
-    if (q1locked) return;
-    let correct = 0;
-    Q1.forEach(q => { if (q1filled[q.id] === q.word) correct++; });
-    const feed = $('q1feed');
-    if (correct === Q1.length){
-      q1locked = true;
-      feed.textContent = '✓ All right!'; feed.className = 'feed ok';
-      renderQ1();
-      setTimeout(() => { showScreen('q2'); startQ2(); }, 900);
-      return;
-    }
-    feed.textContent = correct + ' / ' + Q1.length + ' — try again';
-    feed.className = 'feed bad';
-    Q1.forEach(q => { if (q1filled[q.id] && q1filled[q.id] !== q.word) delete q1filled[q.id]; });
-    renderQ1();
-    setTimeout(() => { feed.textContent = ''; }, 1700);
-  };
-
-  /* ================= 5. QUIZ 2 — typing ================= */
-  const Q2 = [
-    {id:'decor-wreath',   ok:['a wreath','wreath','wreaths']},
-    {id:'decor-stocking', ok:['a stocking','stocking','xmas stocking','christmas stocking','a christmas stocking','a xmas stocking']},
-    {id:'decor-lights',   ok:['lights','light','fairy lights','garland','a garland']},
-    {id:'decor-snowglobe',ok:['a snow globe','snow globe','snowglobe','a snowglobe']},
-    {id:'decor-gingerbread', ok:['gingerbread','a gingerbread man','gingerbread man','a gingerbread']},
-    {id:'decor-small-tree',  ok:['a new year tree','new year tree','a new year fir','fir tree','a fir tree','a christmas tree','christmas tree']},
-    {id:'decor-bauble-cluster', ok:['baubles','bauble','ornament','ornaments','an ornament','a bauble']},
-    {id:'decor-candycane', ok:['a candy cane','candy cane','candy canes','candycane']}
-  ];
-
-  let q2i = 0;
-
-  function norm(s){
-    return s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]/g,'')
-            .replace(/\s+/g,' ').trim();
-  }
-
-  function startQ2(){ q2i = 0; renderQ2(); }
-
-  function renderQ2(){
-    setBg($('bgQ2'), roomKey, true);
-    const it = Q2[q2i];
-    const pic = $('q2pic'); pic.innerHTML = '';
-    pic.appendChild(spriteBox(it.id, 280));
-
-    const dots = $('q2dots'); dots.innerHTML = '';
-    Q2.forEach((_, i) => {
-      const d = document.createElement('i');
-      if (i < q2i) d.className = 'done';
-      dots.appendChild(d);
-    });
-
-    const inp = $('q2input');
-    inp.value = '';
-    $('q2feed').textContent = '';
-    $('q2feed').className = 'feed';
-    setTimeout(() => inp.focus(), 60);
-  }
-
-  function q2check(){
-    const inp = $('q2input');
-    const v = norm(inp.value);
-    if (!v) return;
-    const it = Q2[q2i];
-    if (it.ok.includes(v)){
-      $('q2feed').textContent = '✓ Yes!'; $('q2feed').className = 'feed ok';
-      q2i++;
-      setTimeout(() => {
-        if (q2i >= Q2.length) openReward();
-        else renderQ2();
-      }, 700);
-    } else {
-      $('q2feed').textContent = 'Hint: ' + it.ok[0][0] + ' … (' + it.ok[0].length + ' letters)';
-      $('q2feed').className = 'feed bad';
-    }
-  }
-  $('q2check').onclick = q2check;
-  $('q2input').addEventListener('keydown', e => { if (e.key === 'Enter') q2check(); });
 
   /* ================= 6. НАГРАДА ================= */
   function openReward(){
-    setBg($('bgReward'), roomKey, true);
-    paintInto($('rewardElf'), 'heroine-wave', 470);
-    $('rewardElf').style.left = '20px';
-    $('rewardElf').style.bottom = '-40px';
-    $('rewardThumb').style.backgroundImage = `url(${D.rooms[roomKey].src})`;
+    setRoomBg($('rewardBg'), roomKey, false);
+    scene('reward', {
+      heroPose: 'heroine-wave',
+      mascot: 'cat-point',
+      bubble: 'Wow! That was cool!<br>Now we have the decorations…'
+    });
+    /* открытая коробка в комнате */
+    const floorY = 900 - Math.round(D.rooms[roomKey].floor * 900);
+    const rb = $('rewardBox');
+    rb.style.position = 'absolute';
+    rb.style.zIndex = '5';
+    rb.style.left = '700px';
+    rb.style.bottom = (floorY - 10) + 'px';
+    rb.style.filter = 'drop-shadow(0 16px 22px rgba(0,0,0,.55))';
+    paintInto(rb, 'box-open', 280);
+
     showScreen('reward');
+    SND.voice('reward');
   }
-  $('rewardGo').onclick = () => openRoom();
+  $('rewardGo').onclick = () => { SND.sfx('click'); SND.voice('festive'); openRoom(); };
 
   /* ================= 7. КОМНАТА ================= */
   const stage = $('stage'), itemsEl = $('items'), trayEl = $('tray'),
         doneBtn = $('done'), barEl = $('bar'), ghostEl = $('ghost'),
         boxzone = $('boxzone');
 
-  const ASPECT = 1120/630;
   const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
-
-  let placed = [], sel = null, curCat = 'room';
+  let placed = [], sel = null, curCat = 'room', zTop = 200;
 
   function openRoom(){
     stage.style.backgroundImage = `url(${D.rooms[roomKey].src})`;
@@ -956,10 +1093,8 @@
     clearAll();
     buildTray();
     showScreen('room');
-    setTimeout(positionBar, 30);
+    SND.voice('room');
   }
-
-  function hPctOf(it){ return it.wPct * (it.h / it.w) * ASPECT; }
 
   function paintSprite(el, item){
     const s = D.sheets[item.sheet];
@@ -969,44 +1104,42 @@
       (item.x / (s.w - item.w) * 100) + '% ' + (item.y / (s.h - item.h) * 100) + '%';
   }
 
-  function addItem(id, xPct, yPct){
+  function addItem(id, xPx, yPx, el){
     const it = ITEMS[id];
-    const p = {data:it, wPct:it.wPct, x:xPct, y:yPct, flip:false};
-    const el = document.createElement('div');
-    el.className = 'item';
-    el.style.width = it.wPct + '%';
-    el.style.aspectRatio = it.w + ' / ' + it.h;
-    paintSprite(el, it);
-    el.__p = p; p.el = el;
-    itemsEl.appendChild(el);
-    snap(p); placed.push(p); select(p); updateDone();
+    const sw = stage.clientWidth, sh = stage.clientHeight;
+    const wPx = it.wPct/100 * sw;
+    const hPx = wPx * it.h / it.w;
+
+    const p = {data:it, x:clamp(xPx - wPx/2, -wPx*0.3, sw - wPx*0.7),
+               y:clamp(yPx - hPx/2, -hPx*0.2, sh - hPx*0.8),
+               w:wPx, rot:0, flip:false, z:++zTop};
+
+    const d = el || document.createElement('div');
+    d.className = 'item';
+    d.style.width = wPx + 'px';
+    d.style.aspectRatio = it.w + ' / ' + it.h;
+    paintSprite(d, it);
+    d.__p = p; p.el = d;
+    itemsEl.appendChild(d);
+    apply(p);
+    placed.push(p);
+    select(p);
+    updateDone();
+    SND.sfx('drop');
     return p;
   }
 
-  function snap(p){
-    const floor = D.rooms[roomKey].floor * 100, h = hPctOf(p.data);
-    if (p.data.layer === 'floor'){
-      p.y = floor - h;
-      p.x = clamp(p.x, -p.wPct*0.2, 100 - p.wPct*0.8);
-    } else {
-      p.y = clamp(p.y, -h*0.15, Math.max(0, floor - h*0.6));
-      p.x = clamp(p.x, -p.wPct*0.2, 100 - p.wPct*0.8);
-    }
-    apply(p);
-  }
-
   function apply(p){
-    p.el.style.left = p.x + '%';
-    p.el.style.top  = p.y + '%';
-    const base = p.data.layer === 'wall' ? 100 : p.data.layer === 'floor' ? 200 : 300;
-    p.el.style.zIndex = base + Math.round(p.y * 3);
-    p.el.style.transform = p.flip ? 'scaleX(-1)' : 'none';
+    p.el.style.left = p.x + 'px';
+    p.el.style.top  = p.y + 'px';
+    p.el.style.zIndex = p.z;
+    p.el.style.transform = `rotate(${p.rot}deg) scaleX(${p.flip ? -1 : 1})`;
   }
 
   function select(p){
     if (sel) sel.el.classList.remove('sel');
     sel = p;
-    if (p){ p.el.classList.add('sel'); itemsEl.appendChild(p.el); }
+    if (p){ p.el.classList.add('sel'); }
     positionBar();
   }
 
@@ -1014,18 +1147,30 @@
     if (!sel || !$('s-room').classList.contains('on')){ barEl.classList.remove('on'); return; }
     barEl.classList.add('on');
     barEl.style.left = (sel.el.offsetLeft + sel.el.offsetWidth/2) + 'px';
-    barEl.style.top = Math.max(sel.el.offsetTop - 14, 6) + 'px';
+    barEl.style.top  = Math.max(sel.el.offsetTop - 10, 46) + 'px';
   }
 
   barEl.addEventListener('pointerdown', e => {
     e.stopPropagation();
     const act = e.target.dataset.act;
     if (!act || !sel) return;
-    if (act === 'del'){ remove(sel); return; }
-    if (act === 'flip'){ sel.flip = !sel.flip; apply(sel); return; }
-    sel.wPct = clamp(sel.wPct * (act === 'big' ? 1.18 : 0.85), 2, 45);
-    sel.el.style.width = sel.wPct + '%';
-    snap(sel); positionBar();
+    if (act === 'del'){ SND.sfx('click'); remove(sel); return; }
+    if (act === 'flip'){ sel.flip = !sel.flip; SND.sfx('click'); apply(sel); return; }
+    if (act === 'rotL'){ sel.rot -= 15; SND.sfx('click'); apply(sel); positionBar(); return; }
+    if (act === 'rotR'){ sel.rot += 15; SND.sfx('click'); apply(sel); positionBar(); return; }
+    if (act === 'up'){ sel.z = Math.min(999, sel.z + 5); SND.sfx('click'); apply(sel); return; }
+    if (act === 'down'){ sel.z = Math.max(1, sel.z - 5); SND.sfx('click'); apply(sel); return; }
+    if (act === 'big' || act === 'small'){
+      const f = act === 'big' ? 1.18 : 0.85;
+      const sw = stage.clientWidth;
+      const cx = sel.x + sel.w/2, cy = sel.y + (sel.w * sel.data.h / sel.data.w)/2;
+      sel.w = clamp(sel.w * f, 30, sw * 0.9);
+      sel.el.style.width = sel.w + 'px';
+      sel.x = cx - sel.w/2;
+      sel.y = cy - (sel.w * sel.data.h / sel.data.w)/2;
+      SND.sfx('click');
+      apply(sel); positionBar();
+    }
   });
 
   function remove(p){
@@ -1037,7 +1182,7 @@
 
   function clearAll(){
     itemsEl.querySelectorAll('.item').forEach(e => e.remove());
-    placed = []; sel = null; barEl.classList.remove('on');
+    placed = []; sel = null; barEl.classList.remove('on'); zTop = 200;
     updateDone();
   }
 
@@ -1053,9 +1198,8 @@
     if (!el){ select(null); return; }
     e.preventDefault();
     const p = el.__p, sr = stage.getBoundingClientRect();
-    const px = (e.clientX - sr.left)/sr.width*100;
-    const py = (e.clientY - sr.top)/sr.height*100;
-    drag = {p, dx:px - p.x, dy:py - p.y};
+    const sc = sr.width / stage.clientWidth;
+    drag = {p, dx:(e.clientX - sr.left)/sc - p.x, dy:(e.clientY - sr.top)/sc - p.y};
     el.classList.add('drag');
     select(p);
     el.setPointerCapture(e.pointerId);
@@ -1064,9 +1208,10 @@
   stage.addEventListener('pointermove', e => {
     if (!drag) return;
     const sr = stage.getBoundingClientRect();
-    drag.p.x = (e.clientX - sr.left)/sr.width*100 - drag.dx;
-    drag.p.y = (e.clientY - sr.top)/sr.height*100 - drag.dy;
-    snap(drag.p); positionBar();
+    const sc = sr.width / stage.clientWidth;
+    drag.p.x = (e.clientX - sr.left)/sc - drag.dx;
+    drag.p.y = (e.clientY - sr.top)/sc - drag.dy;
+    apply(drag.p); positionBar();
     boxzone.classList.toggle('hot', overBox(e));
   });
 
@@ -1092,6 +1237,7 @@
       document.querySelectorAll('#tabs button[data-cat]')
         .forEach(x => x.classList.toggle('on', x === b));
       buildTray();
+      SND.sfx('click');
     };
   });
 
@@ -1100,7 +1246,7 @@
     const ids = ROOM_SETS[roomKey][curCat] || [];
     ids.filter(id => ITEMS[id]).forEach(id => {
       const it = ITEMS[id], s = D.sheets[it.sheet];
-      const k = 58 / Math.max(it.w, it.h);
+      const k = 62 / Math.max(it.w, it.h);
       const t = document.createElement('div');
       t.className = 'titem'; t.title = it.name;
       const pic = document.createElement('div');
@@ -1128,7 +1274,7 @@
       if (Math.hypot(e.clientX-start.x, e.clientY-start.y) > 8) moved = true;
       if (!moved) return;
       const s = D.sheets[it.sheet], sr = stage.getBoundingClientRect();
-      const k = (it.wPct/100*sr.width) / it.w;
+      const k = (it.wPct/100*stage.clientWidth) / it.w;
       ghostEl.style.display = 'block';
       ghostEl.style.width = (it.w*k)+'px'; ghostEl.style.height = (it.h*k)+'px';
       ghostEl.style.backgroundSize = (s.w*k)+'px '+(s.h*k)+'px';
@@ -1136,7 +1282,7 @@
       const fr = frame.getBoundingClientRect();
       const sc = fr.width / 1600;
       ghostEl.style.left = ((e.clientX - fr.left)/sc - it.w*k/2) + 'px';
-      ghostEl.style.top = ((e.clientY - fr.top)/sc - it.h*k*0.8) + 'px';
+      ghostEl.style.top  = ((e.clientY - fr.top)/sc - it.h*k*0.8) + 'px';
     });
     el.addEventListener('pointerup', e => {
       if (!start) return;
@@ -1145,11 +1291,11 @@
       const inside = e.clientX > sr.left && e.clientX < sr.right &&
                      e.clientY > sr.top && e.clientY < sr.bottom;
       if (moved && inside){
-        const x = (e.clientX - sr.left)/sr.width*100 - it.wPct/2;
-        const y = (e.clientY - sr.top)/sr.height*100 - hPctOf(it)/2;
-        addItem(it.id, x, y);
+        const sc = sr.width / stage.clientWidth;
+        addItem(it.id, (e.clientX - sr.left)/sc, (e.clientY - sr.top)/sc);
       } else if (!moved){
-        addItem(it.id, 50 - it.wPct/2, 40);
+        /* тап по предмету — ставим в середину комнаты */
+        addItem(it.id, stage.clientWidth/2, stage.clientHeight*0.55);
       }
       start = null;
     });
@@ -1172,8 +1318,9 @@
 
   doneBtn.onclick = () => {
     if (placed.length < 3) return;
-    confetti();
-    setTimeout(() => { openChat(); }, 1200);
+    SND.sfx('win'); confetti();
+    SND.voice('done');
+    setTimeout(() => { openChat(); }, 1300);
   };
 
   /* ================= 8. ЧАТ ================= */
@@ -1190,10 +1337,6 @@
   let chatI = 0;
 
   function openChat(){
-    setBg($('bgChat'), 'elf', false);
-    paintInto($('chatElf'), 'heroine-point', 430);
-    $('chatElf').style.left = '10px';
-    $('chatElf').style.bottom = '-30px';
     chatI = 0;
     renderChat();
     showScreen('chat');
@@ -1201,21 +1344,23 @@
 
   function renderChat(){
     const [q, animal] = CHAT[chatI];
-    $('chatBubble').textContent = q;
-    $('chatCount').textContent = (chatI + 1) + ' / ' + CHAT.length;
-    $('chatNext').textContent = chatI === CHAT.length - 1 ? 'Finish ✓' : 'Next →';
+    scene('chat', {heroPose:'heroine-point', mascot:'cat-sleep', bubble:q, sm:true});
 
     const a = $('chatAnimal');
-    a.classList.remove('on');
-    setTimeout(() => {
-      paintInto(a, animal, 190);
-      a.style.left = (520 + (chatI % 3) * 130) + 'px';
-      a.style.top = (380 + (chatI % 2) * 40) + 'px';
-      a.classList.add('on');
-    }, 260);
+    a.style.opacity = '0';
+    paintInto(a, animal, 210);
+    a.style.left = (900 + (chatI % 3) * 90) + 'px';
+    a.style.bottom = (200 + (chatI % 2) * 30) + 'px';
+    a.style.top = 'auto';
+    requestAnimationFrame(() => { a.style.transition = 'opacity .3s'; a.style.opacity = '1'; });
+
+    $('chatCount').textContent = (chatI + 1) + ' / ' + CHAT.length;
+    $('chatNext').textContent = chatI === CHAT.length - 1 ? 'Finish ✓' : 'Next →';
+    SND.voice('chat' + (chatI + 1));
   }
 
   $('chatNext').onclick = () => {
+    SND.sfx('click');
     chatI++;
     if (chatI >= CHAT.length){ openOutro(); return; }
     renderChat();
@@ -1223,24 +1368,30 @@
 
   /* ================= 9. ФИНАЛ ================= */
   function openOutro(){
-    setBg($('bgOutro'), 'elf', true);
-    paintInto($('outroElf'), 'heroine-wave', 440);
-    $('outroElf').style.left = '60px';
-    $('outroElf').style.bottom = '-40px';
+    scene('outro', {
+      heroPose:'heroine-wave', mascot:'cat-sit',
+      bubble:'Thank you! It was a nice chat ^^<br>Happy New Year 2027!', big:true
+    });
     showScreen('outro');
+    SND.voice('outro');
+    SND.sfx('win');
   }
   $('again').onclick = () => location.reload();
 
   /* ================= СТАРТ ================= */
-  const boxItem = ITEMS['box-open'], bs = D.sheets[boxItem.sheet];
+  /* Charity Box в комнате */
+  const boxItem = ITEMS['box-zbox'] || ITEMS['box-open'];
   const bimg = boxzone.querySelector('.img');
   bimg.style.aspectRatio = boxItem.w + ' / ' + boxItem.h;
-  bimg.style.backgroundImage = `url(${bs.file})`;
-  bimg.style.backgroundSize = (bs.w/boxItem.w*100) + '% auto';
+  bimg.style.backgroundImage = `url(${D.sheets[boxItem.sheet].file})`;
+  bimg.style.backgroundSize = (D.sheets[boxItem.sheet].w/boxItem.w*100) + '% auto';
   bimg.style.backgroundPosition =
-    (boxItem.x/(bs.w-boxItem.w)*100) + '% ' + (boxItem.y/(bs.h-boxItem.h)*100) + '%';
+    (boxItem.x/(D.sheets[boxItem.sheet].w-boxItem.w)*100) + '% ' +
+    (boxItem.y/(D.sheets[boxItem.sheet].h-boxItem.h)*100) + '%';
 
-  setBg($('bgIntro'), 'elf', false);
+  /* фоны с data-bg */
+  document.querySelectorAll('.bg[data-bg]').forEach(el => setRoomBg(el, el.dataset.bg, false));
+
   renderIntro();
   setStageSize();
 
